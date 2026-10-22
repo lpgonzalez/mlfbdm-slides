@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Lisardo Prieto González
+# SPDX-License-Identifier: MIT
+#
+# Same line endings on every platform (LF), so diffs stay clean whether the
+# repository is used from Windows, macOS or Linux.
+* text=auto eol=lf
+
+*.otf binary
+*.ttf binary
+*.jpg binary
+*.png binary
+*.pdf binary

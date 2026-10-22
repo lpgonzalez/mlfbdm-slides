@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Lisardo Prieto González
+# SPDX-License-Identifier: MIT
+#
+# Lint and format settings for the Python scripts (build.py, figures/src).
+# Not a package: there is nothing to install from here.
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["_common"]
+
+[tool.black]
+line-length = 100
