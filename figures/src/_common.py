@@ -7,6 +7,7 @@ which the slides then include. Scripts use fixed random seeds, so running
 them again gives exactly the same figure.
 """
 
+from io import StringIO
 from pathlib import Path
 
 import matplotlib
@@ -36,9 +37,13 @@ def save(fig: plt.Figure, name: str) -> None:
     """Write `fig` to figures/out/<name>.svg and close it.
 
     The date is left out of the SVG metadata so that regenerating an
-    unchanged figure does not show up as a change in git.
+    unchanged figure does not show up as a change in git. The file is
+    written by hand with LF line endings: given a path, matplotlib would use
+    the system's own (CRLF on Windows) and the file would change there.
     """
     path = OUT / f"{name}.svg"
-    fig.savefig(path, metadata={"Date": None})
+    svg = StringIO()
+    fig.savefig(svg, format="svg", metadata={"Date": None})
+    path.write_text(svg.getvalue(), encoding="utf-8", newline="\n")
     plt.close(fig)
     print(f"  {path.relative_to(ROOT.parent)}")

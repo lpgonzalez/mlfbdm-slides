@@ -175,7 +175,9 @@ def release(version: str, publish: bool) -> None:
 
     check()
     build_figures()
-    if git("status", "--porcelain"):
+    # Compare contents, as `git diff` does, so that line endings alone do
+    # not count as a change.
+    if subprocess.run(["git", "diff", "--quiet", "--", "figures/out"], cwd=ROOT).returncode:
         sys.exit("The figures changed when rebuilt. Commit them first.")
     decks = [d.name for d in sorted(DECKS.iterdir()) if d.is_dir() and not d.name.startswith("_")]
     for name in decks:
