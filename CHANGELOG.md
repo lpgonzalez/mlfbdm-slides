@@ -15,6 +15,19 @@ versión de clase y en handout.
 
 ## [Sin publicar]
 
+### Añadido
+
+- Presentaciones de los temas 5.1 (feature selection), 5.2 (permutation
+  importance y PCA) y 5.3 (imbalanced learning), con cinco figuras nuevas
+  generadas con Python.
+
+### Cambiado
+
+- `build.py` busca Futura también en `fonts/futura/` de la carpeta superior,
+  y `release --publish` funciona cuando el repositorio es una subcarpeta de
+  otro (`git subtree`): etiqueta el *commit* público equivalente y crea la
+  *release* en GitHub.
+
 ## [0.1.0] - 2026-11-26
 
 Primera versión completa de la plantilla, pendiente de validación.
