@@ -8,6 +8,9 @@ Usage:
     python build.py figures        regenerate figures/out/*.svg
     python build.py all            figures, then every deck
     python build.py check          look for characters we do not want in sources
+    python build.py release X.Y.Z  build everything and prepare release vX.Y.Z
+    python build.py release X.Y.Z --publish
+                                   ...and also tag it and publish it on GitHub
 
 NAME is a folder under decks/, e.g. 00-template-catalog. Output goes to
 build/NAME/:
@@ -15,9 +18,11 @@ build/NAME/:
     NAME-handout.pdf   for students, each slide once in its final state
 
 Needs Typst 0.15 or newer on the PATH (https://typst.app). The figures
-also need Python with matplotlib, numpy and scikit-learn.
+also need Python with matplotlib, numpy and scikit-learn, and --publish
+needs the GitHub CLI (https://cli.github.com), logged in with `gh auth login`.
 """
 
+import re
 import shutil
 import subprocess
 import sys
@@ -27,18 +32,25 @@ ROOT = Path(__file__).resolve().parent
 DECKS = ROOT / "decks"
 BUILD = ROOT / "build"
 FIG_SRC = ROOT / "figures" / "src"
+CHANGELOG = ROOT / "CHANGELOG.md"
+
+# Text files that `check` reads. Licence texts are verbatim copies and are
+# left alone; generated SVGs and PDFs are not ours to fix by hand.
+TEXT_SUFFIXES = {".typ", ".py", ".md", ".txt", ".toml", ".bib", ".tmTheme", ".mplstyle"}
+TEXT_NAMES = {".gitignore", ".gitattributes"}
+SKIP_DIRS = {".git", "build", "LICENSES", "__pycache__", ".ruff_cache"}
 
 # Characters that should not appear in our sources. Long dashes and arrows
 # usually mean pasted text and are not on a normal keyboard; in formulas,
 # write them with Typst syntax instead ($->$, $<=$). Written as escapes so
 # this file does not trip its own check.
 FORBIDDEN = {
-    "—": "em dash",
-    "–": "en dash",
-    "→": "arrow",
-    "←": "arrow",
-    "⇒": "double arrow",
-    "…": "single-character ellipsis",
+    "\u2014": "em dash",
+    "\u2013": "en dash",
+    "\u2192": "arrow",
+    "\u2190": "arrow",
+    "\u21d2": "double arrow",
+    "\u2026": "single-character ellipsis",
 }
 
 
@@ -103,13 +115,18 @@ def watch_deck(name: str) -> None:
     subprocess.run(typst("watch", *futura_args(), str(src), str(pdf)), check=False)
 
 
+def text_files() -> list[Path]:
+    return sorted(
+        f
+        for f in ROOT.rglob("*")
+        if f.is_file()
+        and not SKIP_DIRS.intersection(f.relative_to(ROOT).parts)
+        and (f.suffix in TEXT_SUFFIXES or f.name in TEXT_NAMES)
+    )
+
+
 def check() -> None:
-    files = [
-        *ROOT.glob("decks/**/*.typ"),
-        *ROOT.glob("theme/*"),
-        *FIG_SRC.glob("*.py"),
-        ROOT / "README.md",
-    ]
+    files = text_files()
     problems = 0
     for f in files:
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
@@ -120,6 +137,82 @@ def check() -> None:
     if problems:
         sys.exit(f"{problems} problem(s) found")
     print("No unwanted characters found.")
+
+
+def git(*args: str) -> str:
+    result = subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True)
+    return result.stdout.strip()
+
+
+def release_notes(version: str) -> str:
+    """The CHANGELOG.md section for this version, without its heading."""
+    text = CHANGELOG.read_text(encoding="utf-8")
+    # From "## [X.Y.Z] - date" up to the next version heading or the link
+    # list at the bottom ("[X.Y.Z]: https://...").
+    heading = rf"^## \[{re.escape(version)}\][^\n]*\n"
+    match = re.search(heading + r"(.*?)(?=^## \[|^\[|\Z)", text, re.M | re.S)
+    if match is None:
+        sys.exit(f"CHANGELOG.md has no section for [{version}]. Write it before releasing.")
+    return match.group(1).strip() + "\n"
+
+
+def release(version: str, publish: bool) -> None:
+    """Build every deck and gather the PDFs and notes for release vX.Y.Z.
+
+    The PDFs are built here and not on GitHub because Futura cannot be in
+    the public repository: a release built without it would not have the
+    corporate typeface. Asset names carry no version, so the link to the
+    latest one never changes: .../releases/latest/download/NAME.pdf
+    """
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        sys.exit(f"Version must look like 1.2.3, not {version!r}")
+    tag = f"v{version}"
+    if not any((ROOT / "fonts" / "futura").glob("*.otf")):
+        sys.exit("Futura Std is not in fonts/futura/; releases must use the corporate typeface.")
+    if git("status", "--porcelain"):
+        sys.exit("There are uncommitted changes. Commit them first: a release must match a commit.")
+    notes = release_notes(version)
+
+    check()
+    build_figures()
+    if git("status", "--porcelain"):
+        sys.exit("The figures changed when rebuilt. Commit them first.")
+    decks = [d.name for d in sorted(DECKS.iterdir()) if d.is_dir() and not d.name.startswith("_")]
+    for name in decks:
+        build_deck(name)
+
+    out = BUILD / "release" / tag
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    assets = []
+    for name in decks:
+        for pdf in sorted((BUILD / name).glob("*.pdf")):
+            assets.append(Path(shutil.copy2(pdf, out / pdf.name)))
+    notes_file = out / "notes.md"
+    notes_file.write_text(notes, encoding="utf-8")
+    print(f"Release {tag} ready in {out.relative_to(ROOT)}:")
+    for a in assets:
+        print(f"  {a.name}")
+
+    if not publish:
+        print("Check the PDFs, then run the same command with --publish.")
+        return
+    gh = shutil.which("gh")
+    if gh is None:
+        sys.exit("GitHub CLI not found. Install it (winget install GitHub.cli) or upload by hand.")
+    head = git("rev-parse", "HEAD")
+    if git("tag", "--list", tag):
+        if git("rev-list", "-n", "1", tag) != head:
+            sys.exit(f"Tag {tag} already exists and points to another commit.")
+    else:
+        git("tag", "-a", tag, "-m", f"Version {version}")
+    subprocess.run(["git", "push", "origin", tag], cwd=ROOT, check=True)
+    subprocess.run(
+        [gh, "release", "create", tag, *map(str, assets),
+         "--title", tag, "--notes-file", str(notes_file), "--verify-tag"],
+        cwd=ROOT,
+        check=True,
+    )  # fmt: skip
 
 
 def main(argv: list[str]) -> None:
@@ -137,6 +230,10 @@ def main(argv: list[str]) -> None:
                     build_deck(d.name)
         case ["check"]:
             check()
+        case ["release", version]:
+            release(version, publish=False)
+        case ["release", version, "--publish"]:
+            release(version, publish=True)
         case _:
             sys.exit(__doc__)
 

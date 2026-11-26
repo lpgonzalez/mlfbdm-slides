@@ -63,6 +63,7 @@ python build.py watch 00-template-catalog  # recompila al guardar
 python build.py figures                    # regenera las figuras
 python build.py all                        # figuras y todas las presentaciones
 python build.py check                      # revisa caracteres no deseados
+python build.py release 0.2.0              # prepara una versión (ver Versiones)
 ```
 
 Cada presentación genera dos PDF en `build/NOMBRE/`:
@@ -269,6 +270,30 @@ de aparición:
 - Los comentarios del código están en inglés, como el contenido de las
   diapositivas, para que cualquier profesor de la asignatura pueda trabajar
   con ellos.
+
+## Versiones
+
+Los cambios de cada versión se anotan en [`CHANGELOG.md`](CHANGELOG.md), y
+cada versión se publica como *release* en GitHub con los PDF de todas las
+presentaciones, de clase y handout, listos para descargar.
+
+Los PDF se compilan en local y no en GitHub, porque Futura no puede estar
+en el repositorio público y una versión compilada sin ella no llevaría la
+tipografía corporativa. El proceso es:
+
+1. Anotar los cambios en `CHANGELOG.md`, en un apartado con el número de la
+   nueva versión, y hacer *commit*.
+2. `python build.py release 0.2.0`. Comprueba que no haya cambios sin
+   guardar en git y que Futura esté instalada, y después compila todo y deja
+   los PDF y las notas de la versión en `build/release/v0.2.0/`.
+3. Revisar los PDF y, si todo está bien, repetir la orden con `--publish`.
+   Crea la etiqueta `v0.2.0`, la sube a GitHub y publica la *release*. Para
+   esto hace falta [GitHub CLI](https://cli.github.com) (`winget install
+   GitHub.cli` en Windows) con la sesión iniciada (`gh auth login`).
+
+Los PDF de cada *release* se llaman siempre igual, sin el número de
+versión, para que el enlace a la última versión no cambie nunca:
+`https://github.com/lpgonzalez/mlfbdm-slides/releases/latest/download/00-template-catalog.pdf`.
 
 ## Licencia
 
