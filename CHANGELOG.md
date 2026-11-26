@@ -7,9 +7,8 @@ SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 Aquí se recogen los cambios relevantes de cada versión. El formato sigue
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y la numeración,
-[Semantic Versioning](https://semver.org/lang/es/). Mientras la plantilla
-esté en revisión con el resto de profesores de la asignatura, las versiones
-serán 0.x; la 1.0.0 llegará cuando se dé por validada.
+[Semantic Versioning](https://semver.org/lang/es/). Las versiones 0.x
+están pendientes de validación; la 1.0.0 será la primera versión validada.
 
 Cada versión publicada incluye los PDF de todas las presentaciones, en
 versión de clase y en handout.
@@ -18,7 +17,7 @@ versión de clase y en handout.
 
 ## [0.1.0] - 2026-11-26
 
-Primera versión de la plantilla.
+Primera versión completa de la plantilla, pendiente de validación.
 
 ### Añadido
 
@@ -30,7 +29,9 @@ Primera versión de la plantilla.
   demo con código QR, cifras clave y diagramas hechos con Fletcher.
 - Catálogo con todos los tipos de diapositiva (`00-template-catalog`) y
   esqueleto para empezar presentaciones nuevas (`_new-deck`).
-- Figuras generadas con Python a partir de scripts con semilla fija.
+- Figuras generadas con Python a partir de scripts reproducibles: semilla
+  fija, fuentes del propio repositorio y versiones de librerías fijadas en
+  `requirements.txt`.
 - Bibliografía en formato IEEE.
 - `build.py` para compilar la versión de clase y el handout en PDF/A-2b,
   regenerar las figuras, revisar caracteres no deseados y preparar releases.
