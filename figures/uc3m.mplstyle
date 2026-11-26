@@ -34,4 +34,7 @@ savefig.facecolor: none
 savefig.bbox: tight
 savefig.transparent: True
 svg.fonttype: none
+# Fixed seed for the ids matplotlib writes inside the SVG, so that
+# regenerating an unchanged figure gives an identical file.
+svg.hashsalt: mlfbdm
 lines.linewidth: 2
