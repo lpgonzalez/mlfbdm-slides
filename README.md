@@ -38,8 +38,11 @@ copiar y adaptar.
 
 1. **Typst 0.15 o superior.** En Windows: `winget install --id Typst.Typst`.
    Se puede comprobar con `typst --version`.
-2. **Python** con `matplotlib`, `numpy` y `scikit-learn`, solo si se van a
-   regenerar las figuras.
+2. **Python 3.10 o superior**, solo para regenerar las figuras o preparar
+   una versión, con las librerías de `requirements.txt`:
+   `python -m pip install -r requirements.txt`. Las versiones están fijadas
+   a propósito, porque otra versión puede escribir un SVG algo distinto para
+   el mismo dibujo.
 3. **Fuentes**: no hace falta instalar ninguna. Están en `fonts/` y la
    compilación usa únicamente esas (`--ignore-system-fonts`), de modo que el
    PDF sale idéntico en cualquier ordenador.

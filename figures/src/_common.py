@@ -13,10 +13,17 @@ import matplotlib
 
 matplotlib.use("Agg")  # no display needed
 import matplotlib.pyplot as plt  # noqa: E402  (must come after matplotlib.use)
+from matplotlib import font_manager  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "out"
 OUT.mkdir(exist_ok=True)
+
+# Use the fonts in the repository, not whatever the system has: matplotlib
+# measures the text to lay out the figure, so another font (or none) would
+# give a different file.
+for font in sorted((ROOT.parent / "fonts" / "source-sans-3").glob("*.otf")):
+    font_manager.fontManager.addfont(font)
 plt.style.use(ROOT / "uc3m.mplstyle")
 
 # Okabe-Ito palette, same order as `data-colors` in theme/tokens.typ.

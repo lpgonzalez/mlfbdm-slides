@@ -18,7 +18,7 @@ build/NAME/:
     NAME-handout.pdf   for students, each slide once in its final state
 
 Needs Typst 0.15 or newer on the PATH (https://typst.app). The figures
-also need Python with matplotlib, numpy and scikit-learn, and --publish
+also need the libraries in requirements.txt, and --publish
 needs the GitHub CLI (https://cli.github.com), logged in with `gh auth login`.
 """
 
