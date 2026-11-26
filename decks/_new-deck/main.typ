@@ -9,6 +9,9 @@
 
 #show: uc3m-theme.with(
   short-title: [Short title for the footer],
+  // Topics of the session, for the PDF metadata (the course ones are added
+  // automatically).
+  keywords: ("topic one", "topic two"),
   config-info(
     title: [Lecture title],
     subtitle: [One-line description of what students will learn],

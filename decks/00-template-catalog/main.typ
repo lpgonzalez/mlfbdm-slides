@@ -9,6 +9,7 @@
 
 #show: uc3m-theme.with(
   short-title: [Template catalogue],
+  keywords: ("Typst", "Touying", "slide template"),
   config-info(
     title: [Template catalogue],
     subtitle: [All slide types and useful components],

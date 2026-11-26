@@ -86,6 +86,13 @@ pantalla de ponente, o con el modo presentación de cualquier lector.
 Para empezar una presentación nueva, basta con copiar `decks/_new-deck/`
 como `decks/NN-tema/` y compilarla con `python build.py deck NN-tema`.
 
+Los datos de `config-info` (título, subtítulo, autor y fecha) aparecen en
+la portada y también en los metadatos del PDF, junto con una descripción y
+las palabras clave de la asignatura. Conviene añadir en `keywords` los temas
+de cada sesión, porque es lo que usan los buscadores y los repositorios
+institucionales para indexar el documento. El handout lleva "(handout)" en
+el título, para distinguirlo en la barra del lector.
+
 ## Estructura
 
 - `theme/`: el tema.

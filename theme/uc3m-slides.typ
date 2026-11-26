@@ -352,16 +352,44 @@
 // Theme
 // ---------------------------------------------------------------------------
 
+// Plain text of a piece of content, for the PDF metadata (which only takes
+// strings). Good enough for titles: text, spaces, emphasis and the like.
+#let _plain(it) = {
+  if it == none { return "" }
+  if type(it) == str { return it }
+  if it.func() == [ ].func() { return " " }
+  if it.has("text") { return it.text }
+  if it.has("children") { return it.children.map(_plain).join(default: "") }
+  if it.has("body") { return _plain(it.body) }
+  ""
+}
+
+// Keywords every deck gets in its PDF metadata; each deck adds its own.
+#let _base-keywords = (
+  "Machine Learning",
+  "Business Decision Making",
+  "MLFBDM",
+  "UC3M",
+  "Universidad Carlos III de Madrid",
+  "slides",
+)
+
 /// - course: course name, shown on the cover.
 /// - short-title: deck title for the footer, when the full one is too long.
 /// - footer: replaces the whole centre of the footer.
 /// - align: vertical alignment of slide content (top by default).
+/// - keywords: topics of the deck, added to the course keywords in the PDF
+///   metadata, e.g. ("k-NN", "cross-validation").
+/// - description: summary for the PDF metadata. By default it is built from
+///   the title, the subtitle and the course name.
 #let uc3m-theme(
   aspect-ratio: "16-9",
   align: top,
   course: [Machine Learning for Business Decision Making],
   short-title: none,
   footer: auto,
+  keywords: (),
+  description: auto,
   ..args,
   body,
 ) = {
@@ -448,6 +476,27 @@
     ),
     config-store(align: align, course: course, footer: footer-content),
     ..args,
+  )
+
+  // PDF metadata. Touying already writes the title, the author and the date
+  // from `config-info`; here we add a description and keywords (shown by PDF
+  // viewers as "Subject" and "Keywords", and used by search engines and
+  // repositories), and we label the handout so that both files can be told
+  // apart in a viewer's title bar. It goes after `touying-slides` so that it
+  // takes precedence over Touying's own rule.
+  let info = args.pos().fold((:), (acc, c) => acc + c.at("info", default: (:)))
+  let title = _plain(info.at("title", default: none))
+  let subtitle = _plain(info.at("subtitle", default: none))
+  let summary = if description != auto { description } else {
+    (
+      (title, subtitle).filter(t => t != "").join(": ", default: ""),
+      "Slides for " + _plain(course) + " (MLFBDM), Universidad Carlos III de Madrid.",
+    ).filter(t => t != "").join(". ")
+  }
+  set document(
+    ..if title != "" and _handout { (title: title + " (handout)") },
+    description: summary,
+    keywords: _base-keywords + keywords + if _handout { ("handout",) } else { () },
   )
 
   body
