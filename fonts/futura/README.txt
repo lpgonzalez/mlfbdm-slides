@@ -9,5 +9,9 @@ El personal de la UC3M puede descargarla de los materiales del Servicio de
 Comunicación Institucional (requiere cuenta corporativa) y copiar aquí los
 ficheros .otf. Git los ignora, de modo que nunca acabarán en el historial.
 
+Si este repositorio está dentro de otro (por ejemplo, como subcarpeta de un
+repositorio privado), los ficheros también pueden ir en fonts/futura/ de la
+carpeta superior: build.py los busca en los dos sitios.
+
 Sin estos ficheros, los títulos salen en Source Sans 3 y la compilación
 funciona igual.

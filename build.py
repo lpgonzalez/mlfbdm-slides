@@ -22,6 +22,7 @@ also need the libraries in requirements.txt, and --publish
 needs the GitHub CLI (https://cli.github.com), logged in with `gh auth login`.
 """
 
+import os
 import re
 import shutil
 import subprocess
@@ -33,6 +34,11 @@ DECKS = ROOT / "decks"
 BUILD = ROOT / "build"
 FIG_SRC = ROOT / "figures" / "src"
 CHANGELOG = ROOT / "CHANGELOG.md"
+
+# Futura Std cannot be published (see fonts/futura/README.txt). It is looked
+# for inside this folder and, when this folder is the slides/ subtree of a
+# private repository, in that repository's own fonts/futura/.
+FUTURA_DIRS = (ROOT / "fonts" / "futura", ROOT.parent / "fonts" / "futura")
 
 # Text files that `check` reads. Licence texts are verbatim copies and are
 # left alone; generated SVGs and PDFs are not ours to fix by hand.
@@ -54,17 +60,25 @@ FORBIDDEN = {
 }
 
 
+def futura_dir() -> Path | None:
+    return next((d for d in FUTURA_DIRS if any(d.glob("*.otf"))), None)
+
+
 def typst(command: str, *args: str) -> list[str]:
     """Typst command line with the options every build shares."""
     exe = shutil.which("typst")
     if exe is None:
         sys.exit("Typst not found on the PATH. Install it from https://typst.app")
+    futura = futura_dir()
+    outside = futura is not None and not futura.is_relative_to(ROOT / "fonts")
+    extra_fonts = ["--font-path", str(futura)] if outside else []
     return [
         exe,
         command,
         "--root", str(ROOT),
         # Only the fonts in the repo, so the PDF is identical on any machine.
         "--font-path", str(ROOT / "fonts"),
+        *extra_fonts,
         "--ignore-system-fonts",
         # PDF/A-2b requires every font to be embedded: the PDF then looks
         # the same on any device, and Typst refuses to build it otherwise.
@@ -92,7 +106,7 @@ def futura_args() -> list[str]:
     # Futura is not in the repository (see fonts/futura/README.txt). Without
     # it the build still works and titles use Source Sans 3; the theme reads
     # this input to avoid a missing-font warning on every title.
-    if any((ROOT / "fonts" / "futura").glob("*.otf")):
+    if futura_dir() is not None:
         return []
     print("Note: Futura Std not found in fonts/futura/; titles will use Source Sans 3.")
     return ["--input", "futura=false"]
@@ -174,6 +188,33 @@ def unwrap(markdown: str) -> str:
     return "\n".join(lines)
 
 
+def public_commit() -> tuple[str, str]:
+    """The commit a release is attached to, and the remote it lives on.
+
+    Normally that is HEAD and origin. When this folder is the slides/ subtree
+    of a private repository, the public history is rebuilt with
+    `git subtree split`, which gives the same commits that were pushed to
+    GitHub, and the remote is MLFBDM_PUBLIC_REMOTE ("github" by default).
+    """
+    top = Path(git("rev-parse", "--show-toplevel")).resolve()
+    if top == ROOT.resolve():
+        return git("rev-parse", "HEAD"), "origin"
+    prefix = ROOT.resolve().relative_to(top).as_posix()
+    split = subprocess.run(
+        ["git", "subtree", "split", f"--prefix={prefix}"],
+        cwd=top, check=True, capture_output=True, text=True,
+    )  # fmt: skip
+    return split.stdout.strip(), os.environ.get("MLFBDM_PUBLIC_REMOTE", "github")
+
+
+def github_repo(remote: str) -> str:
+    url = git("remote", "get-url", remote)
+    match = re.search(r"github\.com[:/](.+?/.+?)(?:\.git)?/?$", url)
+    if match is None:
+        sys.exit(f"Remote {remote!r} does not point to GitHub: {url}")
+    return match.group(1)
+
+
 def release(version: str, publish: bool) -> None:
     """Build every deck and gather the PDFs and notes for release vX.Y.Z.
 
@@ -185,7 +226,7 @@ def release(version: str, publish: bool) -> None:
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         sys.exit(f"Version must look like 1.2.3, not {version!r}")
     tag = f"v{version}"
-    if not any((ROOT / "fonts" / "futura").glob("*.otf")):
+    if futura_dir() is None:
         sys.exit("Futura Std is not in fonts/futura/; releases must use the corporate typeface.")
     if git("status", "--porcelain"):
         sys.exit("There are uncommitted changes. Commit them first: a release must match a commit.")
@@ -220,15 +261,21 @@ def release(version: str, publish: bool) -> None:
     gh = shutil.which("gh")
     if gh is None:
         sys.exit("GitHub CLI not found. Install it (winget install GitHub.cli) or upload by hand.")
-    head = git("rev-parse", "HEAD")
+    commit, remote = public_commit()
+    # The release must point to something people can see: check that the
+    # commit is already on the public main branch.
+    subprocess.run(["git", "fetch", "--quiet", remote, "main"], cwd=ROOT, check=True)
+    published = ["git", "merge-base", "--is-ancestor", commit, "FETCH_HEAD"]
+    if subprocess.run(published, cwd=ROOT).returncode:
+        sys.exit(f"Commit {commit[:7]} is not on {remote}/main yet. Push it first.")
     if git("tag", "--list", tag):
-        if git("rev-list", "-n", "1", tag) != head:
+        if git("rev-list", "-n", "1", tag) != commit:
             sys.exit(f"Tag {tag} already exists and points to another commit.")
     else:
-        git("tag", "-a", tag, "-m", f"Version {version}")
-    subprocess.run(["git", "push", "origin", tag], cwd=ROOT, check=True)
+        git("tag", "-a", tag, commit, "-m", f"Version {version}")
+    subprocess.run(["git", "push", remote, tag], cwd=ROOT, check=True)
     subprocess.run(
-        [gh, "release", "create", tag, *map(str, assets),
+        [gh, "release", "create", tag, *map(str, assets), "--repo", github_repo(remote),
          "--title", tag, "--notes-file", str(notes_file), "--verify-tag"],
         cwd=ROOT,
         check=True,
