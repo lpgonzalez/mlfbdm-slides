@@ -1,0 +1,339 @@
+<!--
+SPDX-FileCopyrightText: 2026 Lisardo Prieto González
+SPDX-License-Identifier: CC-BY-NC-SA-4.0
+-->
+
+# Transparencias de MLFBDM (UC3M)
+
+[![Typst 0.15](https://img.shields.io/badge/Typst-0.15-239DAD?logo=typst&logoColor=white)](https://typst.app)
+[![Touying 0.8](https://img.shields.io/badge/Touying-0.8-000E78)](https://touying-typ.github.io)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![PDF/A-2b](https://img.shields.io/badge/PDF%2FA--2b-fonts_embedded-555555)](#decisiones-de-diseño)
+
+[![Código: MIT](https://img.shields.io/badge/code-MIT-yellow)](LICENSES/MIT.txt)
+[![Contenido: CC BY-NC-SA 4.0](https://img.shields.io/badge/content-CC_BY--NC--SA_4.0-EF9421?logo=creativecommons&logoColor=white)](LICENSES/CC-BY-NC-SA-4.0.txt)
+[![REUSE 3.3](https://img.shields.io/badge/REUSE-3.3_compliant-3EAA00)](https://reuse.software)
+[![Contraste WCAG 2.2 AA](https://img.shields.io/badge/contrast-WCAG_2.2_AA-00735A)](https://www.w3.org/TR/WCAG22/#contrast-minimum)
+
+Este repositorio contiene la plantilla y las fuentes de las transparencias de
+[*Machine Learning for Business Decision Making*](https://aplicaciones.uc3m.es/cpa/generaFicha?est=351&plan=393&asig=17661&idioma=2)
+(MLFBDM), asignatura de cuarto curso del Bachelor in Management and
+Technology que imparto en la Universidad Carlos III de Madrid. Nació con una idea sencilla: que todas las
+sesiones compartan un mismo estilo, cuidado y coherente con la identidad de
+la Universidad, y que mantenerlas cueste poco.
+
+Las diapositivas se escriben en texto plano con [Typst](https://typst.app) y
+el paquete de presentaciones [Touying](https://touying-typ.github.io), y se
+compilan a PDF. Si eres profesor o profesional y quieres reutilizar la
+plantilla en tu asignatura, adelante: está pensada para ello, y la licencia
+lo permite siempre que se cite la autoría (ver [Licencia](#licencia)).
+
+El mejor punto de partida es el catálogo,
+`build/00-template-catalog/00-template-catalog.pdf`. Recoge todos los tipos
+de diapositiva y componentes disponibles, y su código fuente
+(`decks/00-template-catalog/main.typ`) sirve de repertorio de ejemplos para
+copiar y adaptar.
+
+## Instalación
+
+1. **Typst 0.15 o superior.** En Windows: `winget install --id Typst.Typst`.
+   Se puede comprobar con `typst --version`.
+2. **Python 3.10 o superior**, solo para regenerar las figuras o preparar
+   una versión, con las librerías de `requirements.txt`:
+   `python -m pip install -r requirements.txt`. Las versiones están fijadas
+   a propósito, porque otra versión puede escribir un SVG algo distinto para
+   el mismo dibujo.
+3. **Fuentes**: no hace falta instalar ninguna. Están en `fonts/` y la
+   compilación usa únicamente esas (`--ignore-system-fonts`), de modo que el
+   PDF sale idéntico en cualquier ordenador.
+4. **Futura Std (opcional)**: es la tipografía corporativa de los títulos,
+   pero es comercial y no se incluye en el repositorio. El personal de la
+   UC3M puede descargarla de los materiales del Servicio de Comunicación
+   Institucional y copiar los ficheros `.otf` en `fonts/futura/`. Sin ella,
+   los títulos salen en Source Sans 3 y todo lo demás funciona igual;
+   `build.py` avisa de ello al compilar.
+
+La primera compilación descarga los paquetes de Typst que usa la plantilla
+(Touying, Fletcher y Tiaoma) desde su repositorio oficial y los guarda en
+caché. Las versiones están fijadas en el código, así que una actualización
+de un paquete nunca cambiará los PDF por sorpresa.
+
+## Uso
+
+```
+python build.py deck 00-template-catalog   # versión de clase y versión handout
+python build.py watch 00-template-catalog  # recompila al guardar
+python build.py figures                    # regenera las figuras
+python build.py all                        # figuras y todas las presentaciones
+python build.py check                      # revisa caracteres no deseados
+python build.py release 0.2.0              # prepara una versión (ver Versiones)
+```
+
+Cada presentación genera dos PDF en `build/NOMBRE/`:
+
+- `NOMBRE.pdf`: para proyectar en clase, con los pasos de animación
+  (`#pause`).
+- `NOMBRE-handout.pdf`: para los alumnos. Es la versión "para repartir":
+  cada diapositiva aparece una sola vez, en su estado final, sin páginas
+  duplicadas por las animaciones.
+
+La orden `check` comprueba que en los ficheros fuente no se hayan colado
+rayas largas, semirrayas, flechas ni puntos suspensivos de un solo
+carácter. Son caracteres que no se escriben directamente con el teclado y
+suelen llegar al copiar y pegar texto de otras fuentes; en las fórmulas se
+escriben con la sintaxis de Typst (`$->$`, `$<=$`).
+
+Para presentar con notas del ponente, conviene abrir `NOMBRE.pdf` con
+[pdfpc](https://pdfpc.github.io), un visor de presentaciones PDF con
+pantalla de ponente, o con el modo presentación de cualquier lector.
+
+Para empezar una presentación nueva, basta con copiar `decks/_new-deck/`
+como `decks/NN-tema/` y compilarla con `python build.py deck NN-tema`.
+
+Los datos de `config-info` (título, subtítulo, autor y fecha) aparecen en
+la portada y también en los metadatos del PDF, junto con una descripción y
+las palabras clave de la asignatura. Conviene añadir en `keywords` los temas
+de cada sesión, porque es lo que usan los buscadores y los repositorios
+institucionales para indexar el documento. El handout lleva "(handout)" en
+el título, para distinguirlo en la barra del lector.
+
+## Estructura
+
+- `theme/`: el tema.
+  - `uc3m-slides.typ`: tipos de diapositiva (portada, sección, contenido,
+    frase destacada y cierre).
+  - `components.typ`: cajas de contenido (definición, idea clave, ejemplo,
+    error típico y pregunta), bloques de código, tablas de datos, tarjetas
+    de demos, hoja de ruta del temario y cifras destacadas.
+  - `diagrams.typ`: los diagramas que se repiten a lo largo de la
+    asignatura (flujo de aprendizaje supervisado, árboles de decisión,
+    validación cruzada y pipelines). Están escritos en código Typst con el
+    paquete Fletcher, así que salen en vectorial y se ajustan con un
+    parámetro, sin editar ninguna imagen.
+  - `tokens.typ`: colores, fuentes, escala tipográfica y espaciados. Es el
+    único fichero con valores concretos; el resto del tema solo usa sus
+    nombres.
+  - `code-theme.tmTheme`: colores del resaltado de código.
+- `decks/`: una carpeta por presentación, cada una con su `main.typ`.
+- `figures/`: figuras generadas por código.
+  - `src/*.py`: un script por figura.
+  - `out/*.svg`: el resultado, en SVG, que es lo que incluyen las
+    diapositivas.
+  - `uc3m.mplstyle`: estilo de Matplotlib coherente con el tema.
+- `assets/logos/`: identificadores oficiales de la UC3M en SVG, en azul y
+  en blanco.
+- `assets/people/`: fotos de los profesores para la diapositiva de cierre.
+- `references/mlfbdm.bib`: bibliografía común a todas las presentaciones.
+- `fonts/`: Source Sans 3 y JetBrains Mono, más Futura Std si se añade a
+  mano (ver Instalación).
+- `LICENSES/`: textos completos de las licencias.
+- `build.py`: compilación. `pyproject.toml` recoge la configuración de
+  ruff y black para los scripts de Python.
+
+## Decisiones de diseño
+
+### Identidad corporativa
+
+El *Manual de Normas Gráficas* de la UC3M (abril de 2022) regula la marca,
+no el formato de las clases. Esto es lo que exige y cómo lo cumple la
+plantilla:
+
+| Regla del manual | Aplicación en la plantilla |
+|---|---|
+| Logotipos sin redibujar, a partir de los ficheros originales | SVG extraídos de los PDF oficiales, solo recortados y con los colores oficiales corporativos permitidos |
+| Solo azul corporativo, blanco o negro para los signos | Azul sobre fondos claros, blanco sobre fondos azules |
+| Tamaños mínimos: acrónimo 4 mm, nombre en una línea 5 mm, en tres líneas 7 mm | Pie: acrónimo a 12 pt (4,2 mm). Portada: una línea a 15 pt (5,3 mm). Cierre: tres líneas a 42 pt |
+| Azul corporativo: PANTONE Reflex Blue | `#000E78`, el valor RGB que define el propio fichero oficial del logotipo |
+| Futura para titulares | Títulos en Futura Std |
+| Resto de textos no administrativos: tipografía libre, legible y sin estridencias | Cuerpo de texto en Source Sans 3 |
+
+### Legibilidad
+
+- **Contraste.** Todos los colores de texto cumplen el nivel AA de WCAG, las
+  pautas de accesibilidad web del W3C, que pide una relación de contraste de
+  al menos 4,5 a 1 para texto normal.
+- **Fondo claro** en las diapositivas de contenido, como recomienda la
+  propia UC3M para sus webs: el texto claro sobre fondo oscuro cansa y se
+  lee peor proyectado. El azul a sangre queda para la portada, las
+  secciones y el cierre.
+- **Colores de datos**: paleta Okabe-Ito, diseñada para distinguirse con los
+  tipos más comunes de daltonismo. Además, las clases se diferencian también
+  por la forma de los puntos (círculo y triángulo), no solo por el color.
+- **Escala tipográfica**: todos los tamaños salen de una escala modular de
+  razón 1,25 (una "tercera mayor") alrededor de un cuerpo de 20 pt: 12,8,
+  16, 20, 25, 31, 39, 49 y 61 pt. Cada nivel se distingue a simple vista del
+  siguiente y no hay tamaños sueltos. Lo más pequeño (etiquetas, pie de
+  página, notas y referencias) queda a 12,8 pt.
+
+### Fuentes incrustadas: el PDF se ve igual en cualquier dispositivo
+
+Los PDF se generan en formato **PDF/A-2b**, una norma ISO de archivo a largo
+plazo que, entre otras cosas, obliga a incrustar en el propio PDF todas las
+fuentes que se usan. Si faltara alguna, Typst no llega a generar el
+fichero. Así nadie necesita tener ninguna fuente instalada: el resultado es
+el mismo en Windows, macOS, Linux, iOS y Android, y en cualquier lector
+(Acrobat, el visor del navegador, la app Archivos de iOS...).
+
+Las fuentes se incrustan como subconjunto (solo los caracteres usados) y con
+su tabla Unicode, de modo que el texto se puede buscar y copiar. Las
+licencias lo permiten: Source Sans 3 y JetBrains Mono tienen licencia libre
+(SIL Open Font License), y Futura Std declara en el propio fichero de fuente
+que admite incrustación. Futura es comercial y su licencia la tiene la
+Universidad: por eso no está en el repositorio, aunque los PDF compilados
+con ella sí la lleven incrustada, que es el uso normal de una fuente con
+licencia.
+
+## Guía de estilo del contenido
+
+Estas son las pautas que sigo para que todas las presentaciones mantengan
+el mismo criterio. Cada una tiene su porqué, y casi todas se apoyan en la
+bibliografía que cita el catálogo.
+
+1. **Una idea por diapositiva.** Si el título necesita una "y", lo normal es
+   que sean dos diapositivas.
+2. **Como mucho, unas seis viñetas**, de una línea cada una siempre que sea
+   posible.
+3. **`#alert[...]`, una vez por diapositiva como máximo**, para la idea que
+   hay que recordar. La `*negrita*` es para estructurar, no para enfatizar.
+4. **Cada caja tiene un significado fijo**, y los alumnos acaban
+   reconociéndolo de un vistazo:
+   - `#definition` (azul): definición formal.
+   - `#keyidea` (morado): idea clave a recordar.
+   - `#example` (verde): caso concreto.
+   - `#pitfall` (naranja): error típico.
+   - `#think` (ocre): pregunta para la clase.
+5. **Nada de capturas** de fórmulas, código o diagramas: fórmulas en Typst,
+   código como texto (así se puede copiar desde el PDF) y diagramas con
+   `theme/diagrams.typ` o como figura generada por código.
+6. **Las figuras con datos se generan con un script** de `figures/src/`, con
+   semilla fija. Así la figura coincide exactamente con lo que se explica y
+   se puede regenerar si algo cambia.
+7. **Diseñar cada figura a su tamaño final** en la diapositiva (el área útil
+   mide unas 10,5 x 4,4 pulgadas). Si se reduce al incluirla, su texto queda
+   ilegible al proyectar, como advierten Rougier et al. (2014) en su regla
+   de adaptar la figura al medio.
+8. **Los números que aparecen en una diapositiva salen de ejecutar el
+   código.** En el catálogo, la salida del fragmento de validación cruzada,
+   las puntuaciones de cada pliegue y la figura de KNN vienen del mismo
+   conjunto de datos.
+9. **Sin rayas largas ni flechas tecleadas** en el texto; `python build.py
+   check` las detecta.
+
+## Bibliografía
+
+Todas las presentaciones comparten `references/mlfbdm.bib`, en formato
+BibTeX. En el texto se cita con `@clave` y la lista se genera sola en estilo
+IEEE, el habitual en la Escuela Politécnica de la UC3M, numerada por orden
+de aparición:
+
+```
+== References
+#references(bibliography("/references/mlfbdm.bib", title: none, style: "ieee"))
+```
+
+## Componentes
+
+| Componente | Para qué sirve |
+|---|---|
+| `#title-slide()` | Portada |
+| `= Título` | Diapositiva de sección, numerada automáticamente; el texto que va debajo es su entradilla |
+| `== Título` | Diapositiva de contenido |
+| `#focus-slide[...]` | Frase destacada, a pantalla completa |
+| `#closing-slide(name: ..., email: ..., photo: ...)[...]` | Cierre con los datos de contacto del profesor (foto o iniciales) y el identificador a tres líneas |
+| `== References` y `#references(...)` | Bibliografía |
+| `#tnote[...]` | Nota sobre el uso de la plantilla, pensada para el catálogo y los borradores, no para los alumnos |
+| `#roadmap(items, current: n)` | Temario con el bloque actual señalado ("you are here") |
+| `#definition`, `#keyidea`, `#example`, `#pitfall`, `#think` | Cajas de contenido |
+| `#data-table(header, rows, target: i)` | Conjunto de datos con la columna objetivo resaltada |
+| `#unknown` | Celda "?" con el valor que el modelo debe predecir |
+| `#code-file("nombre", bloque)` | Bloque de código con nombre de fichero (ver catálogo) |
+| `#ml-workflow(highlight: "model")` | Flujo de datos, algoritmo, modelo y predicción |
+| `#tree-diagram((test: ..., branches: ...))` | Árbol de decisión |
+| `#kfold(k: 5, current: 2)` | Validación cruzada por pliegues |
+| `#pipeline-diagram(steps)` | Pipeline de preprocesado |
+| `#demo-card(url, title: ...)[...]` | Enlace a una demo interactiva, con código QR |
+| `#big-number(valor, etiqueta)` | Cifra destacada |
+| `#takeaways(...)` | Conclusiones numeradas |
+| `#fig(image(...), caption: ..., credit: ...)` | Figura con pie y crédito |
+| `#speaker-note[...]` | Notas del ponente (no aparecen en el handout) |
+| `#pause` | Paso de animación |
+
+## Editar la plantilla
+
+- **Cambiar el aspecto** (un color, un tamaño) se hace en
+  `theme/tokens.typ`. Si se añade un color de texto, conviene comprobar que
+  alcanza al menos 4,5:1 de contraste sobre su fondo.
+- **Un componente nuevo** va en `components.typ` (o en `diagrams.typ` si es
+  un diagrama), con un comentario `///` que explique para qué sirve, y con
+  un ejemplo en el catálogo. Lo que no está en el catálogo, en la práctica,
+  no existe.
+- **Antes de dar algo por bueno**: `python build.py check` y
+  `python build.py all`, y una revisión del handout página a página. Para
+  los scripts de Python, `ruff check .` y `black --check .`.
+- Los comentarios del código están en inglés, como el contenido de las
+  diapositivas, para que cualquier profesor de la asignatura pueda trabajar
+  con ellos.
+
+## Versiones
+
+Los cambios de cada versión se anotan en [`CHANGELOG.md`](CHANGELOG.md), y
+cada versión se publica como *release* en GitHub con los PDF de todas las
+presentaciones, de clase y handout, listos para descargar.
+
+Los PDF se compilan en local y no en GitHub, porque Futura no puede estar
+en el repositorio público y una versión compilada sin ella no llevaría la
+tipografía corporativa. El proceso es:
+
+1. Anotar los cambios en `CHANGELOG.md`, en un apartado con el número de la
+   nueva versión, y hacer *commit*.
+2. `python build.py release 0.2.0`. Comprueba que no haya cambios sin
+   guardar en git y que Futura esté instalada, y después compila todo y deja
+   los PDF y las notas de la versión en `build/release/v0.2.0/`.
+3. Revisar los PDF y, si todo está bien, repetir la orden con `--publish`.
+   Crea la etiqueta `v0.2.0`, la sube a GitHub y publica la *release*. Para
+   esto hace falta [GitHub CLI](https://cli.github.com) (`winget install
+   GitHub.cli` en Windows) con la sesión iniciada (`gh auth login`).
+
+Los PDF de cada *release* se llaman siempre igual, sin el número de
+versión, para que el enlace a la última versión no cambie nunca:
+`https://github.com/lpgonzalez/mlfbdm-slides/releases/latest/download/00-template-catalog.pdf`.
+
+## Licencia
+
+Cada fichero indica su licencia en la cabecera mediante un identificador
+SPDX, un código estándar para nombrar licencias. Los ficheros que no admiten
+cabecera (fuentes, imágenes, PDF) la tienen declarada en `REUSE.toml`, y los
+textos completos están en `LICENSES/`. En resumen:
+
+| Qué | Licencia | Qué permite |
+|---|---|---|
+| Código: tema, scripts y estilos (`theme/`, `build.py`, `figures/src/`...) | MIT | Usarlo y modificarlo con cualquier fin, conservando el aviso de autoría |
+| Contenido: diapositivas, figuras, bibliografía y este README | CC BY-NC-SA 4.0 | Compartirlo y adaptarlo citando al autor, sin fines comerciales y con la misma licencia |
+| Source Sans 3 y JetBrains Mono | SIL OFL 1.1 | Libres, de sus respectivos autores |
+| Futura Std (no incluida) | Comercial, con licencia de la UC3M | Solo dentro de la Universidad |
+| Logotipos de la UC3M | Marca de la UC3M | Uso conforme al Manual de Normas Gráficas |
+| Fotos de los profesores | Todos los derechos reservados | Ningún uso sin permiso de cada persona |
+
+**Por qué así.** El código va con MIT para que cualquier compañero pueda
+reutilizar la plantilla en su asignatura sin trabas, manteniendo siempre el
+crédito. Para el contenido docente he elegido CC BY-NC-SA, que es la
+licencia que la propia UC3M usa habitualmente para los materiales de OCW,
+MOOC y Aula Global: exige citar al autor, impide el uso comercial y obliga a
+compartir las obras derivadas con la misma licencia.
+
+## Agradecimientos
+
+Esta plantilla se ha desarrollado con la ayuda de Claude (Opus 5.5), de
+Anthropic, como asistente para agilizar y verificar el desarrollo, revisar
+la accesibilidad y la coherencia visual, y contrastar las buenas prácticas
+aplicadas con la bibliografía. Las decisiones de diseño, la revisión y la
+responsabilidad final sobre el contenido son mías.
+
+## Pendiente
+
+- Sitio de demos interactivas (KNN, árboles de decisión) en HTML y
+  JavaScript, enlazado desde las tarjetas `#demo-card`. La URL que aparece
+  en el catálogo es provisional.
+- Integración continua en Forgejo: compilar, pasar `check` y un corrector
+  ortográfico en cada *commit*.
+- Migración del contenido de la asignatura, presentación a presentación.

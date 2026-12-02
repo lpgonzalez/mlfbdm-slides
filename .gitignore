@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Lisardo Prieto González
+# SPDX-License-Identifier: MIT
+
+build/
+
+# Futura Std is a commercial font licensed to UC3M: never commit it. Copy the
+# .otf files here by hand (see README); only this note is tracked.
+fonts/futura/*
+!fonts/futura/README.txt
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.ruff_cache/

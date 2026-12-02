@@ -1,0 +1,6 @@
+All rights reserved.
+
+Files under this licence belong to their respective owners, named in
+REUSE.toml, and are not covered by the MIT or Creative Commons licences of
+this repository. They are included only so the slides can be built: do not
+reuse or redistribute them without the owner's permission.

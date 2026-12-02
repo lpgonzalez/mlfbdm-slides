@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Lisardo Prieto González
+# SPDX-License-Identifier: MIT
+#
+# Python libraries for the figure scripts (figures/src) and for releases.
+# Install with: python -m pip install -r requirements.txt
+#
+# Versions are pinned on purpose: another version can write a slightly
+# different SVG for the same drawing, and `build.py release` refuses to go
+# on when the figures change.
+matplotlib==3.11.2
+numpy==2.5.3
+scikit-learn==1.9.1
