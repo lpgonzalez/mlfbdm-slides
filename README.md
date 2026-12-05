@@ -127,6 +127,11 @@ contenido de MLFBDM.
     - `code-theme.tmTheme`: colores del resaltado de código.
 - `decks/`: una carpeta por sesión de la asignatura, cada una con su
   `main.typ`.
+- `datasets/`: los conjuntos de datos que se usan en toda la asignatura,
+  cada uno en su carpeta con su CSV y su README: fuga de clientes de un
+  gimnasio (`churn`), alquiler de pisos (`rents`), ambos sintéticos y
+  generados con semilla fija por su `generate.py`, y el clásico play tennis
+  (`tennis`). `python build.py datasets` los regenera.
 - `figures/`: figuras generadas por código.
   - `src/*.py`: un script por figura.
   - `out/*.svg`: el resultado, en SVG, que es lo que incluyen las

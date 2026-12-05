@@ -1,0 +1,15 @@
+sky,temperature,humidity,windy,play
+sunny,85,85,no,no
+sunny,80,90,yes,no
+overcast,83,86,no,yes
+rainy,70,96,no,yes
+rainy,68,80,no,yes
+rainy,65,70,yes,no
+overcast,64,65,yes,yes
+sunny,72,95,no,no
+sunny,69,70,no,yes
+rainy,75,80,no,yes
+sunny,75,70,yes,yes
+overcast,72,90,yes,yes
+overcast,81,75,no,yes
+rainy,71,91,yes,no

@@ -1,0 +1,1001 @@
+customer_id,age,tenure_months,contract,monthly_fee,payment,visits_per_week,days_since_last_visit,complaints_3m,signup_weekday,churn
+C0001,33,8,annual,30.90,card,1.4,39,0,Wed,yes
+C0002,34,15,monthly,47.92,card,2.2,2,1,Fri,no
+C0003,36,14,annual,33.50,card,4.9,6,0,Sat,no
+C0004,49,23,annual,40.12,card,4.2,1,2,Fri,yes
+C0005,40,6,monthly,53.63,card,2.9,0,1,Wed,yes
+C0006,23,11,annual,31.90,direct debit,2.4,0,0,Sun,no
+C0007,55,21,annual,35.29,card,3.5,9,1,Wed,no
+C0008,32,3,annual,39.35,card,3.9,26,0,Wed,no
+C0009,31,25,monthly,55.32,card,1.3,29,1,Tue,yes
+C0010,16,24,monthly,53.47,direct debit,2.3,5,0,Wed,no
+C0011,44,19,monthly,56.38,direct debit,0.0,1,0,Tue,no
+C0012,37,23,annual,35.51,card,3.9,1,1,Fri,no
+C0013,37,10,annual,39.39,direct debit,5.1,10,0,Sat,no
+C0014,31,40,annual,38.18,card,2.5,2,1,Thu,no
+C0015,29,36,monthly,51.18,direct debit,0.0,25,0,Sun,yes
+C0016,32,19,monthly,44.35,direct debit,3.2,3,1,Thu,yes
+C0017,,16,monthly,43.44,card,1.2,8,0,Thu,no
+C0018,44,27,monthly,41.28,direct debit,1.5,16,2,Mon,yes
+C0019,33,8,annual,40.67,direct debit,3.2,4,2,Sun,no
+C0020,47,24,annual,33.95,direct debit,2.7,38,1,Tue,yes
+C0021,35,19,annual,37.64,card,1.8,4,2,Tue,no
+C0022,30,11,monthly,45.33,direct debit,1.6,4,3,Sun,yes
+C0023,38,20,annual,37.63,card,2.6,5,0,Thu,no
+C0024,20,39,annual,38.87,direct debit,1.9,1,1,Mon,no
+C0025,39,3,annual,30.17,direct debit,1.0,20,1,Thu,no
+C0026,17,6,monthly,57.38,card,2.0,4,1,Fri,no
+C0027,24,12,monthly,56.50,card,2.8,9,1,Mon,yes
+C0028,16,23,monthly,57.32,card,2.2,6,0,Sat,no
+C0029,34,19,monthly,56.01,card,0.6,13,0,Fri,no
+C0030,55,23,annual,31.98,card,3.7,7,0,Mon,no
+C0031,35,11,annual,32.51,card,0.0,8,0,Fri,no
+C0032,44,15,annual,34.17,direct debit,1.8,15,1,Tue,no
+C0033,64,31,monthly,40.67,card,1.6,0,0,Sat,no
+C0034,41,17,monthly,46.81,card,2.6,1,0,Wed,no
+C0035,,21,monthly,44.15,direct debit,3.1,10,0,Tue,no
+C0036,28,15,monthly,42.40,card,3.9,18,2,Thu,yes
+C0037,36,9,monthly,58.06,card,1.5,3,0,Thu,no
+C0038,28,24,monthly,42.91,direct debit,3.2,1,0,Wed,no
+C0039,29,29,monthly,58.19,direct debit,2.7,5,1,Sun,yes
+C0040,48,16,annual,33.89,direct debit,0.2,3,0,Fri,no
+C0041,48,7,monthly,51.82,card,4.9,0,0,Thu,no
+C0042,16,22,annual,30.53,card,0.5,11,0,Tue,no
+C0043,26,21,annual,40.39,direct debit,2.9,1,0,Thu,no
+C0044,30,13,monthly,51.93,direct debit,2.9,7,0,Mon,yes
+C0045,43,65,annual,43.65,direct debit,2.8,3,1,Sun,no
+C0046,50,39,annual,37.30,direct debit,1.8,24,0,Mon,no
+C0047,68,20,monthly,45.04,card,3.5,6,1,Fri,yes
+C0048,30,21,monthly,44.10,card,0.4,21,2,Wed,yes
+C0049,31,39,annual,41.33,direct debit,2.3,5,2,Sat,no
+C0050,43,32,monthly,52.13,direct debit,1.7,10,0,Wed,no
+C0051,28,14,monthly,48.03,card,1.5,17,0,Mon,no
+C0052,34,21,monthly,51.65,direct debit,3.0,5,0,Sun,no
+C0053,31,14,annual,38.43,card,3.8,5,2,Sat,no
+C0054,16,5,annual,42.84,direct debit,2.0,2,0,Mon,no
+C0055,37,3,annual,34.09,card,3.4,0,0,Mon,no
+C0056,34,18,annual,36.74,direct debit,2.5,3,0,Thu,no
+C0057,51,39,monthly,42.24,card,1.2,8,1,Sun,no
+C0058,36,13,monthly,45.65,direct debit,2.1,13,1,Fri,yes
+C0059,21,16,monthly,45.63,direct debit,2.0,6,1,Mon,yes
+C0060,33,11,monthly,48.08,card,1.5,28,0,Fri,yes
+C0061,16,3,annual,44.94,direct debit,3.0,7,1,Wed,no
+C0062,21,12,monthly,42.86,direct debit,2.7,14,0,Fri,no
+C0063,44,15,monthly,49.83,direct debit,0.3,107,0,Wed,yes
+C0064,33,17,annual,36.67,card,0.3,45,0,Mon,yes
+C0065,47,34,annual,41.77,direct debit,3.0,22,0,Mon,no
+C0066,16,22,monthly,57.88,direct debit,1.3,6,0,Fri,no
+C0067,33,35,monthly,47.54,direct debit,2.8,1,0,Fri,no
+C0068,30,23,monthly,57.02,card,3.4,3,1,Wed,no
+C0069,47,22,monthly,40.97,direct debit,0.7,1,0,Mon,yes
+C0070,44,25,monthly,39.86,card,0.6,2,0,Sat,no
+C0071,44,8,monthly,53.43,card,4.6,0,0,Tue,no
+C0072,54,27,monthly,54.22,card,2.9,0,1,Tue,no
+C0073,32,12,annual,37.05,card,1.9,21,0,Thu,no
+C0074,52,12,monthly,40.14,card,1.2,39,0,Sat,yes
+C0075,23,16,monthly,54.54,card,1.7,11,0,Sun,yes
+C0076,23,11,monthly,46.53,direct debit,0.9,11,1,Fri,yes
+C0077,45,6,monthly,45.07,card,3.5,5,0,Sun,no
+C0078,,15,annual,37.46,card,1.4,38,1,Fri,no
+C0079,43,12,monthly,58.92,direct debit,3.8,3,1,Sat,no
+C0080,37,12,annual,35.13,direct debit,1.9,14,0,Tue,no
+C0081,49,14,annual,36.59,direct debit,1.0,3,2,Mon,no
+C0082,35,1,monthly,51.79,direct debit,1.8,3,2,Fri,yes
+C0083,37,12,annual,29.50,direct debit,0.0,34,1,Sun,yes
+C0084,42,37,monthly,53.23,direct debit,2.2,12,0,Sat,no
+C0085,28,36,monthly,56.17,direct debit,2.2,1,0,Wed,no
+C0086,28,15,monthly,42.68,direct debit,3.5,8,1,Thu,no
+C0087,42,15,annual,33.00,card,0.0,28,0,Mon,yes
+C0088,36,1,monthly,50.97,direct debit,3.9,1,0,Wed,no
+C0089,31,10,monthly,46.08,direct debit,3.5,18,0,Fri,yes
+C0090,35,25,monthly,41.48,direct debit,4.0,5,2,Tue,no
+C0091,55,11,monthly,42.72,direct debit,2.3,3,2,Thu,no
+C0092,31,30,annual,29.10,card,3.7,3,0,Wed,no
+C0093,30,29,monthly,40.40,card,0.5,7,1,Thu,yes
+C0094,,9,monthly,40.14,direct debit,3.3,0,0,Sat,no
+C0095,35,16,monthly,57.32,direct debit,1.4,14,2,Sun,no
+C0096,44,39,annual,32.32,direct debit,0.3,56,2,Wed,yes
+C0097,46,4,monthly,58.64,direct debit,0.9,27,0,Sat,no
+C0098,37,11,monthly,58.29,direct debit,2.4,4,1,Fri,no
+C0099,47,3,monthly,41.85,direct debit,1.3,13,0,Sun,no
+C0100,45,7,annual,35.34,card,2.9,3,1,Sat,no
+C0101,49,47,annual,39.22,direct debit,0.0,4,1,Thu,no
+C0102,48,11,annual,32.98,card,0.0,13,0,Fri,no
+C0103,55,2,monthly,40.92,direct debit,4.2,3,0,Wed,no
+C0104,34,6,annual,35.47,card,3.6,1,0,Fri,no
+C0105,20,3,annual,37.58,direct debit,1.0,6,3,Fri,no
+C0106,44,17,annual,36.35,card,2.4,5,1,Fri,no
+C0107,45,20,monthly,58.73,card,3.7,2,0,Mon,yes
+C0108,55,27,monthly,52.44,direct debit,2.9,0,0,Thu,no
+C0109,51,24,monthly,53.22,direct debit,2.6,2,1,Fri,yes
+C0110,59,4,annual,33.72,card,3.8,14,2,Tue,no
+C0111,43,20,monthly,52.56,direct debit,1.5,8,0,Sat,no
+C0112,39,13,monthly,39.80,card,2.4,3,2,Sat,no
+C0113,,30,monthly,56.34,card,2.4,2,2,Thu,no
+C0114,,26,monthly,46.29,card,2.0,9,0,Sun,no
+C0115,29,51,monthly,39.09,direct debit,1.9,2,0,Sun,no
+C0116,39,7,annual,43.38,direct debit,2.5,2,0,Thu,no
+C0117,37,6,annual,40.61,direct debit,2.4,14,1,Sun,no
+C0118,42,10,annual,31.04,direct debit,1.0,7,0,Sun,no
+C0119,35,14,monthly,48.83,direct debit,3.4,1,0,Mon,no
+C0120,47,8,annual,36.75,direct debit,1.1,0,0,Sun,yes
+C0121,16,7,monthly,40.15,direct debit,2.1,29,0,Mon,yes
+C0122,38,19,annual,41.91,card,2.0,0,1,Thu,no
+C0123,50,10,monthly,53.54,card,2.9,5,0,Sun,yes
+C0124,58,8,monthly,56.28,card,0.0,28,2,Sat,yes
+C0125,45,4,monthly,41.87,direct debit,3.6,5,0,Tue,no
+C0126,56,1,monthly,44.77,card,1.5,5,0,Fri,yes
+C0127,38,36,monthly,42.90,card,4.0,12,0,Tue,no
+C0128,36,36,monthly,39.54,direct debit,1.8,19,0,Tue,no
+C0129,42,26,monthly,50.07,direct debit,2.3,4,2,Sun,no
+C0130,36,22,monthly,53.00,card,4.9,4,1,Mon,no
+C0131,27,9,monthly,51.96,card,2.0,6,0,Sun,no
+C0132,30,23,annual,37.31,card,4.0,7,0,Thu,no
+C0133,23,5,monthly,50.10,card,2.5,2,0,Mon,no
+C0134,42,16,monthly,40.88,direct debit,2.9,0,1,Sat,no
+C0135,36,8,monthly,42.09,direct debit,2.5,4,1,Mon,no
+C0136,32,23,monthly,57.64,card,3.5,1,2,Wed,no
+C0137,29,41,annual,32.28,card,1.5,6,0,Tue,no
+C0138,42,6,monthly,57.45,card,1.1,17,1,Sat,yes
+C0139,45,10,annual,30.69,card,1.6,6,0,Wed,no
+C0140,22,16,monthly,51.99,card,2.5,6,1,Fri,yes
+C0141,21,2,monthly,57.56,direct debit,2.1,7,0,Mon,yes
+C0142,47,3,monthly,47.33,card,3.3,9,0,Fri,no
+C0143,19,40,annual,32.04,direct debit,4.1,5,0,Fri,no
+C0144,43,19,monthly,40.25,card,1.1,6,0,Wed,no
+C0145,,9,monthly,41.19,direct debit,1.4,5,0,Sun,yes
+C0146,55,15,monthly,40.91,card,0.5,3,0,Thu,no
+C0147,45,10,monthly,46.03,card,5.0,3,0,Fri,no
+C0148,45,16,monthly,53.03,direct debit,2.8,10,0,Tue,no
+C0149,63,10,monthly,54.81,direct debit,3.0,3,1,Sun,no
+C0150,16,14,monthly,50.80,card,0.7,6,0,Tue,no
+C0151,30,24,annual,38.08,card,2.4,6,0,Fri,no
+C0152,46,23,annual,31.97,direct debit,3.1,1,1,Mon,no
+C0153,32,39,monthly,46.10,direct debit,2.1,1,0,Mon,no
+C0154,,20,monthly,39.26,direct debit,3.8,8,1,Mon,no
+C0155,36,15,monthly,44.61,card,5.4,2,3,Sun,no
+C0156,38,43,annual,39.95,card,1.2,3,0,Tue,no
+C0157,33,13,monthly,44.48,card,1.1,21,0,Sun,no
+C0158,30,1,annual,29.23,card,1.3,23,3,Fri,no
+C0159,29,26,annual,34.35,direct debit,4.5,4,1,Mon,no
+C0160,39,18,annual,31.45,direct debit,3.8,6,1,Thu,no
+C0161,27,15,monthly,41.78,card,2.2,26,0,Thu,no
+C0162,47,27,annual,42.96,direct debit,2.4,4,0,Tue,no
+C0163,44,10,monthly,52.54,direct debit,1.3,19,1,Fri,no
+C0164,49,1,monthly,42.90,direct debit,3.6,8,0,Sun,yes
+C0165,22,27,monthly,51.96,card,1.9,24,0,Sun,no
+C0166,,9,monthly,48.67,card,2.1,2,0,Thu,no
+C0167,36,6,annual,44.62,card,3.2,11,1,Sun,no
+C0168,71,1,annual,29.52,card,2.2,1,0,Sun,no
+C0169,51,26,monthly,49.37,card,2.1,13,1,Mon,no
+C0170,29,1,annual,41.37,card,2.4,3,0,Fri,yes
+C0171,41,34,monthly,42.29,card,3.4,0,0,Sat,no
+C0172,45,11,monthly,41.65,card,4.5,10,0,Mon,yes
+C0173,20,26,monthly,58.08,direct debit,3.2,0,0,Fri,no
+C0174,52,20,annual,42.89,direct debit,3.4,12,0,Sun,no
+C0175,34,48,monthly,46.10,card,2.1,2,0,Tue,no
+C0176,35,20,monthly,45.44,direct debit,1.5,7,3,Sun,yes
+C0177,36,34,monthly,56.97,card,3.3,0,0,Sun,no
+C0178,50,9,annual,42.25,card,2.6,1,2,Fri,no
+C0179,27,3,annual,36.62,direct debit,0.6,4,0,Fri,yes
+C0180,16,29,annual,37.14,card,2.0,4,0,Thu,no
+C0181,40,3,annual,40.49,card,2.3,1,0,Wed,no
+C0182,16,25,annual,33.21,card,1.7,1,0,Thu,no
+C0183,32,6,monthly,45.91,card,4.3,1,0,Thu,no
+C0184,50,18,monthly,55.04,direct debit,3.0,4,2,Thu,yes
+C0185,43,49,annual,32.13,card,4.2,0,0,Sat,no
+C0186,49,24,annual,41.80,card,2.7,17,2,Sat,no
+C0187,43,13,monthly,58.43,card,2.5,18,1,Wed,no
+C0188,65,21,monthly,50.06,card,1.2,1,1,Thu,no
+C0189,29,10,annual,31.99,card,2.4,9,1,Tue,no
+C0190,41,61,monthly,48.78,direct debit,2.4,8,0,Tue,no
+C0191,31,8,annual,42.54,direct debit,0.6,11,0,Wed,no
+C0192,47,14,monthly,55.08,card,1.7,2,0,Mon,yes
+C0193,35,23,monthly,41.03,direct debit,2.0,6,0,Sat,no
+C0194,57,19,annual,36.44,card,2.9,13,0,Mon,no
+C0195,30,21,monthly,50.31,card,3.0,2,1,Wed,no
+C0196,53,10,monthly,39.86,card,1.6,14,1,Tue,yes
+C0197,43,12,monthly,40.59,card,3.0,4,2,Tue,yes
+C0198,36,28,annual,43.20,direct debit,2.2,17,1,Wed,no
+C0199,43,27,monthly,40.44,direct debit,0.0,24,0,Sat,no
+C0200,39,20,monthly,48.54,card,1.8,14,0,Sun,no
+C0201,40,36,annual,39.97,card,3.8,18,0,Tue,no
+C0202,34,29,annual,37.19,direct debit,0.2,11,0,Tue,no
+C0203,28,27,monthly,42.78,card,2.5,8,0,Thu,no
+C0204,32,3,monthly,54.27,card,4.5,20,0,Wed,no
+C0205,16,20,monthly,58.03,direct debit,1.4,51,3,Sat,yes
+C0206,46,17,monthly,41.80,direct debit,2.4,6,0,Tue,no
+C0207,21,39,monthly,58.19,direct debit,0.7,36,0,Wed,no
+C0208,33,13,annual,36.66,card,4.5,3,1,Thu,no
+C0209,44,16,monthly,51.83,card,2.3,4,0,Wed,yes
+C0210,46,6,monthly,53.20,card,2.5,20,0,Fri,yes
+C0211,16,7,annual,32.39,direct debit,4.2,6,0,Sat,no
+C0212,35,40,monthly,55.40,card,3.3,11,0,Thu,no
+C0213,42,21,monthly,48.67,card,1.3,4,0,Thu,no
+C0214,37,49,annual,42.71,card,1.6,14,0,Sun,no
+C0215,52,13,annual,33.63,direct debit,3.0,13,2,Sun,no
+C0216,26,4,annual,40.20,direct debit,1.6,4,2,Sun,no
+C0217,16,12,monthly,52.29,direct debit,0.0,18,1,Mon,yes
+C0218,46,10,monthly,39.67,card,2.3,3,1,Sat,yes
+C0219,30,25,annual,38.85,direct debit,0.5,31,2,Sun,yes
+C0220,16,24,monthly,40.88,card,4.5,7,0,Sat,no
+C0221,34,22,monthly,42.81,card,2.6,1,0,Sat,no
+C0222,51,59,monthly,51.77,card,1.2,31,1,Wed,no
+C0223,21,35,annual,43.56,card,1.5,10,0,Sat,no
+C0224,64,7,annual,32.46,card,0.0,13,1,Fri,no
+C0225,26,30,monthly,40.80,direct debit,1.0,11,0,Sat,no
+C0226,37,15,annual,38.68,card,3.7,1,0,Wed,no
+C0227,21,13,monthly,46.05,card,5.3,2,0,Sat,no
+C0228,36,38,monthly,53.41,direct debit,3.3,13,0,Sat,no
+C0229,34,7,annual,30.20,direct debit,2.3,3,0,Sat,no
+C0230,18,28,monthly,48.83,card,1.8,32,0,Tue,no
+C0231,70,25,monthly,48.74,direct debit,1.2,3,1,Sun,no
+C0232,30,7,monthly,58.33,card,5.1,12,1,Tue,no
+C0233,30,3,annual,36.12,card,2.2,17,1,Sun,no
+C0234,48,14,monthly,48.94,direct debit,5.2,7,1,Mon,no
+C0235,58,32,annual,37.53,direct debit,4.2,2,0,Tue,no
+C0236,50,20,annual,40.01,card,0.1,10,0,Fri,no
+C0237,22,39,monthly,57.85,card,1.5,7,0,Thu,yes
+C0238,39,19,annual,40.42,card,1.5,14,3,Fri,no
+C0239,16,40,monthly,44.12,card,2.3,30,2,Wed,yes
+C0240,47,9,monthly,58.99,direct debit,2.3,9,0,Mon,no
+C0241,16,22,annual,29.20,card,6.0,6,1,Fri,no
+C0242,26,11,annual,31.01,direct debit,1.0,17,0,Thu,no
+C0243,36,14,monthly,40.24,card,2.7,4,1,Thu,no
+C0244,41,16,monthly,39.51,direct debit,3.2,2,0,Wed,no
+C0245,33,20,annual,44.04,card,2.4,17,0,Sun,no
+C0246,54,8,annual,39.04,card,2.5,30,3,Sat,yes
+C0247,45,21,annual,37.33,card,1.0,19,1,Tue,no
+C0248,,15,monthly,57.74,card,2.5,2,0,Mon,yes
+C0249,21,4,monthly,49.92,direct debit,3.1,7,0,Tue,no
+C0250,56,2,monthly,51.33,direct debit,2.8,8,1,Mon,no
+C0251,26,32,annual,29.05,direct debit,3.1,4,0,Fri,no
+C0252,57,13,annual,38.91,card,4.2,7,2,Fri,no
+C0253,60,4,monthly,53.75,direct debit,3.6,23,0,Thu,no
+C0254,42,45,monthly,41.04,direct debit,2.5,5,0,Fri,no
+C0255,48,23,monthly,40.71,direct debit,0.9,9,0,Sat,no
+C0256,16,19,annual,35.35,direct debit,1.6,11,0,Sat,no
+C0257,34,7,annual,42.19,direct debit,2.1,6,0,Thu,yes
+C0258,49,4,monthly,47.68,card,2.7,14,0,Fri,yes
+C0259,47,17,monthly,53.15,direct debit,1.8,5,0,Fri,no
+C0260,21,15,monthly,55.03,card,1.2,11,2,Sun,yes
+C0261,32,6,monthly,51.09,card,0.9,19,0,Sat,yes
+C0262,16,5,annual,37.82,direct debit,0.3,5,0,Wed,no
+C0263,41,5,monthly,47.13,card,2.1,6,0,Sun,no
+C0264,16,5,monthly,55.98,card,0.5,10,0,Wed,yes
+C0265,50,9,annual,42.44,card,1.1,6,0,Sat,yes
+C0266,50,19,monthly,43.46,card,1.9,4,0,Sun,no
+C0267,30,22,monthly,57.88,direct debit,0.7,3,1,Sat,yes
+C0268,42,15,monthly,44.50,direct debit,2.9,9,1,Mon,no
+C0269,33,17,monthly,39.52,card,3.4,1,0,Tue,no
+C0270,39,22,monthly,43.85,direct debit,1.7,20,1,Sat,yes
+C0271,22,2,monthly,46.33,direct debit,1.8,4,2,Mon,yes
+C0272,43,18,monthly,46.03,direct debit,3.1,3,0,Mon,no
+C0273,,36,monthly,49.49,card,1.5,4,0,Tue,no
+C0274,16,13,monthly,56.66,card,1.4,25,0,Thu,yes
+C0275,35,31,annual,37.18,card,4.0,3,0,Mon,no
+C0276,33,13,monthly,49.42,card,3.5,6,0,Tue,no
+C0277,39,23,monthly,45.80,direct debit,3.2,1,2,Wed,yes
+C0278,28,19,monthly,55.44,card,3.6,13,0,Fri,no
+C0279,59,5,annual,38.10,card,0.0,61,2,Thu,yes
+C0280,38,6,annual,32.75,direct debit,4.2,0,0,Sat,no
+C0281,39,40,monthly,49.06,card,2.9,3,3,Sun,yes
+C0282,38,27,monthly,52.44,card,3.7,1,0,Mon,no
+C0283,48,14,monthly,54.91,direct debit,2.9,29,0,Fri,yes
+C0284,43,12,monthly,50.79,direct debit,2.5,2,0,Tue,no
+C0285,41,7,monthly,54.48,card,2.0,12,1,Wed,no
+C0286,45,20,monthly,46.85,direct debit,2.9,12,3,Wed,yes
+C0287,16,8,monthly,39.66,direct debit,2.0,23,1,Fri,yes
+C0288,16,11,monthly,41.32,direct debit,3.5,3,0,Tue,no
+C0289,35,9,monthly,39.77,card,0.3,2,0,Sun,yes
+C0290,34,26,monthly,45.58,direct debit,1.7,1,2,Wed,no
+C0291,43,13,annual,43.28,direct debit,5.1,6,0,Sat,no
+C0292,36,17,monthly,46.13,card,1.6,12,0,Sun,no
+C0293,43,5,annual,44.24,direct debit,2.1,4,0,Thu,no
+C0294,21,9,monthly,48.61,direct debit,1.3,11,1,Mon,yes
+C0295,36,17,annual,36.78,card,2.8,6,1,Fri,no
+C0296,20,3,annual,40.87,direct debit,1.4,6,0,Wed,no
+C0297,41,13,annual,32.88,card,2.2,10,0,Wed,no
+C0298,16,15,annual,37.67,direct debit,3.5,1,2,Thu,no
+C0299,40,5,annual,39.55,direct debit,1.5,2,0,Wed,no
+C0300,18,30,annual,44.66,card,3.4,9,3,Tue,no
+C0301,31,19,annual,40.92,card,3.5,29,1,Sun,no
+C0302,47,13,monthly,45.61,card,3.8,7,1,Tue,no
+C0303,39,8,monthly,52.88,direct debit,2.6,5,3,Thu,yes
+C0304,16,3,monthly,51.95,card,6.0,9,1,Sat,no
+C0305,28,29,annual,31.35,direct debit,3.8,29,2,Tue,no
+C0306,18,10,monthly,47.82,card,2.8,3,0,Fri,no
+C0307,16,4,monthly,56.85,card,1.3,4,2,Sun,yes
+C0308,37,8,annual,30.90,direct debit,2.3,0,1,Sat,no
+C0309,43,21,monthly,56.10,direct debit,4.3,3,0,Mon,no
+C0310,41,18,monthly,42.26,card,4.6,1,1,Wed,no
+C0311,43,6,monthly,49.14,card,4.3,15,1,Mon,yes
+C0312,36,32,monthly,47.49,card,3.4,22,1,Fri,yes
+C0313,33,4,monthly,39.20,card,0.8,2,1,Wed,yes
+C0314,23,37,monthly,57.31,card,3.0,31,0,Sun,no
+C0315,31,17,monthly,48.10,direct debit,0.8,10,0,Tue,no
+C0316,20,11,monthly,58.09,card,0.5,0,0,Sat,no
+C0317,26,12,monthly,44.73,card,2.7,21,2,Wed,yes
+C0318,37,16,annual,34.12,card,3.1,4,1,Sun,no
+C0319,35,22,monthly,57.45,card,3.6,13,2,Tue,yes
+C0320,73,2,annual,36.55,direct debit,3.0,3,0,Tue,no
+C0321,20,8,annual,42.47,card,3.1,2,0,Wed,no
+C0322,34,16,monthly,52.70,card,1.1,10,0,Sun,no
+C0323,19,33,monthly,49.98,direct debit,2.3,1,1,Sat,no
+C0324,31,32,monthly,57.89,direct debit,0.4,26,0,Sat,no
+C0325,32,42,annual,40.52,direct debit,0.0,49,0,Thu,yes
+C0326,46,31,annual,38.31,direct debit,3.4,2,1,Sat,no
+C0327,31,7,annual,32.22,direct debit,1.4,14,1,Fri,no
+C0328,34,15,monthly,52.97,direct debit,3.5,9,0,Fri,no
+C0329,31,31,annual,37.30,direct debit,3.8,22,0,Sat,no
+C0330,19,29,monthly,39.57,card,1.6,1,0,Sun,no
+C0331,28,13,annual,34.75,direct debit,3.2,1,0,Fri,no
+C0332,31,22,monthly,57.54,direct debit,1.5,5,2,Thu,yes
+C0333,37,10,annual,31.89,direct debit,0.0,6,0,Fri,yes
+C0334,43,3,annual,41.10,card,2.6,4,0,Sat,no
+C0335,33,14,monthly,52.84,direct debit,1.8,1,0,Sun,no
+C0336,33,13,annual,41.45,card,1.8,14,2,Fri,no
+C0337,16,10,monthly,40.38,direct debit,5.0,7,0,Sun,no
+C0338,42,22,annual,40.95,card,0.4,11,1,Sat,no
+C0339,28,12,monthly,49.47,direct debit,2.9,21,3,Sun,yes
+C0340,45,20,annual,33.37,direct debit,1.1,60,0,Sat,yes
+C0341,,26,monthly,56.56,card,3.6,4,1,Sun,no
+C0342,34,63,annual,38.53,card,2.8,21,1,Tue,no
+C0343,,14,annual,43.71,card,2.9,4,1,Sun,no
+C0344,36,34,monthly,44.03,direct debit,1.2,19,1,Wed,yes
+C0345,40,18,annual,43.00,direct debit,1.4,18,0,Sat,no
+C0346,32,19,annual,31.61,direct debit,3.6,3,0,Wed,no
+C0347,29,14,annual,34.94,card,4.7,7,0,Thu,no
+C0348,43,17,monthly,41.68,direct debit,3.0,4,5,Sat,yes
+C0349,42,13,monthly,49.22,direct debit,1.2,16,1,Thu,no
+C0350,32,30,monthly,40.09,card,2.8,4,1,Sat,no
+C0351,16,8,annual,33.11,card,5.6,1,1,Mon,no
+C0352,41,3,monthly,43.64,card,2.5,14,0,Sat,no
+C0353,27,10,monthly,51.40,card,4.3,10,0,Wed,no
+C0354,39,9,monthly,54.74,card,1.4,18,0,Sat,no
+C0355,38,10,monthly,40.15,card,2.3,11,0,Tue,no
+C0356,16,13,monthly,56.01,card,3.2,13,0,Fri,no
+C0357,37,10,annual,33.88,card,2.9,2,0,Fri,no
+C0358,42,13,annual,31.88,card,1.4,16,1,Mon,no
+C0359,44,10,monthly,52.18,direct debit,1.3,3,1,Thu,yes
+C0360,37,20,monthly,47.05,card,3.7,7,1,Fri,no
+C0361,16,63,annual,38.48,card,3.9,7,0,Sat,no
+C0362,51,17,monthly,49.57,direct debit,4.4,3,1,Sun,no
+C0363,41,10,monthly,40.73,card,4.7,7,0,Wed,no
+C0364,22,1,monthly,56.57,card,2.6,12,0,Fri,no
+C0365,27,50,annual,32.79,card,2.0,7,0,Tue,no
+C0366,39,18,monthly,55.43,card,4.2,1,0,Sun,no
+C0367,44,13,annual,33.93,direct debit,3.3,2,0,Sun,no
+C0368,30,1,annual,43.43,card,1.1,18,1,Sun,no
+C0369,46,14,monthly,58.69,card,1.1,8,1,Thu,no
+C0370,16,17,annual,34.95,direct debit,3.0,4,0,Wed,no
+C0371,23,10,annual,38.21,direct debit,2.2,21,0,Sat,no
+C0372,16,4,monthly,50.24,card,2.4,5,0,Sat,no
+C0373,25,4,monthly,45.58,card,3.8,25,0,Tue,no
+C0374,54,50,monthly,45.45,card,3.4,9,2,Thu,no
+C0375,61,16,monthly,39.14,direct debit,4.1,14,0,Fri,no
+C0376,39,10,monthly,50.92,direct debit,0.0,17,1,Thu,yes
+C0377,28,15,annual,29.65,direct debit,2.7,14,0,Wed,no
+C0378,33,15,monthly,42.76,card,3.3,2,1,Tue,no
+C0379,42,4,monthly,39.81,card,0.4,7,0,Wed,no
+C0380,17,28,annual,43.59,direct debit,1.5,14,0,Tue,no
+C0381,29,13,monthly,56.58,card,1.3,2,1,Wed,yes
+C0382,53,16,annual,36.33,direct debit,2.4,4,1,Tue,no
+C0383,23,40,annual,35.10,card,4.5,8,0,Wed,no
+C0384,27,4,monthly,54.13,card,5.0,18,0,Fri,no
+C0385,36,8,monthly,45.56,card,1.3,3,1,Wed,no
+C0386,39,19,annual,29.32,card,3.1,14,1,Mon,no
+C0387,28,28,annual,42.48,direct debit,3.1,6,0,Sat,no
+C0388,37,9,annual,44.58,card,2.9,35,0,Thu,no
+C0389,43,9,monthly,39.02,direct debit,2.9,17,0,Fri,no
+C0390,,24,annual,39.57,direct debit,2.8,7,0,Thu,no
+C0391,34,60,annual,37.45,direct debit,4.6,10,3,Thu,no
+C0392,36,16,monthly,54.65,direct debit,3.8,0,0,Thu,no
+C0393,54,8,monthly,57.75,direct debit,1.0,25,1,Sat,yes
+C0394,,6,annual,38.35,direct debit,3.4,3,2,Sat,no
+C0395,20,13,monthly,39.41,card,3.6,11,2,Sun,yes
+C0396,39,27,monthly,54.84,direct debit,2.8,7,1,Thu,no
+C0397,49,72,annual,35.73,direct debit,3.9,3,0,Wed,no
+C0398,40,12,monthly,54.79,card,2.6,22,0,Mon,no
+C0399,35,16,monthly,39.13,direct debit,2.7,0,1,Thu,yes
+C0400,19,45,monthly,44.76,card,2.6,5,1,Sun,no
+C0401,35,19,monthly,54.03,direct debit,0.0,12,0,Tue,yes
+C0402,,18,annual,31.42,card,2.3,2,1,Sat,no
+C0403,21,39,annual,31.65,direct debit,1.5,10,1,Sat,no
+C0404,33,16,monthly,45.03,card,0.9,12,2,Fri,yes
+C0405,31,6,annual,44.87,direct debit,4.3,5,0,Thu,no
+C0406,28,34,annual,32.77,card,3.1,8,0,Sat,no
+C0407,39,3,monthly,47.78,direct debit,2.4,3,2,Mon,no
+C0408,41,30,annual,33.46,card,1.7,31,0,Mon,no
+C0409,41,15,monthly,50.05,direct debit,2.8,1,1,Tue,no
+C0410,24,12,annual,29.65,card,3.7,19,1,Sat,no
+C0411,16,12,annual,36.93,card,1.3,1,0,Thu,no
+C0412,39,13,annual,39.47,card,2.4,4,0,Tue,no
+C0413,,10,monthly,55.53,direct debit,3.5,5,0,Mon,yes
+C0414,58,21,annual,32.81,card,0.0,6,0,Thu,no
+C0415,59,11,monthly,57.64,direct debit,2.3,5,3,Wed,yes
+C0416,60,15,monthly,50.29,card,1.8,5,0,Tue,no
+C0417,25,2,monthly,47.84,direct debit,2.2,11,1,Mon,yes
+C0418,43,15,annual,39.17,card,1.7,5,0,Sat,no
+C0419,46,10,monthly,55.77,card,2.6,5,0,Sat,yes
+C0420,45,29,annual,32.86,card,4.9,2,1,Tue,no
+C0421,32,12,annual,42.83,card,2.0,40,0,Thu,yes
+C0422,51,26,monthly,53.99,card,2.8,2,1,Tue,yes
+C0423,36,24,monthly,52.53,card,5.0,4,0,Wed,no
+C0424,38,24,monthly,53.92,card,1.7,9,0,Mon,no
+C0425,18,13,annual,33.61,direct debit,4.8,3,1,Sun,no
+C0426,44,16,annual,37.54,card,2.4,0,0,Sat,no
+C0427,33,20,monthly,50.77,direct debit,4.7,6,0,Sun,no
+C0428,,16,annual,42.61,card,3.4,4,1,Wed,no
+C0429,39,12,monthly,56.12,card,2.8,0,0,Sun,yes
+C0430,38,7,annual,30.72,card,2.3,7,1,Thu,no
+C0431,35,15,annual,33.34,card,1.6,3,0,Tue,no
+C0432,45,3,annual,34.72,card,2.5,11,1,Wed,no
+C0433,34,2,annual,36.66,direct debit,3.6,0,0,Sat,no
+C0434,19,5,annual,36.90,direct debit,2.4,5,1,Sat,no
+C0435,43,24,monthly,46.84,direct debit,2.0,3,1,Sat,yes
+C0436,26,18,monthly,56.08,card,2.1,1,1,Tue,no
+C0437,20,24,monthly,47.28,card,3.7,15,1,Fri,no
+C0438,24,8,monthly,50.41,direct debit,4.0,4,0,Sun,no
+C0439,39,31,annual,38.89,card,1.5,5,0,Mon,no
+C0440,35,4,annual,36.37,card,1.5,16,1,Wed,no
+C0441,16,6,annual,31.09,card,2.9,5,1,Mon,no
+C0442,31,30,monthly,50.34,card,4.4,7,1,Mon,no
+C0443,,17,annual,35.59,direct debit,3.9,4,2,Sun,no
+C0444,31,24,monthly,55.20,card,0.8,7,1,Tue,no
+C0445,34,18,monthly,52.63,card,2.1,10,0,Tue,no
+C0446,49,9,annual,34.14,direct debit,1.2,0,0,Mon,no
+C0447,46,5,annual,38.42,direct debit,2.1,5,1,Sun,no
+C0448,48,2,annual,37.25,card,4.5,20,0,Thu,no
+C0449,16,47,monthly,58.76,card,0.6,2,1,Sat,no
+C0450,57,3,annual,30.95,direct debit,0.3,33,0,Tue,no
+C0451,44,38,monthly,57.38,card,1.3,3,1,Fri,no
+C0452,66,16,annual,33.81,card,2.8,16,0,Sun,no
+C0453,27,18,annual,35.90,card,3.2,1,0,Fri,no
+C0454,16,17,monthly,42.44,card,3.0,4,0,Thu,no
+C0455,36,22,monthly,49.87,direct debit,3.9,6,0,Tue,no
+C0456,33,8,monthly,54.31,direct debit,0.1,95,1,Tue,yes
+C0457,44,1,annual,30.36,direct debit,3.9,2,1,Fri,no
+C0458,49,9,monthly,56.36,direct debit,2.0,13,0,Thu,yes
+C0459,35,21,annual,41.37,direct debit,3.4,3,0,Mon,no
+C0460,33,6,annual,42.61,direct debit,0.7,23,1,Tue,no
+C0461,42,31,monthly,49.12,direct debit,2.4,9,0,Thu,no
+C0462,33,14,monthly,47.65,card,2.7,1,2,Tue,yes
+C0463,32,5,annual,40.59,card,3.9,5,0,Thu,no
+C0464,48,17,monthly,42.07,card,0.3,3,0,Wed,no
+C0465,51,21,monthly,55.75,card,2.4,3,0,Wed,no
+C0466,49,22,annual,37.81,card,1.0,10,1,Mon,no
+C0467,34,30,annual,41.33,card,3.1,2,0,Thu,no
+C0468,16,4,annual,34.07,direct debit,3.4,19,0,Tue,yes
+C0469,34,30,monthly,48.47,card,4.1,4,1,Fri,yes
+C0470,27,32,monthly,42.29,card,1.7,7,0,Sun,no
+C0471,34,5,monthly,53.10,card,3.6,6,0,Sun,yes
+C0472,28,6,monthly,54.91,card,4.2,3,0,Fri,no
+C0473,36,25,monthly,43.57,direct debit,0.3,8,0,Sat,no
+C0474,24,11,monthly,50.84,card,3.2,7,0,Sun,no
+C0475,21,36,monthly,42.09,card,3.6,14,0,Fri,no
+C0476,51,42,monthly,45.07,card,2.1,12,1,Tue,no
+C0477,24,5,monthly,56.78,direct debit,0.8,3,2,Thu,no
+C0478,36,7,annual,29.47,direct debit,3.6,15,0,Sat,no
+C0479,,16,annual,44.83,card,0.8,16,0,Fri,no
+C0480,47,1,monthly,43.50,card,2.2,18,1,Wed,no
+C0481,46,2,monthly,45.60,direct debit,2.3,4,0,Tue,no
+C0482,40,7,monthly,48.42,direct debit,3.3,16,0,Tue,no
+C0483,45,52,monthly,48.60,card,1.6,2,0,Wed,no
+C0484,52,18,monthly,58.95,card,1.5,16,1,Sat,no
+C0485,41,9,monthly,41.29,card,2.5,5,0,Thu,no
+C0486,16,6,monthly,56.04,card,3.7,0,1,Mon,no
+C0487,30,5,monthly,56.27,direct debit,5.4,16,0,Sun,no
+C0488,44,9,monthly,50.06,direct debit,0.4,40,0,Wed,yes
+C0489,28,9,monthly,45.88,direct debit,2.8,2,1,Wed,yes
+C0490,55,12,monthly,49.38,direct debit,1.0,4,0,Sat,no
+C0491,35,21,annual,33.01,card,3.7,10,1,Wed,no
+C0492,37,14,annual,40.94,direct debit,1.2,16,0,Fri,yes
+C0493,49,26,annual,41.32,card,1.5,13,2,Sun,no
+C0494,34,12,monthly,57.52,card,1.6,1,1,Thu,yes
+C0495,38,45,annual,29.39,direct debit,2.3,2,1,Fri,no
+C0496,47,26,monthly,49.29,card,2.8,1,0,Wed,no
+C0497,18,18,monthly,53.22,direct debit,3.0,5,0,Sun,no
+C0498,33,21,annual,32.88,direct debit,2.4,0,1,Mon,no
+C0499,46,9,monthly,57.09,direct debit,0.7,2,0,Tue,no
+C0500,37,12,monthly,42.69,direct debit,3.3,6,4,Sun,yes
+C0501,54,12,annual,31.57,card,2.3,1,1,Thu,no
+C0502,,8,annual,39.57,card,3.9,9,1,Tue,no
+C0503,16,4,annual,41.08,direct debit,1.5,1,1,Wed,no
+C0504,45,22,monthly,48.66,direct debit,0.3,46,1,Tue,yes
+C0505,46,29,monthly,55.74,direct debit,2.4,2,0,Thu,no
+C0506,34,20,annual,38.21,card,4.1,2,0,Tue,no
+C0507,41,14,monthly,54.24,card,2.6,0,0,Wed,no
+C0508,45,58,annual,43.02,card,2.1,12,1,Sun,no
+C0509,26,9,monthly,45.14,direct debit,1.3,7,1,Mon,yes
+C0510,28,18,monthly,47.91,direct debit,4.7,28,0,Sat,no
+C0511,38,32,monthly,45.45,direct debit,1.1,2,1,Mon,no
+C0512,47,5,annual,32.05,card,1.5,19,0,Thu,yes
+C0513,22,24,monthly,55.40,card,3.1,2,0,Fri,no
+C0514,34,47,monthly,44.13,card,0.0,27,0,Sun,yes
+C0515,,15,monthly,53.91,card,4.1,2,1,Tue,no
+C0516,41,17,monthly,40.47,card,3.2,5,0,Mon,no
+C0517,36,9,monthly,54.31,direct debit,3.6,1,1,Sat,no
+C0518,29,21,annual,41.65,card,3.1,8,1,Sun,no
+C0519,51,8,monthly,47.03,card,2.2,4,1,Thu,no
+C0520,30,14,annual,44.70,direct debit,1.0,0,0,Mon,yes
+C0521,32,4,annual,39.75,direct debit,2.2,3,2,Thu,no
+C0522,17,1,monthly,55.01,card,1.1,0,1,Wed,yes
+C0523,27,10,monthly,46.81,card,3.0,1,2,Thu,yes
+C0524,42,10,annual,43.60,direct debit,3.4,12,0,Mon,yes
+C0525,40,11,monthly,54.59,direct debit,4.3,3,0,Wed,no
+C0526,43,25,monthly,44.85,direct debit,2.9,10,1,Sun,no
+C0527,43,30,annual,32.77,card,3.6,10,0,Mon,no
+C0528,61,19,annual,36.95,card,2.0,0,1,Sun,no
+C0529,27,24,annual,40.68,direct debit,1.8,25,0,Thu,no
+C0530,17,8,monthly,40.74,card,3.0,4,1,Fri,no
+C0531,23,6,annual,32.38,card,1.9,14,1,Sun,no
+C0532,28,22,annual,44.65,direct debit,2.7,4,0,Tue,no
+C0533,24,5,monthly,56.39,card,1.0,5,1,Sun,yes
+C0534,37,5,annual,31.91,direct debit,1.3,15,0,Tue,no
+C0535,51,72,monthly,58.03,direct debit,3.2,19,0,Wed,no
+C0536,54,16,monthly,47.77,card,3.6,6,4,Thu,yes
+C0537,42,10,monthly,44.74,direct debit,1.1,0,0,Fri,no
+C0538,62,9,monthly,41.60,card,3.3,5,0,Wed,no
+C0539,32,4,monthly,49.02,direct debit,1.7,3,4,Sat,yes
+C0540,16,18,annual,39.43,direct debit,2.4,6,3,Mon,yes
+C0541,49,12,annual,40.20,direct debit,4.2,3,1,Fri,no
+C0542,16,29,monthly,39.08,card,3.4,2,0,Fri,no
+C0543,27,22,annual,42.71,direct debit,3.4,0,1,Thu,no
+C0544,42,11,annual,32.48,direct debit,4.9,0,0,Fri,no
+C0545,35,2,monthly,42.98,direct debit,1.5,12,0,Sat,no
+C0546,34,16,monthly,43.52,direct debit,1.1,5,0,Sun,no
+C0547,22,15,monthly,52.12,card,1.5,27,0,Tue,no
+C0548,36,1,monthly,45.55,direct debit,2.1,28,1,Thu,yes
+C0549,48,20,annual,39.80,card,0.0,37,1,Thu,yes
+C0550,36,5,monthly,56.81,card,2.1,7,0,Wed,yes
+C0551,26,30,monthly,51.05,direct debit,1.7,3,1,Sun,no
+C0552,21,14,monthly,52.89,direct debit,3.4,4,0,Thu,no
+C0553,26,9,monthly,46.31,direct debit,2.9,6,2,Fri,no
+C0554,41,17,annual,37.79,card,1.6,21,2,Tue,no
+C0555,,17,monthly,45.41,card,3.2,7,0,Wed,no
+C0556,26,16,monthly,58.29,card,3.3,2,0,Fri,no
+C0557,16,28,monthly,51.44,card,1.4,5,0,Wed,no
+C0558,41,18,monthly,44.55,direct debit,1.8,30,1,Sat,yes
+C0559,25,8,monthly,48.02,direct debit,0.0,7,0,Mon,yes
+C0560,44,12,monthly,55.71,card,1.0,17,1,Tue,yes
+C0561,27,38,monthly,52.37,card,1.4,2,0,Wed,no
+C0562,24,8,monthly,50.21,card,2.5,2,1,Wed,no
+C0563,38,20,annual,42.59,direct debit,1.2,25,0,Sat,no
+C0564,,28,annual,34.29,direct debit,1.7,6,0,Sun,no
+C0565,45,21,annual,32.12,card,0.8,9,0,Thu,no
+C0566,38,16,annual,33.24,card,2.6,3,2,Thu,no
+C0567,40,18,annual,33.37,card,3.0,4,1,Wed,no
+C0568,16,22,monthly,58.30,card,2.9,4,1,Thu,no
+C0569,23,7,monthly,50.98,direct debit,2.4,2,0,Fri,yes
+C0570,16,15,monthly,47.31,direct debit,0.4,4,1,Sat,no
+C0571,57,58,monthly,50.78,card,1.6,15,0,Sun,no
+C0572,54,20,annual,29.85,direct debit,1.9,4,0,Fri,no
+C0573,41,16,monthly,55.44,card,1.9,6,1,Wed,no
+C0574,,11,annual,40.04,card,2.5,25,0,Mon,yes
+C0575,17,8,annual,31.81,direct debit,4.3,0,1,Fri,no
+C0576,33,18,monthly,49.69,card,3.5,2,1,Sat,yes
+C0577,58,19,annual,32.21,card,1.1,8,2,Thu,no
+C0578,38,14,monthly,39.60,direct debit,3.3,15,1,Sun,no
+C0579,29,72,annual,36.58,direct debit,3.2,11,2,Wed,no
+C0580,16,8,monthly,42.53,card,1.4,22,2,Mon,yes
+C0581,53,6,monthly,40.04,direct debit,3.5,2,0,Fri,no
+C0582,,11,monthly,54.12,card,2.2,7,2,Mon,yes
+C0583,16,14,monthly,46.00,direct debit,0.6,39,0,Mon,no
+C0584,25,7,monthly,46.79,card,3.0,14,0,Fri,no
+C0585,21,18,annual,33.96,direct debit,2.7,5,2,Thu,no
+C0586,34,19,annual,36.42,card,2.1,1,0,Fri,no
+C0587,38,24,monthly,44.95,direct debit,2.4,7,0,Sat,no
+C0588,30,10,monthly,43.20,direct debit,1.5,0,0,Wed,no
+C0589,45,36,monthly,45.18,card,3.2,12,1,Fri,no
+C0590,37,23,monthly,43.06,direct debit,2.3,22,0,Thu,yes
+C0591,49,8,annual,35.67,card,2.6,11,0,Fri,no
+C0592,32,7,monthly,40.66,direct debit,2.9,2,0,Fri,no
+C0593,73,12,monthly,42.17,card,0.9,8,1,Wed,yes
+C0594,,19,monthly,47.34,card,1.2,8,0,Thu,no
+C0595,25,21,monthly,56.59,direct debit,0.0,12,0,Fri,yes
+C0596,24,23,monthly,40.15,card,3.1,15,2,Mon,no
+C0597,,56,annual,39.98,card,0.8,6,1,Tue,no
+C0598,16,3,annual,43.66,card,2.6,15,1,Mon,no
+C0599,,14,annual,36.28,card,2.9,6,2,Tue,no
+C0600,16,53,annual,30.33,card,3.2,1,0,Thu,no
+C0601,38,25,monthly,43.81,direct debit,0.8,29,0,Sun,no
+C0602,20,6,annual,35.54,direct debit,2.3,6,0,Sun,no
+C0603,31,17,annual,41.97,card,4.6,1,0,Sat,no
+C0604,43,13,annual,34.45,card,4.6,14,0,Thu,no
+C0605,64,13,annual,43.00,direct debit,3.7,10,1,Tue,no
+C0606,23,10,annual,33.38,direct debit,2.8,2,1,Wed,no
+C0607,34,16,annual,31.52,direct debit,1.1,6,0,Sat,no
+C0608,27,31,monthly,51.22,card,3.3,18,0,Sun,no
+C0609,26,10,annual,29.56,card,2.2,4,1,Sun,no
+C0610,27,23,monthly,45.92,direct debit,3.1,6,0,Wed,no
+C0611,46,26,monthly,54.81,card,1.6,15,1,Thu,no
+C0612,30,36,annual,31.28,card,2.2,4,1,Thu,no
+C0613,63,7,annual,30.78,card,2.6,16,0,Mon,no
+C0614,41,15,annual,31.12,direct debit,2.7,9,1,Mon,no
+C0615,24,9,monthly,44.56,card,3.0,6,1,Mon,yes
+C0616,32,16,annual,42.99,direct debit,1.6,7,0,Sat,no
+C0617,26,16,annual,44.11,direct debit,0.7,26,2,Tue,no
+C0618,46,6,monthly,42.42,card,4.5,9,1,Fri,yes
+C0619,16,17,monthly,47.51,direct debit,5.6,4,0,Wed,no
+C0620,20,57,monthly,48.74,direct debit,3.0,3,0,Sat,no
+C0621,29,21,annual,44.95,card,0.7,7,1,Mon,no
+C0622,44,4,monthly,40.89,direct debit,1.4,10,1,Wed,yes
+C0623,51,7,annual,33.57,card,3.1,0,0,Tue,no
+C0624,53,15,monthly,58.05,card,4.1,1,1,Thu,no
+C0625,42,7,annual,42.71,direct debit,0.8,36,0,Thu,yes
+C0626,35,34,monthly,46.63,direct debit,2.2,13,1,Tue,no
+C0627,46,4,annual,36.55,card,2.7,11,0,Fri,no
+C0628,22,21,monthly,51.01,direct debit,3.5,5,2,Sun,no
+C0629,16,3,monthly,40.85,direct debit,2.0,3,1,Mon,yes
+C0630,41,14,annual,42.67,direct debit,0.4,16,0,Mon,no
+C0631,24,6,annual,35.40,card,3.2,0,1,Sun,no
+C0632,35,24,annual,39.70,card,3.9,5,1,Fri,no
+C0633,37,31,monthly,44.99,card,2.3,0,0,Sun,no
+C0634,39,19,monthly,39.95,direct debit,2.9,4,0,Fri,no
+C0635,47,31,monthly,39.50,card,1.8,39,0,Sat,no
+C0636,46,1,monthly,47.60,direct debit,1.3,4,0,Tue,no
+C0637,38,17,annual,44.64,card,3.7,8,1,Thu,no
+C0638,31,21,annual,36.11,direct debit,2.9,4,0,Wed,no
+C0639,37,23,annual,34.48,direct debit,3.0,0,0,Sat,no
+C0640,29,20,annual,34.98,direct debit,4.4,0,1,Mon,no
+C0641,34,24,annual,31.14,direct debit,1.0,2,0,Mon,no
+C0642,67,17,annual,33.75,direct debit,1.7,2,0,Thu,no
+C0643,38,5,monthly,45.63,card,2.6,4,1,Sun,yes
+C0644,41,10,monthly,52.40,direct debit,1.7,3,2,Sun,yes
+C0645,28,34,annual,31.68,direct debit,3.4,5,0,Fri,no
+C0646,48,32,annual,34.54,direct debit,2.2,13,0,Thu,no
+C0647,45,21,monthly,56.35,card,1.1,0,0,Tue,no
+C0648,45,25,monthly,54.17,direct debit,2.5,1,0,Sun,no
+C0649,39,29,annual,38.79,card,2.6,23,1,Tue,no
+C0650,48,21,monthly,54.09,card,3.6,9,0,Mon,no
+C0651,51,34,monthly,56.04,card,2.9,1,0,Thu,no
+C0652,39,33,annual,32.10,card,3.0,1,1,Wed,no
+C0653,35,69,annual,34.52,card,2.8,15,1,Thu,no
+C0654,47,10,monthly,55.04,card,2.2,20,0,Sun,no
+C0655,25,10,annual,37.11,direct debit,1.5,7,2,Tue,no
+C0656,27,20,monthly,48.50,card,2.8,6,0,Sun,yes
+C0657,35,51,annual,36.15,card,2.0,1,0,Tue,no
+C0658,16,36,monthly,49.30,direct debit,4.6,4,2,Wed,no
+C0659,46,27,monthly,56.02,direct debit,4.1,5,0,Mon,no
+C0660,24,37,monthly,47.63,card,3.2,20,0,Fri,no
+C0661,30,22,monthly,55.39,card,2.9,1,0,Sun,no
+C0662,33,12,annual,34.39,direct debit,2.3,4,1,Sun,no
+C0663,36,59,monthly,58.24,direct debit,0.8,9,0,Tue,no
+C0664,32,20,monthly,43.98,direct debit,2.1,2,0,Sat,no
+C0665,35,33,monthly,53.19,card,2.5,12,1,Mon,yes
+C0666,35,1,annual,35.56,direct debit,2.7,3,0,Fri,no
+C0667,31,1,annual,34.06,direct debit,3.0,3,1,Fri,no
+C0668,27,17,annual,43.66,direct debit,3.6,11,2,Tue,no
+C0669,49,7,monthly,50.47,direct debit,1.5,1,2,Mon,yes
+C0670,16,18,monthly,50.58,direct debit,1.5,8,1,Mon,yes
+C0671,34,10,monthly,42.35,direct debit,4.3,2,0,Fri,no
+C0672,30,72,monthly,58.50,direct debit,3.4,4,0,Fri,no
+C0673,41,31,annual,39.91,direct debit,1.9,6,0,Mon,no
+C0674,19,40,annual,29.79,card,2.3,11,1,Thu,no
+C0675,30,2,monthly,54.92,card,2.3,8,1,Sat,yes
+C0676,35,27,monthly,47.82,direct debit,2.4,8,0,Tue,no
+C0677,49,13,annual,32.35,direct debit,3.0,7,0,Fri,no
+C0678,,40,monthly,42.78,card,5.7,4,0,Wed,no
+C0679,22,24,monthly,56.13,card,2.6,16,2,Tue,yes
+C0680,30,15,monthly,49.22,direct debit,3.3,0,2,Wed,no
+C0681,47,5,monthly,40.80,direct debit,0.2,23,0,Wed,no
+C0682,22,17,monthly,53.34,card,1.8,6,0,Thu,no
+C0683,35,34,monthly,44.00,card,4.0,1,1,Tue,no
+C0684,36,42,monthly,56.53,card,2.9,20,0,Wed,no
+C0685,31,11,annual,42.90,direct debit,0.0,54,1,Fri,yes
+C0686,68,68,monthly,43.01,direct debit,3.3,14,1,Wed,no
+C0687,31,32,monthly,40.70,direct debit,4.9,3,1,Fri,no
+C0688,41,7,annual,37.48,card,0.0,25,0,Mon,yes
+C0689,27,6,annual,34.83,direct debit,4.4,8,1,Mon,no
+C0690,,14,monthly,54.03,card,0.0,22,2,Sun,yes
+C0691,46,11,monthly,48.29,direct debit,3.6,7,0,Thu,no
+C0692,,22,annual,37.72,card,2.4,8,2,Fri,no
+C0693,35,16,monthly,44.23,card,0.0,16,0,Sat,yes
+C0694,25,12,monthly,44.56,direct debit,3.0,3,1,Tue,no
+C0695,22,3,annual,30.04,card,3.9,3,1,Sun,no
+C0696,48,24,monthly,42.30,direct debit,2.9,1,0,Wed,no
+C0697,29,3,annual,37.03,direct debit,3.2,13,2,Sun,no
+C0698,16,32,monthly,45.54,card,1.9,26,1,Wed,yes
+C0699,57,2,annual,43.75,card,0.0,20,0,Wed,yes
+C0700,26,3,monthly,43.97,direct debit,3.3,5,0,Fri,no
+C0701,33,7,monthly,40.17,direct debit,4.7,32,0,Tue,no
+C0702,,10,monthly,54.80,card,3.9,13,0,Fri,no
+C0703,34,9,monthly,49.25,card,0.0,41,0,Sun,yes
+C0704,,10,annual,38.11,direct debit,0.4,5,0,Fri,no
+C0705,21,19,monthly,52.24,card,1.3,16,2,Mon,no
+C0706,,7,monthly,51.61,direct debit,0.3,2,0,Fri,no
+C0707,34,19,annual,39.31,direct debit,2.5,2,1,Mon,no
+C0708,40,1,annual,35.36,card,2.9,6,1,Mon,no
+C0709,40,7,monthly,52.61,direct debit,0.5,6,0,Tue,no
+C0710,30,3,monthly,55.36,card,3.4,4,0,Wed,no
+C0711,36,32,annual,29.10,card,3.2,3,2,Mon,no
+C0712,16,8,annual,30.20,direct debit,1.7,11,2,Mon,no
+C0713,42,23,annual,35.89,direct debit,2.2,4,1,Sat,no
+C0714,38,2,annual,30.31,direct debit,0.0,16,0,Thu,yes
+C0715,60,41,annual,33.41,card,2.0,20,0,Tue,no
+C0716,36,16,monthly,58.24,direct debit,2.4,16,2,Thu,yes
+C0717,25,15,monthly,40.70,card,2.6,0,0,Fri,no
+C0718,35,3,monthly,55.72,card,2.9,2,0,Sat,no
+C0719,,6,annual,43.66,card,2.7,16,2,Wed,no
+C0720,41,12,annual,38.36,card,2.1,0,0,Tue,no
+C0721,,6,monthly,49.50,card,2.8,2,1,Sun,yes
+C0722,,30,monthly,57.56,direct debit,3.7,7,0,Fri,no
+C0723,16,16,monthly,58.20,card,2.3,7,0,Sun,no
+C0724,39,6,annual,40.99,direct debit,2.8,5,0,Wed,no
+C0725,53,27,monthly,45.98,direct debit,2.2,5,0,Mon,no
+C0726,37,11,monthly,52.96,card,1.6,11,1,Wed,no
+C0727,46,26,monthly,43.43,card,3.1,10,0,Wed,no
+C0728,48,10,monthly,45.50,card,1.7,16,2,Sat,yes
+C0729,39,22,monthly,39.47,card,2.9,5,0,Sat,no
+C0730,26,11,monthly,42.07,direct debit,2.4,1,1,Mon,no
+C0731,38,30,monthly,50.25,direct debit,2.0,8,1,Fri,no
+C0732,50,2,monthly,52.06,direct debit,2.0,12,0,Wed,no
+C0733,42,5,monthly,51.98,card,1.7,33,0,Fri,no
+C0734,45,13,monthly,54.57,card,0.3,13,1,Wed,yes
+C0735,30,8,monthly,47.31,card,2.9,3,0,Thu,no
+C0736,34,10,annual,41.13,direct debit,2.7,17,0,Sat,no
+C0737,35,24,monthly,39.31,card,3.5,0,1,Wed,no
+C0738,,10,monthly,43.13,card,1.7,4,1,Tue,no
+C0739,,19,monthly,45.25,direct debit,4.9,6,0,Fri,no
+C0740,16,7,monthly,42.56,direct debit,1.9,3,2,Sun,yes
+C0741,36,2,monthly,39.40,card,1.3,21,0,Thu,no
+C0742,35,26,monthly,42.15,direct debit,1.1,11,0,Sun,no
+C0743,,48,annual,35.54,card,0.1,91,0,Tue,yes
+C0744,44,18,monthly,51.59,card,4.4,4,0,Sat,no
+C0745,27,14,monthly,57.71,card,4.2,1,2,Sun,no
+C0746,32,16,monthly,54.96,card,3.2,15,0,Wed,no
+C0747,58,37,monthly,50.36,direct debit,1.2,7,0,Tue,no
+C0748,48,18,monthly,41.75,card,4.8,10,0,Fri,no
+C0749,43,27,annual,37.12,direct debit,1.9,6,0,Sun,no
+C0750,41,26,annual,44.05,card,2.1,1,2,Mon,no
+C0751,34,32,monthly,47.62,direct debit,4.3,1,1,Fri,no
+C0752,60,14,monthly,46.81,direct debit,3.3,3,1,Sun,no
+C0753,46,9,monthly,47.56,card,5.3,1,0,Mon,no
+C0754,,22,monthly,44.60,direct debit,2.7,1,1,Thu,no
+C0755,19,30,annual,37.65,direct debit,1.9,27,1,Mon,no
+C0756,43,34,monthly,55.82,direct debit,1.6,2,2,Tue,yes
+C0757,35,41,monthly,54.37,card,0.0,23,0,Thu,yes
+C0758,19,28,annual,33.39,direct debit,2.0,0,1,Wed,no
+C0759,41,9,monthly,49.77,card,3.9,4,1,Mon,no
+C0760,33,18,monthly,39.62,direct debit,3.2,2,0,Sat,no
+C0761,42,16,annual,35.58,direct debit,2.4,4,1,Tue,no
+C0762,41,15,monthly,49.90,card,1.1,23,1,Sun,yes
+C0763,29,22,monthly,44.41,direct debit,2.7,3,0,Tue,no
+C0764,44,13,monthly,45.56,direct debit,3.7,8,0,Thu,no
+C0765,30,13,annual,41.59,direct debit,3.0,2,3,Sat,no
+C0766,31,49,monthly,51.49,card,2.6,10,0,Thu,no
+C0767,30,14,monthly,48.52,card,1.4,2,1,Wed,no
+C0768,,31,monthly,51.42,card,3.5,8,0,Sat,no
+C0769,33,33,monthly,47.27,card,0.0,37,1,Mon,yes
+C0770,,18,annual,40.84,direct debit,2.9,0,0,Sat,no
+C0771,57,13,monthly,44.81,card,5.7,0,1,Fri,no
+C0772,27,7,monthly,47.80,direct debit,0.4,17,0,Sat,yes
+C0773,16,3,monthly,52.71,direct debit,2.1,3,1,Wed,yes
+C0774,49,24,annual,29.17,direct debit,2.4,16,0,Wed,no
+C0775,32,20,monthly,54.90,card,1.8,45,1,Fri,yes
+C0776,26,26,annual,31.50,direct debit,3.7,5,0,Fri,no
+C0777,29,10,annual,43.06,direct debit,3.0,7,0,Sun,yes
+C0778,,53,monthly,51.85,direct debit,2.6,3,0,Sun,no
+C0779,,22,annual,33.40,card,3.4,24,0,Mon,no
+C0780,38,14,annual,35.87,direct debit,2.4,8,0,Tue,no
+C0781,51,1,monthly,58.18,card,6.0,4,1,Sun,yes
+C0782,42,11,annual,33.82,direct debit,2.6,5,2,Wed,no
+C0783,32,27,monthly,53.65,card,2.7,1,0,Fri,no
+C0784,31,40,annual,39.49,card,0.2,24,0,Mon,no
+C0785,43,16,annual,31.19,direct debit,1.7,2,1,Mon,no
+C0786,46,44,monthly,44.67,card,3.9,1,0,Wed,no
+C0787,48,7,annual,32.23,direct debit,0.7,17,0,Sat,no
+C0788,,21,monthly,44.55,direct debit,0.0,2,0,Sat,no
+C0789,38,21,annual,41.89,card,2.4,6,2,Sun,no
+C0790,43,24,annual,31.01,card,4.2,6,1,Tue,no
+C0791,31,17,monthly,51.08,card,2.5,1,0,Tue,no
+C0792,22,20,monthly,43.40,direct debit,2.0,3,0,Thu,no
+C0793,26,6,monthly,55.09,direct debit,0.0,41,1,Thu,yes
+C0794,33,37,monthly,47.75,card,3.0,6,0,Mon,no
+C0795,44,29,monthly,53.12,card,3.3,3,0,Thu,no
+C0796,51,19,monthly,40.63,card,0.1,6,3,Sun,yes
+C0797,20,30,monthly,48.40,direct debit,3.9,6,0,Tue,no
+C0798,29,38,monthly,39.56,card,3.4,3,1,Sat,no
+C0799,32,23,annual,33.34,card,3.9,4,2,Thu,no
+C0800,46,57,annual,41.40,direct debit,3.2,8,2,Thu,no
+C0801,30,25,annual,39.60,card,3.2,14,1,Fri,no
+C0802,31,7,monthly,45.48,card,3.1,29,1,Fri,yes
+C0803,19,19,annual,33.69,direct debit,3.5,10,0,Fri,no
+C0804,42,31,monthly,44.15,direct debit,0.0,31,3,Mon,yes
+C0805,34,38,monthly,51.40,card,0.4,67,0,Wed,yes
+C0806,28,18,monthly,48.34,direct debit,1.4,4,0,Sat,no
+C0807,33,7,annual,35.93,card,2.2,6,2,Mon,no
+C0808,50,13,monthly,43.07,direct debit,2.9,5,0,Sat,no
+C0809,24,4,monthly,41.23,card,2.8,8,1,Thu,no
+C0810,26,27,annual,38.35,direct debit,3.9,8,0,Mon,no
+C0811,51,11,monthly,58.98,card,3.9,21,2,Mon,yes
+C0812,37,8,monthly,47.25,direct debit,1.3,2,0,Sun,yes
+C0813,44,29,annual,32.55,direct debit,2.7,6,2,Mon,no
+C0814,41,44,monthly,58.06,card,1.3,5,1,Mon,no
+C0815,36,8,monthly,39.40,card,2.2,2,2,Mon,yes
+C0816,32,18,annual,34.82,direct debit,2.8,1,1,Fri,no
+C0817,46,13,annual,31.40,card,0.0,11,0,Sun,no
+C0818,50,39,monthly,57.29,direct debit,5.5,3,0,Tue,no
+C0819,49,15,annual,38.64,direct debit,3.1,17,1,Sat,no
+C0820,22,6,monthly,48.27,card,1.6,5,0,Sat,yes
+C0821,52,15,monthly,58.49,card,4.9,5,1,Tue,yes
+C0822,32,34,monthly,39.79,direct debit,1.9,10,2,Mon,no
+C0823,27,13,monthly,58.74,card,2.6,7,0,Thu,no
+C0824,34,9,annual,40.12,direct debit,1.8,5,1,Mon,no
+C0825,46,14,annual,35.30,card,4.5,15,0,Mon,no
+C0826,42,6,monthly,44.10,card,2.3,18,3,Thu,no
+C0827,33,13,monthly,41.85,card,2.6,6,2,Sat,yes
+C0828,46,10,monthly,52.27,card,4.0,1,2,Sun,no
+C0829,38,64,annual,36.07,direct debit,3.2,4,0,Fri,no
+C0830,29,2,monthly,49.46,card,2.3,3,0,Tue,no
+C0831,28,7,annual,40.07,direct debit,3.8,5,0,Wed,no
+C0832,41,9,monthly,51.40,direct debit,5.7,4,0,Fri,no
+C0833,35,6,monthly,45.22,card,2.8,6,0,Tue,no
+C0834,19,21,annual,37.10,card,2.6,8,1,Thu,no
+C0835,46,8,annual,43.22,direct debit,2.6,9,0,Sat,no
+C0836,30,4,monthly,42.85,direct debit,4.1,7,0,Sat,no
+C0837,55,16,annual,36.98,direct debit,1.6,13,0,Mon,no
+C0838,19,12,annual,33.62,card,2.0,14,1,Wed,no
+C0839,34,9,monthly,53.10,direct debit,0.4,10,0,Tue,yes
+C0840,28,39,monthly,49.61,card,0.9,34,1,Thu,yes
+C0841,24,21,monthly,46.49,direct debit,1.7,31,0,Tue,yes
+C0842,30,20,annual,38.15,card,2.3,3,1,Sun,no
+C0843,57,22,monthly,55.26,direct debit,4.7,15,3,Sun,yes
+C0844,38,21,monthly,56.62,card,3.1,8,2,Wed,yes
+C0845,26,13,monthly,49.94,direct debit,1.2,10,1,Wed,no
+C0846,16,8,annual,32.47,card,1.5,2,1,Thu,no
+C0847,16,17,monthly,49.23,direct debit,4.2,6,0,Mon,yes
+C0848,30,12,annual,36.45,card,3.9,4,0,Sun,no
+C0849,28,2,monthly,56.31,direct debit,2.4,44,1,Sat,yes
+C0850,33,6,annual,44.06,card,1.8,16,0,Wed,no
+C0851,16,11,monthly,46.92,card,3.9,5,0,Thu,no
+C0852,35,29,monthly,45.10,direct debit,1.1,19,1,Wed,no
+C0853,48,17,annual,40.98,card,2.9,5,1,Tue,no
+C0854,55,7,annual,39.69,card,5.4,1,0,Wed,no
+C0855,16,5,monthly,52.21,direct debit,2.7,19,1,Mon,no
+C0856,,33,monthly,47.61,direct debit,1.4,9,2,Sat,yes
+C0857,26,13,annual,35.23,direct debit,2.9,3,0,Fri,no
+C0858,38,1,annual,31.58,card,1.8,11,0,Sun,yes
+C0859,21,14,monthly,45.92,card,0.6,31,1,Mon,yes
+C0860,56,25,monthly,57.46,direct debit,3.3,11,1,Fri,yes
+C0861,37,5,annual,36.59,card,3.9,4,0,Thu,no
+C0862,35,16,annual,34.46,direct debit,2.0,1,1,Fri,no
+C0863,55,17,annual,32.46,card,1.9,18,1,Sun,no
+C0864,36,6,monthly,55.57,direct debit,1.1,8,1,Wed,no
+C0865,41,36,monthly,41.78,direct debit,2.2,0,0,Mon,no
+C0866,27,17,annual,33.59,card,1.7,2,2,Mon,no
+C0867,20,11,annual,41.12,card,1.1,1,1,Thu,no
+C0868,29,13,annual,39.08,card,4.9,7,1,Tue,no
+C0869,62,5,monthly,49.20,card,3.0,17,0,Mon,no
+C0870,44,4,monthly,39.72,direct debit,3.1,10,2,Tue,no
+C0871,39,10,annual,39.10,card,3.5,2,0,Tue,no
+C0872,24,11,monthly,44.27,card,3.4,19,1,Mon,yes
+C0873,47,12,annual,34.82,card,1.9,2,0,Thu,no
+C0874,20,38,monthly,51.98,direct debit,2.8,15,0,Fri,no
+C0875,17,24,annual,39.11,card,2.1,7,0,Wed,no
+C0876,29,2,annual,32.01,card,3.0,0,0,Mon,no
+C0877,59,33,monthly,40.46,direct debit,2.8,2,1,Fri,no
+C0878,59,10,monthly,42.71,card,1.9,1,0,Mon,no
+C0879,31,26,annual,38.52,card,0.7,12,1,Sat,no
+C0880,28,11,monthly,51.17,direct debit,2.6,12,1,Wed,yes
+C0881,16,16,monthly,42.56,card,2.1,10,1,Wed,yes
+C0882,37,5,annual,41.81,direct debit,0.0,59,2,Tue,yes
+C0883,38,19,annual,38.52,direct debit,3.1,8,0,Tue,no
+C0884,45,28,monthly,40.82,direct debit,3.7,1,1,Tue,no
+C0885,47,3,monthly,56.51,card,5.7,8,0,Thu,no
+C0886,34,28,monthly,44.91,card,1.9,8,1,Tue,no
+C0887,43,8,monthly,47.51,card,1.7,6,0,Fri,no
+C0888,28,46,monthly,58.18,card,1.0,24,1,Tue,yes
+C0889,42,26,monthly,57.89,card,2.7,35,0,Thu,yes
+C0890,30,23,annual,44.69,direct debit,2.7,4,0,Thu,no
+C0891,42,13,monthly,40.38,direct debit,1.3,8,1,Fri,yes
+C0892,41,71,annual,32.79,card,2.2,9,2,Sat,no
+C0893,37,10,monthly,58.78,direct debit,0.0,38,2,Thu,yes
+C0894,46,6,monthly,57.94,direct debit,3.6,9,1,Sat,yes
+C0895,17,9,annual,34.77,direct debit,1.4,1,0,Tue,no
+C0896,23,31,annual,40.43,direct debit,2.4,0,0,Sat,no
+C0897,33,16,monthly,45.31,direct debit,0.5,16,1,Wed,yes
+C0898,19,14,monthly,41.59,card,1.6,2,1,Fri,no
+C0899,31,10,monthly,52.90,card,2.0,4,0,Thu,no
+C0900,32,14,monthly,44.48,direct debit,2.4,7,0,Sun,no
+C0901,52,10,monthly,45.90,direct debit,3.0,1,1,Tue,no
+C0902,38,24,monthly,40.81,direct debit,4.3,11,0,Thu,no
+C0903,48,12,monthly,48.96,direct debit,3.4,6,0,Tue,no
+C0904,40,9,monthly,42.16,card,3.7,0,0,Fri,no
+C0905,30,29,annual,29.50,card,4.3,0,1,Mon,no
+C0906,38,6,annual,38.94,direct debit,3.1,3,0,Wed,no
+C0907,45,16,monthly,58.08,card,2.4,3,1,Mon,yes
+C0908,50,2,monthly,41.90,direct debit,3.7,6,0,Wed,no
+C0909,34,4,monthly,49.44,direct debit,3.8,1,1,Thu,no
+C0910,16,11,monthly,42.94,direct debit,3.2,6,1,Wed,yes
+C0911,16,10,annual,38.31,card,0.5,12,0,Wed,no
+C0912,32,10,annual,35.59,direct debit,1.3,7,0,Tue,no
+C0913,16,26,annual,36.44,card,2.0,23,0,Sat,no
+C0914,58,27,annual,32.33,direct debit,3.4,6,0,Sat,no
+C0915,43,19,annual,41.99,card,2.4,0,2,Thu,no
+C0916,28,6,annual,43.62,direct debit,3.9,6,0,Mon,no
+C0917,23,14,monthly,40.75,card,4.1,1,1,Mon,no
+C0918,48,50,monthly,47.82,card,4.0,3,0,Fri,no
+C0919,23,67,monthly,50.62,card,4.0,3,0,Sun,no
+C0920,24,30,monthly,43.68,card,1.1,6,1,Sun,no
+C0921,,6,monthly,46.44,card,3.0,2,0,Wed,no
+C0922,37,14,annual,34.32,direct debit,1.6,14,0,Thu,no
+C0923,43,18,annual,39.13,direct debit,0.3,17,1,Tue,no
+C0924,50,16,monthly,48.34,card,2.0,5,1,Mon,yes
+C0925,49,32,monthly,58.81,direct debit,4.1,14,2,Sat,yes
+C0926,36,25,monthly,58.93,direct debit,3.0,6,0,Wed,no
+C0927,48,6,monthly,58.59,direct debit,5.0,5,1,Thu,no
+C0928,28,9,annual,42.68,card,2.6,3,0,Wed,no
+C0929,16,29,monthly,40.61,card,5.6,5,0,Wed,no
+C0930,28,39,annual,34.69,direct debit,2.6,3,1,Sun,no
+C0931,26,18,monthly,43.75,card,2.4,9,1,Sat,no
+C0932,28,42,monthly,39.28,card,0.7,6,0,Fri,no
+C0933,24,17,monthly,40.90,direct debit,3.8,4,0,Wed,no
+C0934,30,7,annual,36.54,card,1.7,13,1,Sat,yes
+C0935,43,24,annual,34.65,direct debit,1.6,0,0,Wed,no
+C0936,57,72,monthly,42.61,card,4.1,2,0,Thu,no
+C0937,16,5,annual,32.49,direct debit,3.9,6,0,Tue,no
+C0938,21,41,monthly,46.14,direct debit,3.9,1,0,Fri,no
+C0939,27,23,annual,41.27,direct debit,1.9,7,0,Mon,no
+C0940,45,8,monthly,43.82,direct debit,2.3,11,0,Sat,no
+C0941,34,2,monthly,49.77,direct debit,2.3,2,1,Fri,yes
+C0942,27,1,annual,36.03,card,3.4,1,0,Mon,no
+C0943,45,10,monthly,48.91,direct debit,4.4,6,0,Thu,no
+C0944,47,20,monthly,42.05,direct debit,2.9,3,0,Tue,no
+C0945,36,28,monthly,42.23,card,5.0,0,1,Thu,yes
+C0946,26,33,monthly,51.24,card,3.6,2,0,Mon,no
+C0947,39,19,annual,32.76,card,2.1,3,1,Sat,no
+C0948,33,17,annual,37.51,direct debit,3.5,7,2,Thu,yes
+C0949,33,11,annual,32.27,direct debit,4.6,17,0,Wed,no
+C0950,30,20,monthly,39.86,card,5.0,3,0,Sun,no
+C0951,47,9,monthly,50.30,card,3.9,4,0,Fri,no
+C0952,39,5,monthly,49.97,direct debit,2.4,3,0,Fri,no
+C0953,48,16,monthly,44.01,card,2.1,2,1,Tue,no
+C0954,52,26,monthly,48.06,direct debit,3.1,18,0,Thu,no
+C0955,42,4,annual,38.61,card,4.6,2,0,Fri,no
+C0956,30,10,annual,36.00,card,3.0,20,2,Sun,no
+C0957,48,15,annual,43.71,card,3.0,3,1,Fri,no
+C0958,,15,monthly,42.87,direct debit,2.5,49,1,Tue,yes
+C0959,67,22,monthly,45.30,direct debit,2.0,3,1,Fri,no
+C0960,40,49,monthly,57.05,card,2.2,2,0,Mon,no
+C0961,44,1,monthly,54.93,card,2.6,31,1,Wed,yes
+C0962,39,51,monthly,57.94,card,4.6,8,0,Sun,no
+C0963,35,48,monthly,52.04,card,2.1,12,2,Sat,no
+C0964,33,28,monthly,52.26,direct debit,2.5,27,1,Sun,yes
+C0965,40,18,annual,38.47,card,1.3,10,0,Wed,no
+C0966,42,9,monthly,57.10,card,3.3,2,1,Fri,no
+C0967,50,28,annual,29.12,card,4.2,4,1,Fri,no
+C0968,40,18,monthly,46.10,card,4.5,1,0,Tue,no
+C0969,30,12,monthly,51.81,card,2.7,7,1,Sun,no
+C0970,32,28,monthly,49.92,card,3.1,4,0,Sun,no
+C0971,,31,monthly,41.48,card,2.2,1,1,Mon,no
+C0972,,38,monthly,46.85,card,3.1,4,0,Sat,no
+C0973,30,8,monthly,45.27,card,2.8,2,0,Thu,no
+C0974,48,35,annual,32.04,direct debit,2.5,12,0,Fri,no
+C0975,39,12,monthly,46.58,card,2.6,5,1,Thu,yes
+C0976,40,18,annual,41.21,card,3.0,8,0,Tue,no
+C0977,35,20,monthly,47.85,card,2.0,8,0,Mon,no
+C0978,27,33,monthly,54.07,direct debit,2.1,2,0,Thu,no
+C0979,24,26,monthly,41.71,direct debit,4.6,14,0,Sat,no
+C0980,57,12,monthly,57.49,direct debit,5.9,1,0,Sat,no
+C0981,37,1,annual,32.93,direct debit,0.8,5,1,Tue,no
+C0982,50,22,annual,44.98,direct debit,0.8,0,0,Sun,no
+C0983,53,17,annual,32.67,card,1.2,11,0,Wed,no
+C0984,31,5,monthly,44.30,direct debit,2.3,1,0,Thu,no
+C0985,41,19,monthly,46.33,direct debit,3.6,10,0,Wed,no
+C0986,37,15,annual,44.68,card,3.2,3,0,Thu,no
+C0987,22,38,monthly,57.99,card,2.6,3,0,Thu,no
+C0988,34,53,monthly,52.38,card,3.1,1,0,Fri,no
+C0989,43,30,monthly,49.94,card,1.5,20,1,Thu,no
+C0990,30,15,annual,30.92,direct debit,2.1,32,2,Thu,yes
+C0991,32,16,annual,42.07,card,2.4,3,0,Fri,no
+C0992,34,8,annual,33.39,direct debit,0.3,8,0,Wed,no
+C0993,61,9,annual,37.79,direct debit,0.9,11,0,Thu,no
+C0994,16,14,monthly,58.07,card,0.9,9,0,Mon,yes
+C0995,42,13,annual,38.64,card,3.4,19,0,Sun,no
+C0996,33,4,monthly,55.00,direct debit,2.7,7,1,Mon,yes
+C0997,28,38,annual,31.70,direct debit,3.2,24,1,Sun,no
+C0998,33,42,monthly,53.07,card,0.0,56,0,Sat,yes
+C0999,44,38,annual,33.83,card,0.5,9,2,Sun,no
+C1000,45,43,monthly,50.72,direct debit,3.3,4,0,Mon,no

@@ -5,8 +5,9 @@
 Usage:
     python build.py deck NAME      build one deck (lecture and handout PDFs)
     python build.py watch NAME     rebuild the lecture PDF on every save
+    python build.py datasets       regenerate datasets/*/*.csv
     python build.py figures        regenerate figures/out/*.svg
-    python build.py all            figures, then every deck
+    python build.py all            datasets, figures, then every deck
     python build.py check          look for characters we do not want in sources
     python build.py release X.Y.Z  build everything and prepare release vX.Y.Z
     python build.py release X.Y.Z --publish
@@ -37,6 +38,7 @@ TEMPLATE = ROOT / "template"
 CATALOG = "00-template-catalog"
 BUILD = ROOT / "build"
 FIG_SRC = ROOT / "figures" / "src"
+DATASETS = ROOT / "datasets"
 CHANGELOG = ROOT / "CHANGELOG.md"
 
 # Futura Std cannot be published (see fonts/futura/README.txt). It is looked
@@ -89,6 +91,12 @@ def typst(command: str, *args: str) -> list[str]:
         "--pdf-standard", "a-2b",
         *args,
     ]  # fmt: skip
+
+
+def build_datasets() -> None:
+    print("Datasets:")
+    for script in sorted(DATASETS.glob("*/generate.py")):
+        subprocess.run([sys.executable, script.name], cwd=script.parent, check=True)
 
 
 def build_figures() -> None:
@@ -246,11 +254,13 @@ def release(version: str, publish: bool) -> None:
     notes = release_notes(version)
 
     check()
+    build_datasets()
     build_figures()
     # Compare contents, as `git diff` does, so that line endings alone do
     # not count as a change.
-    if subprocess.run(["git", "diff", "--quiet", "--", "figures/out"], cwd=ROOT).returncode:
-        sys.exit("The figures changed when rebuilt. Commit them first.")
+    generated = ["git", "diff", "--quiet", "--", "datasets", "figures/out"]
+    if subprocess.run(generated, cwd=ROOT).returncode:
+        sys.exit("The datasets or figures changed when rebuilt. Commit them first.")
     decks = list(deck_sources())
     for name in decks:
         build_deck(name)
@@ -301,9 +311,12 @@ def main(argv: list[str]) -> None:
             build_deck(name)
         case ["watch", name]:
             watch_deck(name)
+        case ["datasets"]:
+            build_datasets()
         case ["figures"]:
             build_figures()
         case ["all"]:
+            build_datasets()
             build_figures()
             for name in deck_sources():
                 build_deck(name)

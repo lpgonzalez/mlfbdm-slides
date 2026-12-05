@@ -17,6 +17,11 @@ versión de clase y en handout.
 
 ### Añadido
 
+- Conjuntos de datos para toda la asignatura en `datasets/`: fuga de
+  clientes de Overfit Gym (clasificación) y alquiler de pisos en Gradient
+  Falls (regresión), sintéticos y reproducibles con semilla 42, y play
+  tennis para construir un árbol a mano. Nuevo comando
+  `python build.py datasets`, que también ejecutan `all` y `release`.
 - Presentación 01, introducción a la asignatura, con tres figuras nuevas
   generadas con Python (las tres tareas del curso, un ejemplo de
   clasificación y otro de regresión).
