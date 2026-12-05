@@ -17,6 +17,10 @@ versión de clase y en handout.
 
 ### Añadido
 
+- Presentación 02.2, evaluación de modelos (train/test, validación
+  cruzada, estratificación, medidas de clasificación y regresión, modelos
+  triviales, cómo elegir el reparto train/test para un problema, grupos y
+  series temporales), ahora antes de los árboles, con cinco figuras nuevas.
 - Componente `#notation(...)` en la plantilla, para explicar junto a cada
   fórmula qué es cada símbolo; con ejemplo en el catálogo.
 - Presentación 02.1, conceptos básicos y KNN, en clasificación y en
