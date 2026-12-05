@@ -36,12 +36,32 @@ de diapositiva y componentes disponibles, y su código fuente
 (`template/catalog/main.typ`) sirve de repertorio de ejemplos para
 copiar y adaptar.
 
+## Presentaciones
+
+La asignatura se organiza en seis bloques, definidos en `decks/course.typ`
+para que la diapositiva "Where we are" sea la misma en todas las sesiones:
+
+| Bloque | Temas |
+|---|---|
+| 1. Introduction to machine learning | Tareas, datos y funcionamiento de la asignatura |
+| 2. Basic models and evaluation | KNN, evaluación de modelos y árboles de decisión |
+| 3. Methodology | Ajuste de hiperparámetros, preprocesado y pipelines |
+| 4. Advanced models | SVM, bagging y random forests, boosting |
+| 5. Better data | Selección de atributos, PCA y clases desbalanceadas |
+| 6. Unsupervised learning | Clustering |
+
+Cada presentación está en `decks/`, con el número de su bloque delante
+(`02.1-knn`, `05.2-pca`...).
+
+Los ejemplos de todas las sesiones usan los mismos conjuntos de datos
+(`datasets/`), para que cada tema se pueda comparar con los anteriores.
+
 ## Instalación
 
 1. **Typst 0.15 o superior.** En Windows: `winget install --id Typst.Typst`.
    Se puede comprobar con `typst --version`.
-2. **Python 3.10 o superior**, solo para regenerar las figuras o preparar
-   una versión, con las librerías de `requirements.txt`:
+2. **Python 3.10 o superior**, solo para regenerar los datos y las figuras
+   o preparar una versión, con las librerías de `requirements.txt`:
    `python -m pip install -r requirements.txt`. Las versiones están fijadas
    a propósito, porque otra versión puede escribir un SVG algo distinto para
    el mismo dibujo.
@@ -65,8 +85,9 @@ de un paquete nunca cambiará los PDF por sorpresa.
 ```
 python build.py deck 00-template-catalog   # versión de clase y versión handout
 python build.py watch 00-template-catalog  # recompila al guardar
+python build.py datasets                   # regenera los conjuntos de datos
 python build.py figures                    # regenera las figuras
-python build.py all                        # figuras y todas las presentaciones
+python build.py all                        # datos, figuras y todas las presentaciones
 python build.py check                      # revisa caracteres no deseados
 python build.py release 0.2.0              # prepara una versión (ver Versiones)
 ```
@@ -126,7 +147,9 @@ contenido de MLFBDM.
       nombres.
     - `code-theme.tmTheme`: colores del resaltado de código.
 - `decks/`: una carpeta por sesión de la asignatura, cada una con su
-  `main.typ`.
+  `main.typ`, y `course.typ`, con los bloques de la asignatura y el ajuste
+  `show-author`: con `false`, las portadas no llevan el nombre del autor
+  (que sigue en la diapositiva de cierre).
 - `datasets/`: los conjuntos de datos que se usan en toda la asignatura,
   cada uno en su carpeta con su CSV y su README: fuga de clientes de un
   gimnasio (`churn`), alquiler de pisos (`rents`), ambos sintéticos y
@@ -142,6 +165,7 @@ contenido de MLFBDM.
 - `fonts/`: Source Sans 3 y JetBrains Mono, más Futura Std si se añade a
   mano (ver Instalación).
 - `LICENSES/`: textos completos de las licencias.
+- `.github/logo.png`: el logo que encabeza este README.
 - `build.py`: compilación. `pyproject.toml` recoge la configuración de
   ruff y black para los scripts de Python.
 
@@ -223,15 +247,16 @@ bibliografía que cita el catálogo.
 6. **Las figuras con datos se generan con un script** de `figures/src/`, con
    semilla fija. Así la figura coincide exactamente con lo que se explica y
    se puede regenerar si algo cambia.
-7. **Diseñar cada figura a su tamaño final** en la diapositiva (el área útil
+7. **Cada fórmula lleva su notación** en la misma diapositiva
+   (`#notation`): qué es cada símbolo, para que el handout se entienda sin
+   el profesor.
+8. **Diseñar cada figura a su tamaño final** en la diapositiva (el área útil
    mide unas 10,5 x 4,4 pulgadas). Si se reduce al incluirla, su texto queda
    ilegible al proyectar, como advierten Rougier et al. (2014) en su regla
    de adaptar la figura al medio.
-8. **Los números que aparecen en una diapositiva salen de ejecutar el
-   código.** En el catálogo, la salida del fragmento de validación cruzada,
-   las puntuaciones de cada pliegue y la figura de KNN vienen del mismo
-   conjunto de datos.
-9. **Sin rayas largas ni flechas tecleadas** en el texto; `python build.py
+9. **Los números que aparecen en una diapositiva salen de ejecutar el
+   código** sobre los conjuntos de datos de `datasets/`, con semilla fija.
+10. **Sin rayas largas ni flechas tecleadas** en el texto; `python build.py
    check` las detecta.
 
 ## Bibliografía
@@ -259,6 +284,7 @@ de aparición:
 | `#tnote[...]` | Nota sobre el uso de la plantilla, pensada para el catálogo y los borradores, no para los alumnos |
 | `#roadmap(items, current: n)` | Temario con el bloque actual señalado ("you are here") |
 | `#definition`, `#keyidea`, `#example`, `#pitfall`, `#think` | Cajas de contenido |
+| `#notation((símbolo, significado), ...)` | Qué es cada símbolo de una fórmula |
 | `#data-table(header, rows, target: i)` | Conjunto de datos con la columna objetivo resaltada |
 | `#unknown` | Celda "?" con el valor que el modelo debe predecir |
 | `#code-file("nombre", bloque)` | Bloque de código con nombre de fichero (ver catálogo) |
@@ -344,11 +370,3 @@ la accesibilidad y la coherencia visual, y contrastar las buenas prácticas
 aplicadas con la bibliografía. Las decisiones de diseño, la revisión y la
 responsabilidad final sobre el contenido son mías.
 
-## Pendiente
-
-- Sitio de demos interactivas (KNN, árboles de decisión) en HTML y
-  JavaScript, enlazado desde las tarjetas `#demo-card`. La URL que aparece
-  en el catálogo es provisional.
-- Integración continua en Forgejo: compilar, pasar `check` y un corrector
-  ortográfico en cada *commit*.
-- Migración del contenido de la asignatura, presentación a presentación.

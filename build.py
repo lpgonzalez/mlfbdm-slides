@@ -42,8 +42,7 @@ DATASETS = ROOT / "datasets"
 CHANGELOG = ROOT / "CHANGELOG.md"
 
 # Futura Std cannot be published (see fonts/futura/README.txt). It is looked
-# for inside this folder and, when this folder is the slides/ subtree of a
-# private repository, in that repository's own fonts/futura/.
+# for inside this folder and in fonts/futura/ of the folder that contains it.
 FUTURA_DIRS = (ROOT / "fonts" / "futura", ROOT.parent / "fonts" / "futura")
 
 # Text files that `check` reads. Licence texts are verbatim copies and are
@@ -212,8 +211,8 @@ def unwrap(markdown: str) -> str:
 def public_commit() -> tuple[str, str]:
     """The commit a release is attached to, and the remote it lives on.
 
-    Normally that is HEAD and origin. When this folder is the slides/ subtree
-    of a private repository, the public history is rebuilt with
+    Normally that is HEAD and origin. When this folder is a subfolder of a
+    larger repository, the history of this folder alone is rebuilt with
     `git subtree split`, which gives the same commits that were pushed to
     GitHub, and the remote is MLFBDM_PUBLIC_REMOTE ("github" by default).
     """

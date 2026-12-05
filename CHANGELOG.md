@@ -49,10 +49,8 @@ versión de clase y en handout.
 
 ### Cambiado
 
-- `build.py` busca Futura también en `fonts/futura/` de la carpeta superior,
-  y `release --publish` funciona cuando el repositorio es una subcarpeta de
-  otro (`git subtree`): etiqueta el *commit* público equivalente y crea la
-  *release* en GitHub.
+- `build.py` también encuentra Futura en `fonts/futura/` de la carpeta
+  superior (ver `fonts/futura/README.txt`).
 - La plantilla (tema, logos de la UC3M, catálogo y esqueleto) pasa a
   `template/`, separada de las sesiones de la asignatura, que siguen en
   `decks/`. Las presentaciones importan ahora
