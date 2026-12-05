@@ -17,6 +17,10 @@ versión de clase y en handout.
 
 ### Añadido
 
+- Presentación 02.3, árboles de decisión, con el árbol de play tennis
+  construido a mano (entropías y umbrales comprobados con los datos),
+  árboles de regresión con Gradient Falls, la interacción de Overfit Gym y
+  tres figuras nuevas.
 - Presentación 02.2, evaluación de modelos (train/test, validación
   cruzada, estratificación, medidas de clasificación y regresión, modelos
   triviales, cómo elegir el reparto train/test para un problema, grupos y
