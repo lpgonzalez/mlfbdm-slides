@@ -109,3 +109,31 @@ for ax, depth in zip(axes, (1, 2, 6), strict=True):
 axes[0].set_ylabel("Monthly rent (€)")
 fig.tight_layout(w_pad=1.5)
 save(fig, "tree_regression_steps")
+
+# 4. Regression tree against model tree, on a small made-up example: salary
+# by age, for data miners and for everybody else.
+ages = np.arange(20, 51, 5)
+miner = 2000 + (ages - 20) * 100
+other = 2000 + (ages - 20) * 10
+fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.0), sharey=True)
+for ax, title in zip(axes, ("Regression tree (depth 2)", "Model tree"), strict=True):
+    ax.scatter(ages, miner, s=36, color=C[0], label="Data miners", zorder=3)
+    ax.scatter(ages, other, s=36, color=C[1], marker="s", label="Others", zorder=3)
+    ax.set_title(title)
+    ax.set_xlabel("Age")
+    ax.set_xlim(17, 53)
+# Regression tree: one average per leaf (data miner?, then age <= 30?).
+for values, color in ((miner, C[0]), (other, C[1])):
+    young, old = values[ages <= 30].mean(), values[ages > 30].mean()
+    axes[0].hlines([young, old], [18, 32.5], [32.5, 52], color=color, lw=2.2)
+    axes[0].text(25, young + 120, f"{young:.0f}", ha="center", fontsize=8, color=color)
+    axes[0].text(42, old + 120, f"{old:.0f}", ha="center", fontsize=8, color=color)
+axes[0].axvline(32.5, color=MUTED, lw=1, ls=":")
+# Model tree: a straight line per leaf, which here fits exactly.
+line_ages = np.array([18, 52])
+axes[1].plot(line_ages, 2000 + (line_ages - 20) * 100, color=C[0], lw=2.2)
+axes[1].plot(line_ages, 2000 + (line_ages - 20) * 10, color=C[1], lw=2.2)
+axes[0].set_ylabel("Monthly salary (€)")
+axes[0].legend(loc="upper left", fontsize=8)
+fig.tight_layout(w_pad=2)
+save(fig, "tree_model_vs_regression")

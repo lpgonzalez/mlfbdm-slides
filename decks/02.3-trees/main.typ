@@ -480,8 +480,56 @@ The same questions, a number in each leaf.
   ],
 )
 
-#tnote[*Model trees* (M5, Cubist) put a small linear formula in each leaf
-instead of an average. They are not in scikit-learn.]
+#tnote[Each leaf predicts a single number for very different flats. A
+*model tree* does better: next slide.]
+
+== Regression tree or model tree?
+
+Salary by age, for data miners and for everybody else (a small made-up
+example: data miners earn 100 € more per year of age, the rest 10 €).
+
+#grid(columns: (1fr, 1fr), gutter: 1.4em,
+  [
+    *Regression tree*: an *average* in each leaf
+    #v(0.3em)
+    #align(center, scale(85%, reflow: true, tree-diagram((
+      test: [Data miner?],
+      branches: (
+        ([Yes], (test: [Age $<= 30$?], branches: (
+          ([Yes], (leaf: [2500 €])), ([No], (leaf: [4250 €])),
+        ))),
+        ([No], (test: [Age $<= 30$?], branches: (
+          ([Yes], (leaf: [2050 €])), ([No], (leaf: [2225 €])),
+        ))),
+      ),
+    ), spacing: (0.6em, 2.6em))))
+  ],
+  [
+    *Model tree*: a *formula* in each leaf, a straight line fitted to its
+    instances (a linear regression)
+    #v(0.3em)
+    #align(center, scale(85%, reflow: true, tree-diagram((
+      test: [Data miner?],
+      branches: (
+        ([Yes], (leaf: [$2000 + 100 dot ("age" - 20)$])),
+        ([No], (leaf: [$2000 + 10 dot ("age" - 20)$])),
+      ),
+    ), spacing: (0.6em, 2.6em))))
+  ],
+)
+
+== Regression tree or model tree: what they predict
+
+#fig(image("/figures/out/tree_model_vs_regression.svg", width: 90%),
+  caption: [Points: the data. Lines: what each tree predicts for every age.])
+
+#grid(columns: (1fr, 1fr), gutter: 1.4em,
+  small[*Regression tree*: steps. It needs more leaves to follow a trend,
+  and each step is an average of few instances.],
+  small[*Model tree*: two leaves and *no error*, because inside each leaf
+  the salary grows in a straight line. M5 and Cubist build them; they are
+  not in scikit-learn.],
+)
 
 = In practice
 
