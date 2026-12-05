@@ -329,9 +329,9 @@ From the first models to the methodology to trust them.
 ))
 
 #grid(columns: (1fr, 1fr, 1fr), gutter: 1em, align: center,
+  [*Ricardo Aler*, coordinator\ #small[#link("mailto:aler@inf.uc3m.es")[aler\@inf.uc3m.es]]],
   [*Lisardo Prieto*\ #small[#link("mailto:lpgonzal@inf.uc3m.es")[lpgonzal\@inf.uc3m.es]]],
   [*Luis Mario García*\ #small[#link("mailto:luismaga@inf.uc3m.es")[luismaga\@inf.uc3m.es]]],
-  [*Ricardo Aler*, coordinator\ #small[#link("mailto:aler@inf.uc3m.es")[aler\@inf.uc3m.es]]],
 )
 
 == Tools
