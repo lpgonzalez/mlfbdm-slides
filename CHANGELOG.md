@@ -17,6 +17,9 @@ versión de clase y en handout.
 
 ### Añadido
 
+- Presentación 03.1, sobreajuste y ajuste de hiperparámetros: partición
+  de validación, validación cruzada anidada, búsqueda en rejilla,
+  aleatoria y bayesiana (con Optuna), con cuatro figuras nuevas.
 - Presentación 02.3, árboles de decisión, con el árbol de play tennis
   construido a mano (entropías y umbrales comprobados con los datos),
   árboles de regresión con Gradient Falls, la interacción de Overfit Gym y
