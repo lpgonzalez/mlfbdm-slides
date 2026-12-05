@@ -282,6 +282,33 @@
 /// Secondary text: smaller and grey.
 #let small(body) = text(size: size.sm, fill: ink-muted, body)
 
+/// What each symbol of a formula means, next to the formula. Every slide
+/// with a formula should have one: whoever reads the handout alone does not
+/// have the lecturer to explain it.
+///   #notation(($bold(x)$, [an instance]), ($x_j$, [its attribute $j$]))
+#let notation(..pairs) = block(
+  width: 100%,
+  fill: paper-alt,
+  radius: radius,
+  inset: (x: 0.7em, y: 0.55em),
+  {
+    block(below: 0.45em, label-text([Notation]))
+    set text(size: size.sm)
+    set par(leading: 0.45em)
+    // One row per symbol, with a hairline between rows, so each meaning is
+    // clearly tied to its symbol even when it takes several lines.
+    let pairs = pairs.pos()
+    table(
+      columns: (auto, 1fr),
+      column-gutter: 0.6em,
+      inset: (x: 0pt, y: 0.42em),
+      align: (center + horizon, left + horizon),
+      stroke: (_, y) => (top: if y > 0 { 0.5pt + rule }),
+      ..pairs.map(((sym, meaning)) => (sym, text(fill: ink-muted, meaning))).flatten(),
+    )
+  },
+)
+
 /// Highlighter pen, for a word or a result inside a formula.
 #let hl(body, fill: marker) = box(fill: fill, inset: (x: 0.15em), outset: (y: 0.18em), radius: 2pt, body)
 

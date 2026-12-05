@@ -212,6 +212,29 @@ Equations typeset with Typst.
   ],
 )
 
+== Formulas with their notation
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 2em,
+  align: horizon,
+  [
+    *Standardisation*
+    $ x'_j = (x_j - macron(x)_j) / sigma_j $
+  ],
+  notation(
+    ($x_j$, [value of attribute $j$ in an instance]),
+    ($macron(x)_j$, [mean of attribute $j$ in the training data]),
+    ($sigma_j$, [its standard deviation]),
+  ),
+)
+
+#v(0.8em)
+#tnote[
+  `#notation(...)` lists what each symbol means. Every formula gets one:
+  the handout has to make sense without the lecturer.
+]
+
 == Annotated formula: entropy
 
 $ H(S) = - sum_(c in "classes") underbrace(p_c, "proportion of class" c) log_2 p_c $

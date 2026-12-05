@@ -17,6 +17,12 @@ versión de clase y en handout.
 
 ### Añadido
 
+- Componente `#notation(...)` en la plantilla, para explicar junto a cada
+  fórmula qué es cada símbolo; con ejemplo en el catálogo.
+- Presentación 02.1, conceptos básicos y KNN, en clasificación y en
+  regresión, con los datos de Overfit Gym y Gradient Falls, otras
+  distancias además de la euclídea (también entre palabras) y seis figuras
+  nuevas generadas con Python.
 - Conjuntos de datos para toda la asignatura en `datasets/`: fuga de
   clientes de Overfit Gym (clasificación) y alquiler de pisos en Gradient
   Falls (regresión), sintéticos y reproducibles con semilla 42, y play
