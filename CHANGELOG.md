@@ -17,6 +17,13 @@ versión de clase y en handout.
 
 ### Añadido
 
+- Presentación 01, introducción a la asignatura, con tres figuras nuevas
+  generadas con Python (las tres tareas del curso, un ejemplo de
+  clasificación y otro de regresión).
+- `decks/course.typ`, con los bloques del curso en el nuevo orden, para que
+  la diapositiva "Where we are" sea la misma en todas las presentaciones.
+  Incluye `show-author`: con `false`, la portada (y los metadatos del PDF)
+  no lleva el nombre del autor, que sigue en la diapositiva de cierre.
 - Presentaciones de los temas 5.1 (feature selection), 5.2 (permutation
   importance y PCA) y 5.3 (imbalanced learning), con cinco figuras nuevas
   generadas con Python.

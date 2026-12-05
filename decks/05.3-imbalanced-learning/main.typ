@@ -6,6 +6,7 @@
 // version, with the new template.
 
 #import "/template/theme/uc3m-slides.typ": *
+#import "/decks/course.typ": course-roadmap, cover-author
 
 #show: uc3m-theme.with(
   short-title: [Imbalanced learning],
@@ -13,7 +14,7 @@
   config-info(
     title: [Imbalanced learning],
     subtitle: [Evaluating and training models when one class is rare],
-    author: [Lisardo Prieto González],
+    author: cover-author,
     institution: [Universidad Carlos III de Madrid],
     date: datetime(year: 2026, month: 11, day: 26),
   ),
@@ -24,17 +25,7 @@
 
 == Where we are
 
-#roadmap(
-  (
-    [Introduction to machine learning],
-    [Basic models for classification and regression],
-    [Methodology: evaluation, tuning, pipelines],
-    [Advanced models: SVMs, ensembles],
-    [Preprocessing: feature selection and PCA],
-    ([Imbalanced learning], ([Evaluation], [Training])),
-  ),
-  current: 5,
-)
+#course-roadmap(4)
 
 = The problem
 When the interesting class is the rare one.

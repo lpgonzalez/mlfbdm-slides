@@ -5,6 +5,7 @@
 // Rebuilt from the 2025 slides of the course with the new template.
 
 #import "/template/theme/uc3m-slides.typ": *
+#import "/decks/course.typ": course-roadmap, cover-author
 
 #show: uc3m-theme.with(
   short-title: [Permutation importance and PCA],
@@ -12,7 +13,7 @@
   config-info(
     title: [Permutation importance and PCA],
     subtitle: [Ranking features with a model, and building new ones],
-    author: [Lisardo Prieto González],
+    author: cover-author,
     institution: [Universidad Carlos III de Madrid],
     date: datetime(year: 2026, month: 11, day: 26),
   ),
@@ -23,17 +24,7 @@
 
 == Where we are
 
-#roadmap(
-  (
-    [Introduction to machine learning],
-    [Basic models for classification and regression],
-    [Methodology: evaluation, tuning, pipelines],
-    [Advanced models: SVMs, ensembles],
-    ([Preprocessing], ([Feature selection], [Feature generation: PCA])),
-    [Imbalanced learning],
-  ),
-  current: 4,
-)
+#course-roadmap(4)
 
 = Permutation importance
 Which features does *my* model actually use?
