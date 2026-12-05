@@ -3,6 +3,8 @@ SPDX-FileCopyrightText: 2026 Lisardo Prieto González
 SPDX-License-Identifier: CC-BY-NC-SA-4.0
 -->
 
+<p align="center"><img src=".github/logo.png" alt="Logo: pila de diapositivas con MLFBDM sobre el azul de la UC3M" width="128"></p>
+
 # Transparencias de MLFBDM (UC3M)
 
 [![Typst 0.15](https://img.shields.io/badge/Typst-0.15-239DAD?logo=typst&logoColor=white)](https://typst.app)

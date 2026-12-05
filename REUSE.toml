@@ -34,3 +34,10 @@ SPDX-License-Identifier = "LicenseRef-Proprietary"
 path = "assets/people/**"
 SPDX-FileCopyrightText = "2026 Lisardo Prieto González"
 SPDX-License-Identifier = "LicenseRef-Proprietary"
+
+# Project logo, made from logo.typ in the private repository. It includes
+# the UC3M identifier, so it follows the same terms as template/logos.
+[[annotations]]
+path = ".github/logo.png"
+SPDX-FileCopyrightText = ["2026 Lisardo Prieto González", "Universidad Carlos III de Madrid"]
+SPDX-License-Identifier = "LicenseRef-Proprietary"
