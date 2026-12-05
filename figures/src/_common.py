@@ -27,7 +27,7 @@ for font in sorted((ROOT.parent / "fonts" / "source-sans-3").glob("*.otf")):
     font_manager.fontManager.addfont(font)
 plt.style.use(ROOT / "uc3m.mplstyle")
 
-# Okabe-Ito palette, same order as `data-colors` in theme/tokens.typ.
+# Okabe-Ito palette, same order as `data-colors` in template/theme/tokens.typ.
 C = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00"]
 MUTED = "#5A5F78"  # ink-muted in the theme
 RULE = "#DCDFEA"  # rule in the theme

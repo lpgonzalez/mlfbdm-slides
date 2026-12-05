@@ -5,7 +5,7 @@
 // Use it to check the format and as a source to copy from: each slide shows
 // the call that produces it. The grey "Note" boxes are for lecturers.
 
-#import "/theme/uc3m-slides.typ": *
+#import "/template/theme/uc3m-slides.typ": *
 
 #show: uc3m-theme.with(
   short-title: [Template catalogue],

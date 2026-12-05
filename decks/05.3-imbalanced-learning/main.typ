@@ -5,7 +5,7 @@
 // Rebuilt from the 2025 slides of the course and Ricardo Aler's short 2023
 // version, with the new template.
 
-#import "/theme/uc3m-slides.typ": *
+#import "/template/theme/uc3m-slides.typ": *
 
 #show: uc3m-theme.with(
   short-title: [Imbalanced learning],

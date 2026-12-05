@@ -5,7 +5,7 @@
 //
 // A deck needs only this:
 //
-//   #import "/theme/uc3m-slides.typ": *
+//   #import "/template/theme/uc3m-slides.typ": *
 //   #show: uc3m-theme.with(
 //     config-info(title: [...], subtitle: [...], author: [...], date: ...),
 //   )
@@ -27,7 +27,7 @@
 #import "diagrams.typ": *
 
 // Paths are absolute from the project root, so compile with --root there.
-#let _logo(name, variant) = "/assets/logos/uc3m-" + name + "-" + variant + ".svg"
+#let _logo(name, variant) = "/template/logos/uc3m-" + name + "-" + variant + ".svg"
 
 #let _handout = sys.inputs.at("handout", default: "false") == "true"
 

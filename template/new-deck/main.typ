@@ -3,9 +3,9 @@
 //
 // Starting point for a new deck. Copy this folder to decks/NN-topic/ and
 // build it with:  python build.py deck NN-topic
-// The template catalogue (decks/00-template-catalog) shows every component.
+// The template catalogue (template/catalog) shows every component.
 
-#import "/theme/uc3m-slides.typ": *
+#import "/template/theme/uc3m-slides.typ": *
 
 #show: uc3m-theme.with(
   short-title: [Short title for the footer],

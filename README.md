@@ -31,7 +31,7 @@ lo permite siempre que se cite la autoría (ver [Licencia](#licencia)).
 El mejor punto de partida es el catálogo,
 `build/00-template-catalog/00-template-catalog.pdf`. Recoge todos los tipos
 de diapositiva y componentes disponibles, y su código fuente
-(`decks/00-template-catalog/main.typ`) sirve de repertorio de ejemplos para
+(`template/catalog/main.typ`) sirve de repertorio de ejemplos para
 copiar y adaptar.
 
 ## Instalación
@@ -87,7 +87,7 @@ Para presentar con notas del ponente, conviene abrir `NOMBRE.pdf` con
 [pdfpc](https://pdfpc.github.io), un visor de presentaciones PDF con
 pantalla de ponente, o con el modo presentación de cualquier lector.
 
-Para empezar una presentación nueva, basta con copiar `decks/_new-deck/`
+Para empezar una presentación nueva, basta con copiar `template/new-deck/`
 como `decks/NN-tema/` y compilarla con `python build.py deck NN-tema`.
 
 Los datos de `config-info` (título, subtítulo, autor y fecha) aparecen en
@@ -99,29 +99,37 @@ el título, para distinguirlo en la barra del lector.
 
 ## Estructura
 
-- `theme/`: el tema.
-  - `uc3m-slides.typ`: tipos de diapositiva (portada, sección, contenido,
-    frase destacada y cierre).
-  - `components.typ`: cajas de contenido (definición, idea clave, ejemplo,
-    error típico y pregunta), bloques de código, tablas de datos, tarjetas
-    de demos, hoja de ruta del temario y cifras destacadas.
-  - `diagrams.typ`: los diagramas que se repiten a lo largo de la
-    asignatura (flujo de aprendizaje supervisado, árboles de decisión,
-    validación cruzada y pipelines). Están escritos en código Typst con el
-    paquete Fletcher, así que salen en vectorial y se ajustan con un
-    parámetro, sin editar ninguna imagen.
-  - `tokens.typ`: colores, fuentes, escala tipográfica y espaciados. Es el
-    único fichero con valores concretos; el resto del tema solo usa sus
-    nombres.
-  - `code-theme.tmTheme`: colores del resaltado de código.
-- `decks/`: una carpeta por presentación, cada una con su `main.typ`.
+El repositorio separa la plantilla, que sirve para cualquier asignatura, del
+contenido de MLFBDM.
+
+- `template/`: la plantilla.
+  - `catalog/`: el catálogo con todos los tipos de diapositiva. Se compila
+    como `00-template-catalog`.
+  - `new-deck/`: el esqueleto para empezar una presentación.
+  - `logos/`: identificadores oficiales de la UC3M en SVG, en azul y en
+    blanco.
+  - `theme/`: el tema.
+    - `uc3m-slides.typ`: tipos de diapositiva (portada, sección, contenido,
+      frase destacada y cierre).
+    - `components.typ`: cajas de contenido (definición, idea clave, ejemplo,
+      error típico y pregunta), bloques de código, tablas de datos, tarjetas
+      de demos, hoja de ruta del temario y cifras destacadas.
+    - `diagrams.typ`: los diagramas que se repiten a lo largo de la
+      asignatura (flujo de aprendizaje supervisado, árboles de decisión,
+      validación cruzada y pipelines). Están escritos en código Typst con el
+      paquete Fletcher, así que salen en vectorial y se ajustan con un
+      parámetro, sin editar ninguna imagen.
+    - `tokens.typ`: colores, fuentes, escala tipográfica y espaciados. Es el
+      único fichero con valores concretos; el resto del tema solo usa sus
+      nombres.
+    - `code-theme.tmTheme`: colores del resaltado de código.
+- `decks/`: una carpeta por sesión de la asignatura, cada una con su
+  `main.typ`.
 - `figures/`: figuras generadas por código.
   - `src/*.py`: un script por figura.
   - `out/*.svg`: el resultado, en SVG, que es lo que incluyen las
     diapositivas.
   - `uc3m.mplstyle`: estilo de Matplotlib coherente con el tema.
-- `assets/logos/`: identificadores oficiales de la UC3M en SVG, en azul y
-  en blanco.
 - `assets/people/`: fotos de los profesores para la diapositiva de cierre.
 - `references/mlfbdm.bib`: bibliografía común a todas las presentaciones.
 - `fonts/`: Source Sans 3 y JetBrains Mono, más Futura Std si se añade a
@@ -204,7 +212,7 @@ bibliografía que cita el catálogo.
    - `#think` (ocre): pregunta para la clase.
 5. **Nada de capturas** de fórmulas, código o diagramas: fórmulas en Typst,
    código como texto (así se puede copiar desde el PDF) y diagramas con
-   `theme/diagrams.typ` o como figura generada por código.
+   `template/theme/diagrams.typ` o como figura generada por código.
 6. **Las figuras con datos se generan con un script** de `figures/src/`, con
    semilla fija. Así la figura coincide exactamente con lo que se explica y
    se puede regenerar si algo cambia.
@@ -261,8 +269,8 @@ de aparición:
 ## Editar la plantilla
 
 - **Cambiar el aspecto** (un color, un tamaño) se hace en
-  `theme/tokens.typ`. Si se añade un color de texto, conviene comprobar que
-  alcanza al menos 4,5:1 de contraste sobre su fondo.
+  `template/theme/tokens.typ`. Si se añade un color de texto, conviene
+  comprobar que alcanza al menos 4,5:1 de contraste sobre su fondo.
 - **Un componente nuevo** va en `components.typ` (o en `diagrams.typ` si es
   un diagrama), con un comentario `///` que explique para qué sirve, y con
   un ejemplo en el catálogo. Lo que no está en el catálogo, en la práctica,
@@ -307,7 +315,7 @@ textos completos están en `LICENSES/`. En resumen:
 
 | Qué | Licencia | Qué permite |
 |---|---|---|
-| Código: tema, scripts y estilos (`theme/`, `build.py`, `figures/src/`...) | MIT | Usarlo y modificarlo con cualquier fin, conservando el aviso de autoría |
+| Código: tema, scripts y estilos (`template/theme/`, `build.py`, `figures/src/`...) | MIT | Usarlo y modificarlo con cualquier fin, conservando el aviso de autoría |
 | Contenido: diapositivas, figuras, bibliografía y este README | CC BY-NC-SA 4.0 | Compartirlo y adaptarlo citando al autor, sin fines comerciales y con la misma licencia |
 | Source Sans 3 y JetBrains Mono | SIL OFL 1.1 | Libres, de sus respectivos autores |
 | Futura Std (no incluida) | Comercial, con licencia de la UC3M | Solo dentro de la Universidad |

@@ -12,8 +12,8 @@ Usage:
     python build.py release X.Y.Z --publish
                                    ...and also tag it and publish it on GitHub
 
-NAME is a folder under decks/, e.g. 00-template-catalog. Output goes to
-build/NAME/:
+NAME is a folder under decks/, e.g. 05.2-pca, or 00-template-catalog for
+the catalogue in template/catalog/. Output goes to build/NAME/:
     NAME.pdf           for projecting, with step-by-step reveals
     NAME-handout.pdf   for students, each slide once in its final state
 
@@ -31,6 +31,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DECKS = ROOT / "decks"
+TEMPLATE = ROOT / "template"
+# The catalogue keeps the name it had when it lived in decks/, so its PDF
+# and the link to it in the latest release do not change.
+CATALOG = "00-template-catalog"
 BUILD = ROOT / "build"
 FIG_SRC = ROOT / "figures" / "src"
 CHANGELOG = ROOT / "CHANGELOG.md"
@@ -93,8 +97,17 @@ def build_figures() -> None:
         subprocess.run([sys.executable, script.name], cwd=FIG_SRC, check=True)
 
 
+def deck_sources() -> dict[str, Path]:
+    """Every deck that gets built, by name: the catalogue, then the sessions."""
+    sources = {CATALOG: TEMPLATE / "catalog" / "main.typ"}
+    for d in sorted(DECKS.iterdir()):
+        if (d / "main.typ").exists() and not d.name.startswith("_"):
+            sources[d.name] = d / "main.typ"
+    return sources
+
+
 def deck_paths(name: str) -> tuple[Path, Path]:
-    src = DECKS / name / "main.typ"
+    src = TEMPLATE / "catalog" / "main.typ" if name == CATALOG else DECKS / name / "main.typ"
     if not src.exists():
         sys.exit(f"No such deck: {src.relative_to(ROOT)}")
     out = BUILD / name
@@ -238,7 +251,7 @@ def release(version: str, publish: bool) -> None:
     # not count as a change.
     if subprocess.run(["git", "diff", "--quiet", "--", "figures/out"], cwd=ROOT).returncode:
         sys.exit("The figures changed when rebuilt. Commit them first.")
-    decks = [d.name for d in sorted(DECKS.iterdir()) if d.is_dir() and not d.name.startswith("_")]
+    decks = list(deck_sources())
     for name in decks:
         build_deck(name)
 
@@ -292,9 +305,8 @@ def main(argv: list[str]) -> None:
             build_figures()
         case ["all"]:
             build_figures()
-            for d in sorted(DECKS.iterdir()):
-                if d.is_dir() and not d.name.startswith("_"):
-                    build_deck(d.name)
+            for name in deck_sources():
+                build_deck(name)
         case ["check"]:
             check()
         case ["release", version]:

@@ -26,7 +26,7 @@ SPDX-License-Identifier = "OFL-1.1"
 # Servicio de Comunicación Institucional. Trademark of the university, used
 # as its graphic standards manual allows.
 [[annotations]]
-path = "assets/logos/**"
+path = "template/logos/**"
 SPDX-FileCopyrightText = "Universidad Carlos III de Madrid"
 SPDX-License-Identifier = "LicenseRef-Proprietary"
 

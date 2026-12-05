@@ -4,7 +4,7 @@
 // 05.1 Feature selection: filter and wrapper methods.
 // Rebuilt from the 2025 slides of the course with the new template.
 
-#import "/theme/uc3m-slides.typ": *
+#import "/template/theme/uc3m-slides.typ": *
 
 #show: uc3m-theme.with(
   short-title: [Feature selection],

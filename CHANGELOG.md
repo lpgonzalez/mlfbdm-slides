@@ -27,6 +27,11 @@ versión de clase y en handout.
   y `release --publish` funciona cuando el repositorio es una subcarpeta de
   otro (`git subtree`): etiqueta el *commit* público equivalente y crea la
   *release* en GitHub.
+- La plantilla (tema, logos de la UC3M, catálogo y esqueleto) pasa a
+  `template/`, separada de las sesiones de la asignatura, que siguen en
+  `decks/`. Las presentaciones importan ahora
+  `/template/theme/uc3m-slides.typ`. El catálogo se sigue compilando como
+  `00-template-catalog`.
 
 ## [0.1.0] - 2026-11-26
 
