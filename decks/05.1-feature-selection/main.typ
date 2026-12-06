@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 //
 // 05.1 Feature selection: filter and wrapper methods.
-// Rebuilt from the 2025 slides of the course with the new template.
+// Rebuilt from the 2025 slides of the course with the new template. The
+// examples use the course datasets; every number comes from running the code
+// shown.
 
 #import "/template/theme/uc3m-slides.typ": *
 #import "/decks/course.typ": course-roadmap, cover-author
@@ -15,7 +17,7 @@
     subtitle: [Filter and wrapper methods],
     author: cover-author,
     institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 11, day: 26),
+    date: datetime(year: 2026, month: 10, day: 1),
   ),
   config-common(datetime-format: "[month repr:long] [year]"),
 )
@@ -33,7 +35,7 @@ Not every column in the table helps the model.
 
 #definition(title: [Feature selection])[
   Choosing a *subset of the input attributes* and training the model only
-  with them. The attributes themselves are not changed: some are kept and
+  with them @guyon2003introduction. The attributes themselves are not changed: some are kept and
   the rest are dropped.
 ]
 
@@ -52,12 +54,12 @@ Not every column in the table helps the model.
 
 - *Better generalisation*: irrelevant attributes give the model extra
   freedom to fit noise, which leads to overfitting
-- *Faster training*: cost grows with the number of attributes $m$
-  (a decision tree is roughly $O(n dot m^2)$)
+- *Faster training*: the work grows with the number of attributes
 - *Some models get confused*: KNN measures distances with every
   attribute, useful or not
 - *Understanding*: knowing which attributes matter is valuable in itself,
-  for instance which customer behaviours anticipate a cancellation
+  for instance which behaviours of the members of #ds[Overfit Gym]
+  anticipate a cancellation
 
 #keyidea[Fewer, better attributes: simpler models that generalise better.]
 
@@ -68,8 +70,9 @@ Not every column in the table helps the model.
   caption: [Two relevant features plus random ones. 1000 instances per class, 5-fold CV.],
 )
 
-#tnote[KNN falls from 0.90 to 0.72 with 100 random columns, while logistic
-regression barely moves: it can give those columns a weight close to zero.]
+#tnote[Made-up data. KNN falls from 0.90 to 0.72 with 100 random columns,
+while logistic regression (a linear model) barely moves: it can give those
+columns a weight close to zero.]
 
 == The curse of dimensionality
 
@@ -163,21 +166,70 @@ param_grid = {"select__score_func": [f_classif, mutual_info_classif],
 
 == The F-score, intuitively
 
-#grid(columns: (1fr, 1fr), gutter: 1.4em,
+#grid(columns: (1fr, 1fr), gutter: 1.4em, align: horizon,
   [
     $ F_i = (mu_i^((1)) - mu_i^((0)))^2 / ((sigma_i^((1)))^2 + (sigma_i^((0)))^2) $
-
-    #small[$i$: the attribute being scored. $mu_i^((1))$, $mu_i^((0))$ (*mu*): its mean
-    among class 1 (cancel) and class 0 (stay). $sigma_i^((1))$,
-    $sigma_i^((0))$ (*sigma*): its standard deviation in each class.]
 
     - *Numerator*: how far apart the two class means are
     - *Denominator*: how spread out each class is
   ],
-  example(title: [Two attributes for churn])[
-    If customers who cancel log in 2 times a month and those who stay
-    log in 15, with little spread, login frequency gets a *high* score.
-    If both groups are around 38 years old, age gets a *low* one.
+  notation(
+    ($i$, [the attribute being scored]),
+    ($mu_i^((1)), mu_i^((0))$, [*mu*: its mean among the members who leave (1) and who stay (0)]),
+    ($sigma_i^((1)), sigma_i^((0))$, [*sigma*: its standard deviation in each class]),
+  ),
+)
+
+#small[A simplified version of what `f_classif` computes (an analysis of
+variance, ANOVA): the idea is the same, the exact formula weighs the class
+sizes.]
+
+== Filter scores on #ds[Overfit Gym]
+
+#grid(columns: (1fr, 1fr), gutter: 1.6em, align: horizon,
+  data-table(
+    ([Column (after one-hot)], [F-score], [Mutual inf.]),
+    (
+      ([`days_since_last_visit`], [134.4], [0.048]),
+      ([`complaints_3m`], [81.3], [0.025]),
+      ([`visits_per_week`], [76.1], [0.052]),
+      ([`contract_monthly`], [68.0], [0.026]),
+      ([`monthly_fee`], [64.8], [0.033]),
+      ([`tenure_months`], [25.4], [0.010]),
+      ([`signup_weekday_Mon`], [6.7], [0.002]),
+      ([`age`], [0.5], [0.000]),
+    ),
+  ),
+  [
+    - The top of the list makes sense: recent visits, complaints, contract
+    - `age` and most weekdays score near 0: they have nothing to do with
+      churn in this dataset
+    - But *Monday* scores 6.7: chance. With many columns, some always look
+      good by luck
+    - Mutual information is noisier with little data: it gives Thursday
+      0.035, more than `complaints_3m`
+  ],
+)
+
+== Does selecting help on #ds[Overfit Gym]?
+
+#grid(columns: (1fr, 1fr), gutter: 1.6em, align: horizon,
+  data-table(
+    ([KNN, $k = 15$, 5-fold CV], [Accuracy]),
+    (
+      ([All 17 columns], [82.7%]),
+      ([Best $k$ columns, tuned (nested)], [82.2%]),
+      ([Adding 50 columns of random noise], [78.2%]),
+      ([Same, keeping the best 10], [*82.8%*]),
+    ),
+  ),
+  [
+    - On the real data, *little to gain*: only a few columns are useless,
+      and KNN copes
+    - Add 50 useless columns and KNN *drops* 4.5 points; a filter in the
+      pipeline brings it *back*
+    - Selection pays off when there are *many* attributes and many of them
+      are irrelevant (texts, genes, sensors)
   ],
 )
 
@@ -192,7 +244,9 @@ param_grid = {"select__score_func": [f_classif, mutual_info_classif],
   [
     *Disadvantages*
     - Redundant attributes are *not* removed: two copies of the same
-      information both get a high score
+      information both get a high score. On #ds[Overfit Gym], `contract`
+      (68.0) and `monthly_fee` (64.8): monthly members pay more (49 € against
+      37 € on average), so the fee says much the same as the contract
     - Attributes are judged *alone*, so interactions are missed
   ],
 )
@@ -213,10 +267,11 @@ Let a model judge whole subsets of attributes.
 
 == Searching the space of subsets
 
-- With $n$ attributes there are $2^n$ possible subsets
+- With $n$ attributes there are $2^n$ possible subsets (each one in or out)
   - $n = 10$: 1,024 subsets; $n = 20$: about a million; $n = 30$: about a billion
 - Trying them all (*exhaustive search*) is only possible for very small $n$
 - Instead, we search *greedily*: add or remove one attribute at a time
+  @kohavi1997wrappers
 
 #pitfall[Every subset tried means training and validating a model. With
 cross-validation, that is $k$ models per subset.]
@@ -238,28 +293,38 @@ cross-validation, that is $k$ models per subset.]
   ],
 )
 
-== Forward selection: an example
-
-Predicting whether to play tennis from four attributes. Each cell is the
-validation accuracy of a model trained with the set on the left plus that
-attribute.
-
-#data-table(
-  ([Current set], [+ Outlook], [+ Temperature], [+ Humidity], [+ Windy], [Add]),
-  (
-    ([(empty)], [51%], [*82%*], [52%], [50%], [Temperature]),
-    ([Temperature], [*85%*], [], [80%], [81%], [Outlook]),
-    ([Temperature, Outlook], [], [], [*87%*], [80%], [Humidity]),
-    ([Temp., Outlook, Humidity], [], [], [], [85%], [Stop: 85% < 87%]),
-  ),
-)
-
-#v(0.4em)
-
-Result: *{Temperature, Outlook, Humidity}*, with 87% accuracy.
-
-#tnote[*Backward elimination* is the mirror image: start with all attributes
+#small[*Backward elimination* is the mirror image: start with all attributes
 and remove one at a time while the score does not get worse.]
+
+== Forward selection on #ds[Overfit Gym]
+
+KNN ($k = 15$), 5-fold CV, on the 9 original attributes. Each step adds the
+attribute that gives the best accuracy with those already chosen:
+
+#grid(columns: (1fr, 1fr), gutter: 1.6em, align: horizon,
+  data-table(
+    ([Step], [Adds], [Accuracy]),
+    (
+      ([1], [`days_since_last_visit`], [79.6%]),
+      ([2], [`complaints_3m`], [81.1%]),
+      ([3], [`contract`], [81.1%]),
+      ([4], [`tenure_months`], [*83.5%*]),
+      ([5], [`visits_per_week`], [83.4%]),
+      ([...], [...], [...]),
+      ([9], [`monthly_fee`], [82.7%]),
+    ),
+    highlight-rows: (3,),
+  ),
+  [
+    - "Stop when it does not improve" would stop at step 3 (a tie) and miss
+      the 83.5% of step 4. *Greedy* search can stall
+    - Safer: go on to the end and keep the best step. But that best step
+      was chosen with the same cross-validation, so it is *optimistic*
+      (03.1): nest it
+    - `monthly_fee` comes *last*: once `contract` is in, it adds nothing
+      (redundant)
+  ],
+)
 
 == Wrapper methods: pros and cons
 
@@ -282,25 +347,34 @@ Feature selection is one more step of the pipeline.
 
 == Feature selection in scikit-learn
 
+#{
+set text(size: 0.86em)
 ```python
-from sklearn.feature_selection import SelectKBest, f_classif, SequentialFeatureSelector
-from sklearn.model_selection import GridSearchCV
-from sklearn.pipeline import Pipeline
-
-pipe = Pipeline([
-    ("prep", preprocessor),                    # imputation, encoding, scaling
-    ("select", SelectKBest(score_func=f_classif)),
-    ("model", model),
-])
-search = GridSearchCV(pipe, {"select__k": [5, 10, 15, 20, "all"]}, cv=5)
-search.fit(X_train, y_train)
-
-# Wrapper alternative: SequentialFeatureSelector(model, direction="forward")
+from sklearn.feature_selection import SelectKBest, f_classif
+model = Pipeline([("prep", prep),                       # as in 03.2
+                  ("select", SelectKBest(score_func=f_classif)),
+                  ("knn", KNeighborsClassifier(15))])
+search = GridSearchCV(model, {"select__k": [3, 5, 8, 10, 13, 17]},
+                      cv=KFold(n_splits=3, shuffle=True, random_state=42))
+outer = cross_val_score(search, gym, y, cv=cv)          # nested
+search.fit(gym, y)
+print(f"{outer.mean():.3f}", search.best_params_)
+print(search.best_estimator_[:2].get_feature_names_out())
 ```
+}
 
-#tnote[`SelectKBest` works on the columns *after* encoding, so one categorical
-attribute may become several columns. Use `get_feature_names_out()` on the
-fitted pipeline to see which ones were kept.]
+#grid(columns: (1.3fr, 1fr), gutter: 1.2em,
+  code-file("output", ```text
+  0.822 {'select__k': 8}
+  ['num__tenure_months' 'num__monthly_fee' 'num__visits_per_week'
+   'num__days_since_last_visit' 'num__complaints_3m'
+   'cat__contract_annual' 'cat__contract_monthly'
+   'cat__signup_weekday_Mon']
+  ```),
+  small[`SelectKBest` works on the columns *after* encoding: a categorical
+  attribute may keep some of its columns (Monday) and drop others. Wrapper:
+  `SequentialFeatureSelector(model, direction="forward")`.],
+)
 
 == Common mistakes
 
@@ -322,6 +396,12 @@ fitted pipeline to see which ones were kept.]
 trees, or Lasso regularisation in linear models. Feature selection may add
 little for them.]
 
+#focus-slide[
+  Selecting keeps some columns and drops the rest. \
+  What if we *combined* them into new ones? \
+  #text(size: 0.7em)[Next: *PCA*]
+]
+
 == Summary
 
 #takeaways(
@@ -330,6 +410,10 @@ little for them.]
   [Wrapper methods score subsets with a model: they capture interactions, at a much higher cost.],
   [Put feature selection inside the pipeline and tune the number of attributes with cross-validation.],
 )
+
+== References
+
+#references(bibliography("/references/mlfbdm.bib", title: none, style: "ieee"))
 
 #closing-slide(
   name: [Lisardo Prieto González],

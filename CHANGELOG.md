@@ -76,6 +76,11 @@ versión de clase y en handout.
 
 ### Cambiado
 
+- Presentación 05.1, selección de atributos, rehecha con Overfit Gym:
+  puntuaciones del filtro, prueba con columnas de ruido, redundancia entre
+  contrato y cuota, y selección hacia delante con números reales (el
+  ejemplo anterior del tenis tenía porcentajes inventados). Con notación,
+  guion, cierre y dos referencias nuevas.
 - Las tablas (`#data-table`) salen centradas, y con `prose: true` alinean
   todas las columnas a la izquierda, para tablas de texto.
 - `build.py` también encuentra Futura en `fonts/futura/` de la carpeta
