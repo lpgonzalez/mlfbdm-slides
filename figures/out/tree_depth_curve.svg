@@ -292,7 +292,10 @@ L 310.563516 163.645
 " style="fill: none; stroke: #dcdfea; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_15">
-    <text style="font-weight: 600; font-size: 13px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #000e78" x="174.536328" y="20.2" transform="rotate(-0 174.536328 20.2)">Overfit Gym: accuracy (higher is better)</text>
+    <text style="font-style: italic; font-weight: 600; font-size: 13px; font-family: 'Source Sans 3'; text-anchor: start; fill: #00735a" x="38.509141" y="20.2" transform="rotate(-0 38.509141 20.2)">Overfit Gym</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 600; font-size: 13px; font-family: 'Source Sans 3'; text-anchor: end; fill: #000e78" x="310.563516" y="20.2" transform="rotate(-0 310.563516 20.2)">accuracy (higher is better)</text>
    </g>
    <g id="legend_1">
     <g id="line2d_17">
@@ -304,7 +307,7 @@ L 61.709141 38.6
       <use xlink:href="#me622414ecc" x="53.709141" y="38.6" style="fill: #e69f00; stroke: #e69f00"/>
      </g>
     </g>
-    <g id="text_16">
+    <g id="text_17">
      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: start" x="68.109141" y="41.4" transform="rotate(-0 68.109141 41.4)">On the training data</text>
     </g>
     <g id="line2d_18">
@@ -316,7 +319,7 @@ L 61.709141 53.208
       <use xlink:href="#m382ab5c88d" x="53.709141" y="53.208" style="fill: #0072b2; stroke: #0072b2; stroke-linejoin: miter"/>
      </g>
     </g>
-    <g id="text_17">
+    <g id="text_18">
      <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: start" x="68.109141" y="56.008" transform="rotate(-0 68.109141 56.008)">On new data (cross-validation)</text>
     </g>
    </g>
@@ -338,7 +341,7 @@ z
        <use xlink:href="#m766e592fa1" x="387.255492" y="163.645" style="fill: #5a5f78; stroke: #5a5f78; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_18">
+     <g id="text_19">
       <text style="font-size: 10.5px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #5a5f78" x="387.255492" y="181.145" transform="rotate(-0 387.255492 181.145)">2</text>
      </g>
     </g>
@@ -348,7 +351,7 @@ z
        <use xlink:href="#m766e592fa1" x="422.587229" y="163.645" style="fill: #5a5f78; stroke: #5a5f78; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_19">
+     <g id="text_20">
       <text style="font-size: 10.5px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #5a5f78" x="422.587229" y="181.145" transform="rotate(-0 422.587229 181.145)">4</text>
      </g>
     </g>
@@ -358,7 +361,7 @@ z
        <use xlink:href="#m766e592fa1" x="457.918966" y="163.645" style="fill: #5a5f78; stroke: #5a5f78; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_20">
+     <g id="text_21">
       <text style="font-size: 10.5px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #5a5f78" x="457.918966" y="181.145" transform="rotate(-0 457.918966 181.145)">6</text>
      </g>
     </g>
@@ -368,7 +371,7 @@ z
        <use xlink:href="#m766e592fa1" x="493.250703" y="163.645" style="fill: #5a5f78; stroke: #5a5f78; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_21">
+     <g id="text_22">
       <text style="font-size: 10.5px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #5a5f78" x="493.250703" y="181.145" transform="rotate(-0 493.250703 181.145)">8</text>
      </g>
     </g>
@@ -378,7 +381,7 @@ z
        <use xlink:href="#m766e592fa1" x="528.58244" y="163.645" style="fill: #5a5f78; stroke: #5a5f78; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_22">
+     <g id="text_23">
       <text style="font-size: 10.5px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #5a5f78" x="528.58244" y="181.145" transform="rotate(-0 528.58244 181.145)">10</text>
      </g>
     </g>
@@ -388,7 +391,7 @@ z
        <use xlink:href="#m766e592fa1" x="563.914177" y="163.645" style="fill: #5a5f78; stroke: #5a5f78; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_23">
+     <g id="text_24">
       <text style="font-size: 10.5px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #5a5f78" x="563.914177" y="181.145" transform="rotate(-0 563.914177 181.145)">12</text>
      </g>
     </g>
@@ -398,11 +401,11 @@ z
        <use xlink:href="#m766e592fa1" x="599.245914" y="163.645" style="fill: #5a5f78; stroke: #5a5f78; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_24">
+     <g id="text_25">
       <text style="font-size: 10.5px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #5a5f78" x="599.245914" y="181.145" transform="rotate(-0 599.245914 181.145)">14</text>
      </g>
     </g>
-    <g id="text_25">
+    <g id="text_26">
      <text style="font-size: 12px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #5a5f78" x="493.250703" y="200.568" transform="rotate(-0 493.250703 200.568)">max_depth</text>
     </g>
    </g>
@@ -413,7 +416,7 @@ z
        <use xlink:href="#m9f9634bcca" x="357.223516" y="157.757231" style="fill: #5a5f78; stroke: #5a5f78; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_26">
+     <g id="text_27">
       <text style="font-size: 10.5px; font-family: 'Source Sans 3'; text-anchor: end; fill: #5a5f78" x="350.223516" y="163.007231" transform="rotate(-0 350.223516 163.007231)">0</text>
      </g>
     </g>
@@ -423,7 +426,7 @@ z
        <use xlink:href="#m9f9634bcca" x="357.223516" y="119.78266" style="fill: #5a5f78; stroke: #5a5f78; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_27">
+     <g id="text_28">
       <text style="font-size: 10.5px; font-family: 'Source Sans 3'; text-anchor: end; fill: #5a5f78" x="350.223516" y="125.03266" transform="rotate(-0 350.223516 125.03266)">100</text>
      </g>
     </g>
@@ -433,7 +436,7 @@ z
        <use xlink:href="#m9f9634bcca" x="357.223516" y="81.808089" style="fill: #5a5f78; stroke: #5a5f78; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_28">
+     <g id="text_29">
       <text style="font-size: 10.5px; font-family: 'Source Sans 3'; text-anchor: end; fill: #5a5f78" x="350.223516" y="87.058089" transform="rotate(-0 350.223516 87.058089)">200</text>
      </g>
     </g>
@@ -443,7 +446,7 @@ z
        <use xlink:href="#m9f9634bcca" x="357.223516" y="43.833517" style="fill: #5a5f78; stroke: #5a5f78; stroke-width: 0.8"/>
       </g>
      </g>
-     <g id="text_29">
+     <g id="text_30">
       <text style="font-size: 10.5px; font-family: 'Source Sans 3'; text-anchor: end; fill: #5a5f78" x="350.223516" y="49.083517" transform="rotate(-0 350.223516 49.083517)">300</text>
      </g>
     </g>
@@ -528,8 +531,11 @@ L 357.223516 26.2
 L 629.277891 163.645 
 " style="fill: none; stroke: #dcdfea; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_30">
-    <text style="font-weight: 600; font-size: 13px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #000e78" x="493.250703" y="20.2" transform="rotate(-0 493.250703 20.2)">Gradient Falls: MAE in € (lower is better)</text>
+   <g id="text_31">
+    <text style="font-style: italic; font-weight: 600; font-size: 13px; font-family: 'Source Sans 3'; text-anchor: start; fill: #00735a" x="357.223516" y="20.2" transform="rotate(-0 357.223516 20.2)">Gradient Falls</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 600; font-size: 13px; font-family: 'Source Sans 3'; text-anchor: end; fill: #000e78" x="629.277891" y="20.2" transform="rotate(-0 629.277891 20.2)">MAE in € (lower is better)</text>
    </g>
   </g>
  </g>

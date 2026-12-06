@@ -309,6 +309,12 @@
   },
 )
 
+/// A name from one of the course datasets (Overfit Gym, a district of
+/// Gradient Falls, a member or flat identifier), in italics and green, so
+/// students can tell it apart from a machine-learning term. Not for
+/// literal column names, which go in code (`contract`).
+#let ds(body) = text(fill: sem.example.main, style: "italic", body)
+
 /// Highlighter pen, for a word or a result inside a formula.
 #let hl(body, fill: marker) = box(fill: fill, inset: (x: 0.15em), outset: (y: 0.18em), radius: 2pt, body)
 

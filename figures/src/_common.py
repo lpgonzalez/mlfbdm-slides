@@ -31,6 +31,14 @@ plt.style.use(ROOT / "uc3m.mplstyle")
 C = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#56B4E9", "#D55E00"]
 MUTED = "#5A5F78"  # ink-muted in the theme
 RULE = "#DCDFEA"  # rule in the theme
+DS = "#00735A"  # #ds in the theme: names from the course datasets
+
+
+def ds_title(ax, name, rest):
+    """Title with the dataset name in italics and green, as #ds does in the
+    slides: the name on the left, the rest on the right."""
+    ax.set_title(name, loc="left", color=DS, style="italic")
+    ax.set_title(rest, loc="right")
 
 
 def save(fig: plt.Figure, name: str) -> None:

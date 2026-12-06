@@ -46,7 +46,7 @@ A model is only useful with data it has not seen.
 
 #grid(columns: (1fr, 1.6fr), gutter: 1.2em, align: horizon,
   [
-    Overfit Gym, KNN, accuracy for each $k$:
+    #ds[Overfit Gym], KNN, accuracy for each $k$:
 
     - *Training data*: $k = 1$ gets *100%* (each member is its own
       nearest neighbour)
@@ -181,7 +181,7 @@ accuracy is 276 / 334 = 82.6%. The *error rate* is the rest: 17.4%.]
     An accuracy measured on few instances is uncertain. With a 95%
     *confidence interval*:
     - 90% on 100 instances: between *83% and 95%*
-    - 82.6% on Overfit Gym's 334: about *±4 points*
+    - 82.6% on #ds[Overfit Gym]'s 334: about *±4 points*
 
   ],
   fig(image("/figures/out/eval_ci_width.svg", width: 100%),
@@ -227,7 +227,7 @@ accuracy is 276 / 334 = 82.6%. The *error rate* is the rest: 17.4%.]
   [
     A *learning curve*: accuracy on new members as the training set grows.
 
-    - Overfit Gym: it rises up to about *500 members*, then barely moves
+    - #ds[Overfit Gym]: it rises up to about *500 members*, then barely moves
     - So 500 to train and up to *500 to test* (±3.5 points): 50/50 works
       here
     - If the curve were still rising at the end, every member would be
@@ -280,7 +280,7 @@ tests or accuracies near 100%.]
 == One split can be lucky, or unlucky
 
 #fig(image("/figures/out/eval_holdout_spread.svg", width: 56%),
-  caption: [The same model on Overfit Gym, with 30 different random splits: one dot per split.])
+  caption: [The same model on #ds[Overfit Gym], with 30 different random splits: one dot per split.])
 
 - Depending on which members fall in the test partition, the same model
   gets anything between *76.3% and 82.9%*
@@ -348,7 +348,7 @@ once, and the model is trained with the others:
 
 #grid(columns: (1fr, 1fr), gutter: 1.4em,
   [
-    Share of leavers in each test fold of Overfit Gym:
+    Share of leavers in each test fold of #ds[Overfit Gym]:
 
     #data-table(
       ([], [Fold 1], [2], [3], [4], [5]),
@@ -431,7 +431,7 @@ groups=patient_id)`. The same applies to one row per customer and month.]
   }),
 )
 
-Monthly sign-ups at Overfit Gym, to predict the next months. Blue, training;
+Monthly sign-ups at #ds[Overfit Gym], to predict the next months. Blue, training;
 orange, test; dashed, not used yet:
 
 #grid(columns: (auto, 1fr), column-gutter: 1em, row-gutter: 0.3em, align: horizon,
@@ -577,7 +577,7 @@ Three flats, with errors of 100, 50 and 400 €:
 euros the number changes, but the model is just as good. On its own, "MAE
 157" says nothing: compare it.]
 
-== Gradient Falls: what the errors look like
+== #ds[Gradient Falls]: what the errors look like
 
 #grid(columns: (1fr, 1.1fr), gutter: 1.2em, align: horizon,
   [
@@ -628,7 +628,7 @@ $ R^2 = 1 - "MSE"_"model" / "MSE"_"mean" $
     - *1*: perfect predictions
     - *0*: no better than the mean
     - *Negative*: worse than the mean. It happens
-    - Gradient Falls, KNN: *$R^2 = 0.78$*
+    - #ds[Gradient Falls], KNN: *$R^2 = 0.78$*
   ],
 )
 

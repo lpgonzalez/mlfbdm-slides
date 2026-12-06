@@ -31,16 +31,16 @@
 = The vocabulary
 Rows, columns, and the column we want to predict.
 
-== A dataset: the members of Overfit Gym
+== A dataset: the members of #ds[Overfit Gym]
 
 #data-table(
   ([Member], [Months enrolled], [Contract], [Fee (€)], [Visits/week], [Days since visit], [Leaves?]),
   (
-    ([C0001], [8], [annual], [30.90], [1.4], [39], [yes]),
-    ([C0002], [15], [monthly], [47.92], [2.2], [2], [no]),
-    ([C0003], [14], [annual], [33.50], [4.9], [6], [no]),
-    ([C0005], [6], [monthly], [53.63], [2.9], [0], [yes]),
-    ([C0006], [11], [annual], [31.90], [2.4], [0], [no]),
+    ([#ds[C0001]], [8], [annual], [30.90], [1.4], [39], [yes]),
+    ([#ds[C0002]], [15], [monthly], [47.92], [2.2], [2], [no]),
+    ([#ds[C0003]], [14], [annual], [33.50], [4.9], [6], [no]),
+    ([#ds[C0005]], [6], [monthly], [53.63], [2.9], [0], [yes]),
+    ([#ds[C0006]], [11], [annual], [31.90], [2.4], [0], [no]),
     ([New], [3], [monthly], [49.00], [0.5], [40], unknown),
   ),
   target: 6,
@@ -105,7 +105,7 @@ Rows, columns, and the column we want to predict.
     - *Classifying* is finding the *boundary* between the classes
   ],
   fig(image("/figures/out/knn_space_churn.svg", width: 100%),
-    caption: [Overfit Gym. Real data overlap: there is no clean boundary.]),
+    caption: [#ds[Overfit Gym]. Real data overlap: there is no clean boundary.]),
 )
 
 == The feature space: regression
@@ -119,7 +119,7 @@ Rows, columns, and the column we want to predict.
       rent for the same
   ],
   fig(image("/figures/out/knn_space_rents.svg", width: 100%),
-    caption: [Flats in Kernel Park, a district of Gradient Falls.]),
+    caption: [Flats in #ds[Kernel Park], a district of #ds[Gradient Falls].]),
 )
 
 == One workflow, many models
@@ -203,14 +203,14 @@ what "close" means (the distance). The rest of the session is about both.]
 
 #grid(columns: (1.1fr, 1fr), gutter: 1.4em, align: horizon,
   [
-    A new flat of *80 m²* in Kernel Park. Its 3 nearest neighbours by size:
+    A new flat of *80 m²* in #ds[Kernel Park]. Its 3 nearest neighbours by size:
 
     #data-table(
       ([Flat], [Size (m²)], [Rent (€)]),
       (
-        ([F0026], [80], [1 555]),
-        ([F0171], [80], [1 660]),
-        ([F0374], [80], [1 205]),
+        ([#ds[F0026]], [80], [1 555]),
+        ([#ds[F0171]], [80], [1 660]),
+        ([#ds[F0374]], [80], [1 205]),
       ),
       target: 2,
     )
@@ -222,7 +222,7 @@ what "close" means (the distance). The rest of the session is about both.]
 
     #v(0.4em)
 
-    #small[Same size, very different rents: F0374 is 3.3 km from the
+    #small[Same size, very different rents: #ds[F0374] is 3.3 km from the
     centre, the others under 2 km. Using more attributes would find better
     neighbours.]
   ],
@@ -244,13 +244,13 @@ what "close" means (the distance). The rest of the session is about both.]
     caption: [Two noisy classes, as is usual in real data.]),
 )
 
-#tnote[With $k$ = all the members, Overfit Gym says "stays" to everybody
+#tnote[With $k$ = all the members, #ds[Overfit Gym] says "stays" to everybody
 and is right 77.1% of the time: the share of members who stay.]
 
 == Choosing k: regression
 
 #fig(image("/figures/out/knn_regression_k.svg", width: 84%),
-  caption: [Rent predicted from size alone in Kernel Park (orange line).])
+  caption: [Rent predicted from size alone in #ds[Kernel Park] (orange line).])
 
 #grid(columns: (1fr, 1fr), gutter: 1.4em,
   [- $k = 1$ copies every flat, even the two outliers at the top: it *memorises*],
@@ -510,7 +510,7 @@ Which member is more similar to *N*?
 == Scaling pays off
 
 #grid(columns: (1fr, 1fr), gutter: 1em, align: center,
-  big-number([78.9%], [Overfit Gym, \ KNN without scaling]),
+  big-number([78.9%], [#ds[Overfit Gym], \ KNN without scaling]),
   big-number([81.5%], [the same, \ standardised], color: accent),
 )
 

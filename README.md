@@ -258,6 +258,11 @@ bibliografía que cita el catálogo.
    código** sobre los conjuntos de datos de `datasets/`, con semilla fija.
 10. **Sin rayas largas ni flechas tecleadas** en el texto; `python build.py
    check` las detecta.
+11. **Los nombres propios de los conjuntos de datos van con `#ds[...]`**
+   (cursiva verde): *Overfit Gym*, *Gradient Falls*, sus distritos y los
+   identificadores de socios y pisos. Así no se confunden con conceptos de
+   aprendizaje automático (*Random Forest* es un distrito, no un modelo).
+   Los nombres literales de columnas van como código: `contract`.
 
 ## Bibliografía
 
@@ -285,6 +290,7 @@ de aparición:
 | `#roadmap(items, current: n)` | Temario con el bloque actual señalado ("you are here") |
 | `#definition`, `#keyidea`, `#example`, `#pitfall`, `#think` | Cajas de contenido |
 | `#notation((símbolo, significado), ...)` | Qué es cada símbolo de una fórmula |
+| `#ds[...]` | Nombre propio de un conjunto de datos del curso (cursiva verde) |
 | `#data-table(header, rows, target: i)` | Conjunto de datos con la columna objetivo resaltada |
 | `#unknown` | Celda "?" con el valor que el modelo debe predecir |
 | `#code-file("nombre", bloque)` | Bloque de código con nombre de fichero (ver catálogo) |

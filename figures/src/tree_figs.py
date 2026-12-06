@@ -9,7 +9,7 @@ from matplotlib.colors import ListedColormap
 from sklearn.model_selection import KFold, cross_validate
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 
-from _common import MUTED, C, plt, save
+from _common import MUTED, C, ds_title, plt, save
 
 ACCENT = "#B3470A"  # accent in the theme
 DATA = Path(__file__).resolve().parents[2] / "datasets"
@@ -78,14 +78,14 @@ ax = axes[0]
 ax.plot(depths, cls_train, color=C[1], lw=2, marker="o", ms=3, label="On the training data")
 ax.plot(depths, cls_cv, color=C[0], lw=2, marker="s", ms=3, label="On new data (cross-validation)")
 ax.axhline(np.mean(~leave), color=MUTED, lw=1.2, ls="--")
-ax.set_title("Overfit Gym: accuracy (higher is better)")
+ds_title(ax, "Overfit Gym", "accuracy (higher is better)")
 ax.set_xlabel("max_depth")
 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
 ax.legend(loc="upper left", fontsize=8)
 ax = axes[1]
 ax.plot(depths, reg_train, color=C[1], lw=2, marker="o", ms=3)
 ax.plot(depths, reg_cv, color=C[0], lw=2, marker="s", ms=3)
-ax.set_title("Gradient Falls: MAE in € (lower is better)")
+ds_title(ax, "Gradient Falls", "MAE in € (lower is better)")
 ax.set_xlabel("max_depth")
 fig.tight_layout(w_pad=2)
 save(fig, "tree_depth_curve")

@@ -17,6 +17,9 @@ versión de clase y en handout.
 
 ### Añadido
 
+- Componente `#ds[...]` para los nombres propios de los conjuntos de datos
+  (cursiva verde), aplicado a todas las presentaciones y a los títulos de
+  las figuras, para que no se confundan con conceptos.
 - Presentación 03.1, sobreajuste y ajuste de hiperparámetros: partición
   de validación, validación cruzada anidada, búsqueda en rejilla,
   aleatoria y bayesiana (con Optuna), con cuatro figuras nuevas.

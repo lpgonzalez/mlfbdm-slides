@@ -159,7 +159,7 @@ IF sky = rainy AND windy = no       THEN play = yes
 == What a tree does in the feature space
 
 #fig(image("/figures/out/tree_regions.svg", width: 84%),
-  caption: [Overfit Gym, two attributes. Blue region: predicts "stays"; orange: "leaves".])
+  caption: [#ds[Overfit Gym], two attributes. Blue region: predicts "stays"; orange: "leaves".])
 
 - Each question cuts the space with a line *parallel to an axis*, so the
   regions are always boxes
@@ -424,7 +424,7 @@ leaf is pure: almost always too much.]
   caption: [Measured with cross-validation, as in 02.2. Dashed line: always "stays".])
 
 - *Training data*: always better with more depth, up to 100% and 0 €
-- *New data*: Overfit Gym is best with depth 1 (79.9%); Gradient Falls with
+- *New data*: #ds[Overfit Gym] is best with depth 1 (79.9%); #ds[Gradient Falls] with
   depth 6 (MAE 149 €). Beyond that, the tree memorises
 
 == Attributes that need care
@@ -454,9 +454,9 @@ The same questions, a number in each leaf.
   of the values to their average; 0 if they are all equal)]
 
 #fig(image("/figures/out/tree_regression_steps.svg", width: 76%),
-  caption: [Rent from size alone in Kernel Park. Each step is a leaf.])
+  caption: [Rent from size alone in #ds[Kernel Park]. Each step is a leaf.])
 
-== A regression tree for Gradient Falls
+== A regression tree for #ds[Gradient Falls]
 
 #grid(columns: (1.5fr, 1fr), gutter: 1.2em, align: horizon,
   align(center, tree-diagram((
@@ -533,7 +533,7 @@ example: data miners earn 100 € more per year of age, the rest 10 €).
 
 = In practice
 
-== What the tree found in Overfit Gym
+== What the tree found in #ds[Overfit Gym]
 
 #grid(columns: (1.5fr, 1fr), gutter: 1.2em, align: horizon,
   align(center, tree-diagram((

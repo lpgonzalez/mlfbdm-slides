@@ -92,7 +92,7 @@ model can become.]
 #grid(columns: (1fr, 1fr, 1fr), gutter: 1em,
   [*Noisy data*\
   #small[Classes that overlap, measurement errors: there is noise to
-  memorise. Overfit Gym is a good example.]],
+  memorise. #ds[Overfit Gym] is a good example.]],
   [*A very complex model*\
   #small[$k = 1$, a tree with no depth limit: flexible enough to memorise
   every instance.]],
@@ -112,7 +112,7 @@ model can become.]
 
 #grid(columns: (1.3fr, 1fr), gutter: 1.2em, align: horizon,
   fig(image("/figures/out/hp_complexity.svg", width: 100%),
-    caption: [Regression trees on Gradient Falls, as in the trees
+    caption: [Regression trees on #ds[Gradient Falls], as in the trees
     session (02.3). Dotted line: the lowest validation error.]),
   [
     - *Training error* always goes down with more complexity
@@ -166,7 +166,7 @@ then reported that same result. That is *cheating a little*:
 #tnote[The validation partition is also called the *development set*
 (*dev set*).]
 
-== Three partitions: Overfit Gym
+== Three partitions: #ds[Overfit Gym]
 
 #grid(columns: (1fr, 1fr), gutter: 1.6em, align: horizon,
   data-table(
@@ -340,7 +340,7 @@ Grid, random, and smarter.
 
 == Grid search
 
-Try *every combination*. Gradient Falls, regression tree, MAE in € with
+Try *every combination*. #ds[Gradient Falls], regression tree, MAE in € with
 5-fold cross-validation. Rows: `min_samples_leaf`; columns: `max_depth`.
 
 #data-table(
