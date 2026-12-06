@@ -13,12 +13,13 @@ topic, so each new idea can be compared with the previous ones.
 | [`churn/`](churn/) | Classification | 1000 | Will this Overfit Gym member cancel? |
 | [`rents/`](rents/) | Regression | 800 | How much will this flat in Gradient Falls rent for? |
 | [`tennis/`](tennis/) | Classification | 14 | Do we play tennis with this weather? |
+| [`habits/`](habits/) | Clustering | 600 | Which kinds of member does Overfit Gym have? |
 
-`churn` and `rents` are synthetic: `generate.py` in each folder builds the
-CSV with a fixed random seed (42), so running it again gives exactly the
-same file. Every effect in them is there on purpose, for a topic of the
-course; each README lists them. `tennis` is the classic textbook example,
-small enough to build a decision tree by hand.
+`churn`, `rents` and `habits` are synthetic: `generate.py` in each folder
+builds the CSV with a fixed random seed (42), so running it again gives
+exactly the same file. Every effect in them is there on purpose, for a
+topic of the course; each README lists them. `tennis` is the classic
+textbook example, small enough to build a decision tree by hand.
 
 To regenerate them, from the `slides/` folder:
 

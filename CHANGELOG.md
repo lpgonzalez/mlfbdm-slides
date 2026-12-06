@@ -17,6 +17,12 @@ versión de clase y en handout.
 
 ### Añadido
 
+- Presentación 06, clustering, tema nuevo: aprender sin variable
+  objetivo, k-means paso a paso, elegir k (codo y silueta), leer e
+  interpretar los grupos, sus límites, clustering jerárquico y DBSCAN.
+  Con guion, nueve figuras y seis referencias.
+- Conjunto de datos `habits` (Overfit Gym app): 600 socios con 6 hábitos,
+  cuatro segmentos escondidos y diez socios raros, para el clustering.
 - Componente `#ds[...]` para los nombres propios de los conjuntos de datos
   (cursiva verde), aplicado a todas las presentaciones y a los títulos de
   las figuras, para que no se confundan con conceptos.
