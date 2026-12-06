@@ -599,7 +599,7 @@ never two attributes with each other. For regression,
 
 #grid(columns: (1fr, 1fr), gutter: 1.6em,
   data-table(
-    ([Overfit Gym], [Accuracy]),
+    ([#ds[Overfit Gym]], [Accuracy]),
     (
       ([Always "stays"], [77.1%]),
       ([Tree, depth 1], [79.9%]),
@@ -607,7 +607,7 @@ never two attributes with each other. For regression,
     ),
   ),
   data-table(
-    ([Gradient Falls], [MAE]),
+    ([#ds[Gradient Falls]], [MAE]),
     (
       ([Always the mean], [403 €]),
       ([KNN, $k = 5$], [157 €]),

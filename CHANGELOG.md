@@ -31,6 +31,10 @@ versión de clase y en handout.
   margen blando, kernels (con el truco del kernel dibujado), ajuste de C y
   gamma, SVM con Overfit Gym y SVR con Gradient Falls, con once figuras
   nuevas.
+- Presentación 04.2, bagging y random forests: bootstrap y voto,
+  instancias fuera de la bolsa, random forests, importancia por impureza y
+  por permutación, y extra-trees, con cuatro figuras nuevas.
+- `#ds` también lleva contorno blanco en las cabeceras de las tablas.
 - Las letras griegas llevan su nombre en inglés la primera vez que
   aparecen en cada presentación.
 - En las diapositivas azules, `#ds` va en negrita con un contorno blanco

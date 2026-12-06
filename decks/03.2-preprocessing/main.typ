@@ -272,7 +272,7 @@ The helper for `size_m2` needs `rooms`... but `rooms` may be missing too.
 
 #grid(columns: (1.1fr, 1fr), gutter: 1.4em, align: horizon,
   data-table(
-    ([Gradient Falls, flats with...], [Median], [Rounds]),
+    ([#ds[Gradient Falls], flats with...], [Median], [Rounds]),
     (
       ([only `size_m2` missing], [17.7 m²], [*12.0 m²*]),
       ([`size_m2` *and* `rooms` missing], [25.5 m²], [24.5 m²]),

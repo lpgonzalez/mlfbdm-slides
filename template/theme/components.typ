@@ -114,6 +114,10 @@
 /// - rows: one array of cells per instance.
 /// - target: index of the target (response) column, or none.
 /// - highlight-rows: rows to highlight, counting from 0 (e.g. a new instance).
+/// True while drawing on a blue background (blue slides, table headers):
+/// `#ds` then adds a white outline.
+#let on-dark = state("uc3m-on-dark", false)
+
 #let data-table(header, rows, target: none, highlight-rows: ()) = {
   set text(size: size.sm)
   table(
@@ -127,7 +131,11 @@
       else { paper }
     },
     stroke: (_, y) => (bottom: if y > 0 { 0.5pt + rule }),
-    table.header(..header.map(h => text(fill: white, weight: "semibold", h))),
+    table.header(..header.map(h => {
+      on-dark.update(true)
+      text(fill: white, weight: "semibold", h)
+      on-dark.update(false)
+    })),
     ..rows.flatten(),
   )
 }
@@ -315,7 +323,6 @@
 /// literal column names, which go in code (`contract`).
 /// On the blue slides (cover, sections, closing) it gets a thin white
 /// outline, so the green still stands out on the blue.
-#let on-dark = state("uc3m-on-dark", false)
 #let ds(body) = context {
   if on-dark.get() {
     text(fill: sem.example.main, style: "italic", weight: "bold", stroke: 0.25pt + white, body)

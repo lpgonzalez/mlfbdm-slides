@@ -206,7 +206,7 @@ $ "accuracy" = 1 / n sum_(k=1)^n [hat(y)_k = y_k] $
   ],
   [
     #data-table(
-      ([Overfit Gym, $f approx 0.80$, 95%], [Margin], [Test needs]),
+      ([#ds[Overfit Gym], $f approx 0.80$, 95%], [Margin], [Test needs]),
       (
         ([Rough idea], [±5 points], [246]),
         ([Usual], [±3 points], [683]),
@@ -600,7 +600,7 @@ euros the number changes, but the model is just as good. On its own, "MAE
     - The *median*: the constant with the smallest MAE
   ],
   data-table(
-    ([Gradient Falls], [MAE], [RMSE]),
+    ([#ds[Gradient Falls]], [MAE], [RMSE]),
     (
       ([Always the mean (1149 €)], [403 €], [530 €]),
       ([KNN, $k = 5$], [*157 €*], [*247 €*]),
