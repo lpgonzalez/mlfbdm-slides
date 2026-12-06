@@ -27,6 +27,14 @@ versión de clase y en handout.
   ausentes e imputación multivariante, codificación de atributos
   categóricos (también cíclicos), fuga de información y pipelines con
   `ColumnTransformer`, con dos figuras nuevas.
+- Presentación 04.1, máquinas de vectores de soporte: margen máximo,
+  margen blando, kernels (con el truco del kernel dibujado), ajuste de C y
+  gamma, SVM con Overfit Gym y SVR con Gradient Falls, con once figuras
+  nuevas.
+- Las letras griegas llevan su nombre en inglés la primera vez que
+  aparecen en cada presentación.
+- En las diapositivas azules, `#ds` va en negrita con un contorno blanco
+  fino, para que el verde destaque.
 - Presentación 02.3, árboles de decisión, con el árbol de play tennis
   construido a mano (entropías y umbrales comprobados con los datos),
   árboles de regresión con Gradient Falls, la interacción de Overfit Gym y

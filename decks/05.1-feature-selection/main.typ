@@ -167,9 +167,9 @@ param_grid = {"select__score_func": [f_classif, mutual_info_classif],
   [
     $ F_i = (mu_i^((1)) - mu_i^((0)))^2 / ((sigma_i^((1)))^2 + (sigma_i^((0)))^2) $
 
-    #small[$i$: the attribute being scored. $mu_i^((1))$, $mu_i^((0))$: its mean
+    #small[$i$: the attribute being scored. $mu_i^((1))$, $mu_i^((0))$ (*mu*): its mean
     among class 1 (cancel) and class 0 (stay). $sigma_i^((1))$,
-    $sigma_i^((0))$: its standard deviation in each class.]
+    $sigma_i^((0))$ (*sigma*): its standard deviation in each class.]
 
     - *Numerator*: how far apart the two class means are
     - *Denominator*: how spread out each class is

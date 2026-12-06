@@ -313,7 +313,16 @@
 /// Gradient Falls, a member or flat identifier), in italics and green, so
 /// students can tell it apart from a machine-learning term. Not for
 /// literal column names, which go in code (`contract`).
-#let ds(body) = text(fill: sem.example.main, style: "italic", body)
+/// On the blue slides (cover, sections, closing) it gets a thin white
+/// outline, so the green still stands out on the blue.
+#let on-dark = state("uc3m-on-dark", false)
+#let ds(body) = context {
+  if on-dark.get() {
+    text(fill: sem.example.main, style: "italic", weight: "bold", stroke: 0.25pt + white, body)
+  } else {
+    text(fill: sem.example.main, style: "italic", body)
+  }
+}
 
 /// Highlighter pen, for a word or a result inside a formula.
 #let hl(body, fill: marker) = box(fill: fill, inset: (x: 0.15em), outset: (y: 0.18em), radius: 2pt, body)

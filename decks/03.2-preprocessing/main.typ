@@ -419,6 +419,7 @@ possible.
     ($v$, [the value: day 0 to 6, month 0 to 11, hour 0 to 23]),
     ($P$, [the period: 7 days, 12 months, 24 hours]),
     ($x_"sin", x_"cos"$, [the two new columns, replacing $v$]),
+    ($2 pi$, [a full turn, in radians ($pi$: *pi*, 3.14159...)]),
   ),
 )
 

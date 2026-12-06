@@ -384,7 +384,7 @@ root). $H_"after"$: weighted entropy of its branches.]
 
     #notation(
       ($p_c$, [proportion of class $c$ in the group]),
-      ($sum_c$, [add up over all the classes]),
+      ($sum_c$, [add up over all the classes ($sum$: *capital sigma*)]),
     )
   ],
   [

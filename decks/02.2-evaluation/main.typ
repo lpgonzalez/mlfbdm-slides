@@ -111,13 +111,11 @@ $ "accuracy" = 1 / n sum_(k=1)^n [hat(y)_k = y_k] $
 #notation(
   ($n$, [number of instances in the test partition]),
   ($y_k$, [actual answer for test instance $k$; $hat(y)_k$ ("y hat"), the model's prediction]),
-  ($[hat(y)_k = y_k]$, [1 if the prediction is right, 0 if not: the formula counts hits and divides by $n$]),
+  ($sum_(k=1)^n [hat(y)_k = y_k]$, [add up 1 for each right prediction, 0 for each wrong one ($sum$: *capital sigma*, "sum of")]),
 )
 
-#v(0.4em)
-
-#example[334 members in the test partition, 276 predicted right: the
-accuracy is 276 / 334 = 82.6%. The *error rate* is the rest: 17.4%.]
+#example[334 test members, 276 predicted right: accuracy 276 / 334 =
+82.6%. The *error rate* is the rest, 17.4%.]
 
 == And then, the final model
 

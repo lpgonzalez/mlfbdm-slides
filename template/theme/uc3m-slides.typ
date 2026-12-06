@@ -107,7 +107,9 @@
     set text(fill: white)
     show link: set text(fill: white)
     place(top + left, _dots-pattern(..pattern))
+    on-dark.update(true)
     pad(x: 2.4em, y: 2em, body)
+    on-dark.update(false)
   })
 }
 

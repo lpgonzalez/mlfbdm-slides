@@ -282,7 +282,7 @@ What "close" means.
       ($bold(x), bold(x)'$, [the two instances, e.g. two members]),
       ($x_j$, [value of attribute $j$ in $bold(x)$, e.g. months enrolled]),
       ($m$, [number of attributes]),
-      ($sum_(j=1)^m$, [add up for $j = 1, 2, ..., m$: every attribute]),
+      ($sum_(j=1)^m$, [add up for $j = 1, 2, ..., m$: every attribute ($sum$: *capital sigma*, "sum of")]),
     )
     #v(0.3em)
     #small[*Categorical attributes*: count 0 if the values are equal and 1
@@ -503,7 +503,7 @@ Which member is more similar to *N*?
     ($x'_j$, [the same value, scaled]),
     ($min(x_j), max(x_j)$, [smallest and largest value of attribute $j$]),
     ($macron(x)_j$, [mean of attribute $j$]),
-    ($sigma_j$, [standard deviation of attribute $j$: how spread out it is]),
+    ($sigma_j$, [*sigma*: standard deviation of attribute $j$, how spread out it is]),
   ),
 )
 
