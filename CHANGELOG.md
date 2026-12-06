@@ -76,6 +76,11 @@ versión de clase y en handout.
 
 ### Cambiado
 
+- Presentación 05.3, aprendizaje con clases desequilibradas, rehecha con
+  los datos del curso: Overfit Gym y una versión rara con 40 bajas. Añade
+  la curva ROC y el AUC, la elección del umbral, una tabla de estrategias
+  con tres modelos y su lectura, guion, cierre y referencias. Las figuras
+  del umbral y del remuestreo pasan a `imb_figs.py`.
 - Presentación 05.2, importancia por permutación y PCA, rehecha con los
   datos del curso: la importancia queda como repaso aplicado a la
   selección, y la PCA se explica con tamaño y habitaciones de Gradient
