@@ -175,7 +175,7 @@ param_grid = {"select__score_func": [f_classif, mutual_info_classif],
   ],
   notation(
     ($i$, [the attribute being scored]),
-    ($mu_i^((1)), mu_i^((0))$, [*mu*: its mean among the members who leave (1) and who stay (0)]),
+    ($mu_i^((1)), mu_i^((0))$, [*mu*: its mean among the members who cancel (1) and who stay (0)]),
     ($sigma_i^((1)), sigma_i^((0))$, [*sigma*: its standard deviation in each class]),
   ),
 )
@@ -320,7 +320,7 @@ attribute that gives the best accuracy with those already chosen:
       the 83.5% of step 4. *Greedy* search can stall
     - Safer: go on to the end and keep the best step. But that best step
       was chosen with the same cross-validation, so it is *optimistic*
-      (03.1): nest it
+      (topic 03.1): nest it
     - `monthly_fee` comes *last*: once `contract` is in, it adds nothing
       (redundant)
   ],
@@ -351,7 +351,7 @@ Feature selection is one more step of the pipeline.
 set text(size: 0.86em)
 ```python
 from sklearn.feature_selection import SelectKBest, f_classif
-model = Pipeline([("prep", prep),                       # as in 03.2
+model = Pipeline([("prep", prep),                       # as in topic 03.2
                   ("select", SelectKBest(score_func=f_classif)),
                   ("knn", KNeighborsClassifier(15))])
 search = GridSearchCV(model, {"select__k": [3, 5, 8, 10, 13, 17]},

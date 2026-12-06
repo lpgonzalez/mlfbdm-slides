@@ -76,6 +76,11 @@ versión de clase y en handout.
 
 ### Cambiado
 
+- Los socios de Overfit Gym que se dan de baja son ahora "cancels" (y
+  "cancellations") en todas las presentaciones y figuras, en lugar de
+  "leaves", que se confundía con las hojas de los árboles.
+- Las referencias a otros temas dicen siempre "topic" (por ejemplo,
+  "topic 03.2") en lugar del número solo.
 - Presentación 05.3, aprendizaje con clases desequilibradas, rehecha con
   los datos del curso: Overfit Gym y una versión rara con 40 bajas. Añade
   la curva ROC y el AUC, la elección del umbral, una tabla de estrategias

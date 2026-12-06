@@ -32,7 +32,7 @@ age = np.clip(np.round(r.normal(36, 12, N)), 16, 80).astype(int).astype(object)
 age[r.random(N) < 0.06] = None  # not everybody gave their age
 weekday = r.choice(WEEKDAYS, N)  # irrelevant on purpose
 
-# Probability of leaving. Complaints only matter on monthly contracts (an
+# Probability of cancelling. Complaints only matter on monthly contracts (an
 # interaction), and the weekday of sign-up does not matter at all.
 logit = (
     -1.6

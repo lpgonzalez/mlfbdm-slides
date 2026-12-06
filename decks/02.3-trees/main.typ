@@ -159,7 +159,7 @@ IF sky = rainy AND windy = no       THEN play = yes
 == What a tree does in the feature space
 
 #fig(image("/figures/out/tree_regions.svg", width: 84%),
-  caption: [#ds[Overfit Gym], two attributes. Blue region: predicts "stays"; orange: "leaves".])
+  caption: [#ds[Overfit Gym], two attributes. Blue region: predicts "stays"; orange: "cancels".])
 
 - Each question cuts the space with a line *parallel to an axis*, so the
   regions are always boxes
@@ -421,7 +421,7 @@ leaf is pure: almost always too much.]
 == Deeper is not better
 
 #fig(image("/figures/out/tree_depth_curve.svg", width: 80%),
-  caption: [Measured with cross-validation, as in 02.2. Dashed line: always "stays".])
+  caption: [Measured with cross-validation, as in topic 02.2. Dashed line: always "stays".])
 
 - *Training data*: always better with more depth, up to 100% and 0 €
 - *New data*: #ds[Overfit Gym] is best with depth 1 (79.9%); #ds[Gradient Falls] with
@@ -540,13 +540,13 @@ example: data miners earn 100 € more per year of age, the rest 10 €).
     test: [Days since visit $<= 27.5$?],
     branches: (
       ([Yes], (test: [Contract?], branches: (
-        ([Annual], (leaf: [6% leave])),
+        ([Annual], (leaf: [6% cancel])),
         ([Monthly], (test: [Complaints?], branches: (
-          ([0], (leaf: [14% leave])),
-          ([1 or more], (leaf: [48% leave], positive: false)),
+          ([0], (leaf: [14% cancel])),
+          ([1 or more], (leaf: [48% cancel], positive: false)),
         ))),
       ))),
-      ([No], (leaf: [75% leave], positive: false)),
+      ([No], (leaf: [75% cancel], positive: false)),
     ),
   ), spacing: (0.8em, 2.6em))),
   [

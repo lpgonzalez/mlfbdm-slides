@@ -488,7 +488,7 @@ L 389.696016 142.045
     <text style="font-style: italic; font-weight: 600; font-size: 13px; font-family: 'Source Sans 3'; text-anchor: start; fill: #00735a" x="52.383641" y="20.2" transform="rotate(-0 52.383641 20.2)">Overfit Gym</text>
    </g>
    <g id="text_27">
-    <text style="font-weight: 600; font-size: 13px; font-family: 'Source Sans 3'; text-anchor: end; fill: #000e78" x="389.696016" y="20.2" transform="rotate(-0 389.696016 20.2)">17 columns after 03.2</text>
+    <text style="font-weight: 600; font-size: 13px; font-family: 'Source Sans 3'; text-anchor: end; fill: #000e78" x="389.696016" y="20.2" transform="rotate(-0 389.696016 20.2)">17 columns after preprocessing</text>
    </g>
    <g id="legend_1">
     <g id="line2d_25">

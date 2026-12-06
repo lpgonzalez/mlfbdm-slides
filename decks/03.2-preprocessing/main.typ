@@ -87,7 +87,7 @@ A reminder, and what outliers do to it.
 
 #grid(columns: (1fr, 1fr), gutter: 1.6em, align: horizon,
   [
-    From 02.1: min-max and standardisation. A third option, for
+    From topic 02.1: min-max and standardisation. A third option, for
     attributes with outliers:
 
     *Robust scaling*: median 0, middle half of width 1
@@ -129,8 +129,8 @@ A reminder, and what outliers do to it.
 
 #keyidea[When unsure, scale: it never hurts a tree, and it can save a KNN.]
 
-#tnote[\* Models of block 4, later in the course: SVMs (04.1), random forests
-(04.2) and boosting (04.3).]
+#tnote[\* Models of block 4, later in the course: SVMs (topic 04.1), random forests
+(topic 04.2) and boosting (topic 04.3).]
 
 = Missing values
 What to do when the data have gaps.
@@ -556,7 +556,7 @@ mistakes in machine learning:
 
 == A dramatic example
 
-100 members (50 left, 50 stayed) and *5000 columns of random numbers*:
+100 members (50 cancelled, 50 stayed) and *5000 columns of random numbers*:
 nothing to predict. Keep the 10 columns most related to churn, then KNN
 with 5-fold cross-validation:
 
@@ -595,7 +595,7 @@ the truth: 49%, a coin toss. A classic mistake in genetics
 #v(0.4em)
 
 - Split *first*; preprocessing and training together are the learning
-  method (the dashed box), as tuning was in 03.1
+  method (the dashed box), as tuning was in topic 03.1
 - The test only sees the finished model
 
 == What preprocessing learns
@@ -766,7 +766,7 @@ grid = {"prep__num__scale": [StandardScaler(), RobustScaler()],
         "knn__n_neighbors": [5, 15, 31, 61]}
 search = GridSearchCV(model, grid,
                       cv=KFold(n_splits=3, shuffle=True, random_state=42))
-outer = cross_val_score(search, gym, y, cv=cv)   # nested, as in 03.1
+outer = cross_val_score(search, gym, y, cv=cv)   # nested, as in topic 03.1
 search.fit(gym, y)                               # final model
 print(f"{outer.mean():.3f}", search.best_params_)
 ```
@@ -782,7 +782,7 @@ print(f"{outer.mean():.3f}", search.best_params_)
   [
     #small[Names: step, two underscores, step inside it... down to the
     hyper-parameter. With `make_pipeline` the names are automatic
-    (`kneighborsclassifier`, as in 03.1); with `Pipeline` we choose them.
+    (`kneighborsclassifier`, as in topic 03.1); with `Pipeline` we choose them.
     Even a *whole step* can be a hyper-parameter.]
   ],
 )
@@ -848,7 +848,7 @@ print(loaded["model"].predict(new), loaded["model"].predict_proba(new).round(2))
   [
     #small[A dictionary: the pipeline plus what the app may show (accuracy, versions). The new
     member, with no age, is filled in, encoded and predicted: 87% likely
-    to leave. *Careful*: same scikit-learn version, and only load files you
+    to cancel. *Careful*: same scikit-learn version, and only load files you
     trust (loading one can run any code).]
   ],
 )

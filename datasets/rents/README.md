@@ -24,12 +24,12 @@ from the centre, like a model going down a gradient. Synthetic data, made by
 ## What is hidden in it
 
 - **A curve, not a line**: the price per square metre falls quickly near the centre
-  and slowly further out (02.1, 02.2).
-- **Very different scales**: years, km, square metres. Again, KNN needs scaling.
+  and slowly further out (topics 02.1 and 02.2).
+- **Very different scales**: years, km, m². Again, KNN needs scaling.
 - **An interaction**: a high floor raises the rent with a lift and lowers it
-  without one (02.3).
+  without one (topic 02.3).
 - **A categorical column**, `district`, closely related to the distance
-  (03.2, 05.1).
+  (topics 03.2 and 05.1).
 - **Outliers**: about 1.5% of the flats (penthouses, refurbished flats) rent
   for far more than the rest. They make MAE and RMSE tell different stories
-  (02.2).
+  (topic 02.2).

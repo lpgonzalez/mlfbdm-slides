@@ -48,7 +48,7 @@ families:
   ],
   definition(title: [Boosting])[
     Base models trained *in sequence*, each fixing the mistakes of the
-    previous ones. Next session (04.3)
+    previous ones. Next topic, 04.3
   ],
   definition(title: [Stacking])[
     A model that learns how to *combine* the predictions of other models
@@ -269,17 +269,17 @@ print(model["rf"].oob_score_)
       ([Tree, depth 4], [78.4%]),
       ([Bagging, 100 trees], [81.5%]),
       ([Random forest, 100 trees], [81.9%]),
-      ([(Linear SVM, 04.1)], [(84.6%)]),
+      ([(Linear SVM, topic 04.1)], [(84.6%)]),
     ),
   ),
   data-table(
     ([#ds[Gradient Falls]], [MAE]),
     (
       ([Deep tree], [164 €]),
-      ([Tree, tuned (03.1)], [146 €]),
+      ([Tree, tuned (topic 03.1)], [146 €]),
       ([Bagging, 100 trees], [123 €]),
       ([Random forest, tuned (nested)], [119 €]),
-      ([(RBF SVR, 04.1)], [(95 €)]),
+      ([(RBF SVR, topic 04.1)], [(95 €)]),
     ),
   ),
 )
@@ -304,7 +304,7 @@ for its predictions. One number per attribute.
       and complaints"
     - *Finding useless attributes*, to remove them (a later topic, 05.1)
     - *Catching mistakes*: an attribute that should not matter but
-      dominates may be a leak (03.2)
+      dominates may be a leak (topic 03.2)
   ],
   definition(title: [What it is not])[
     - *Not causation*: it says what the model *uses*, not what *causes*
@@ -330,14 +330,14 @@ for its predictions. One number per attribute.
 == Impurity importance: what one question earns
 
 Each question of a tree splits a node into two *purer* ones (Gini, from
-02.3). The *decrease* in Gini is credited to the attribute asked about.
+topic 02.3). The *decrease* in Gini is credited to the attribute asked about.
 
 #align(center, diagram(
   spacing: (2.4em, 0.6em),
   edge-stroke: 1pt + uc3m-blue-mid,
-  node((1, 0), step[100 members: 30 leave, 70 stay \ Gini 0.42], name: <p>),
-  node((0, 1), step[60 members: 5 leave \ Gini 0.15], name: <l>),
-  node((2, 1), step[40 members: 25 leave \ Gini 0.47], name: <r>),
+  node((1, 0), step[100 members: 30 cancel, 70 stay \ Gini 0.42], name: <p>),
+  node((0, 1), step[60 members: 5 cancel \ Gini 0.15], name: <l>),
+  node((2, 1), step[40 members: 25 cancel \ Gini 0.47], name: <r>),
   edge(<p>, <l>, "-|>", label: text(size: size.xs)[`days` $<=$ 14], label-side: right),
   edge(<p>, <r>, "-|>", label: text(size: size.xs)[`days` $>$ 14], label-side: left),
 ))
@@ -347,7 +347,7 @@ Each question of a tree splits a node into two *purer* ones (Gini, from
   *credited to `days`*
 
 #small[Made-up numbers. "Cleaning" a node: making it purer (the left child
-is almost all "stay"). Gini as in 02.3.]
+is almost all "stay"). Gini as in topic 02.3.]
 
 == Impurity importance: adding it up
 

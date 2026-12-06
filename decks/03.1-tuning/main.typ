@@ -112,8 +112,8 @@ model can become.]
 
 #grid(columns: (1.3fr, 1fr), gutter: 1.2em, align: horizon,
   fig(image("/figures/out/hp_complexity.svg", width: 100%),
-    caption: [Regression trees on #ds[Gradient Falls], as in the trees
-    session (02.3). Dotted line: the lowest validation error.]),
+    caption: [Regression trees on #ds[Gradient Falls], as in topic 02.3
+    (trees). Dotted line: the lowest validation error.]),
   [
     - *Training error* always goes down with more complexity
     - *Validation error* goes down, then stays up: after depth 6 every
@@ -128,7 +128,7 @@ Three parts: to train, to choose, to evaluate.
 
 == The trap: choosing with the test data
 
-In the trees session (02.3) we chose `max_depth` by looking at the
+In topic 02.3 (trees) we chose `max_depth` by looking at the
 cross-validation result, and
 then reported that same result. That is *cheating a little*:
 
@@ -332,7 +332,7 @@ print(search.best_params_)
   adds half a point of *pure luck*
 - The more values or hyper-parameters are tried, the larger the gap
 
-#tnote[In the trees session (02.3), `max_depth` was chosen this way: its numbers there are
+#tnote[In topic 02.3 (trees), `max_depth` was chosen this way: its numbers there are
 slightly optimistic, as we warned.]
 
 = Searching the space

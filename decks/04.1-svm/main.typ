@@ -330,10 +330,10 @@ too, a smooth boundary.]
 
 #grid(columns: (1fr, 1fr), gutter: 1.4em,
   [
-    1. *Scale* the attributes: SVMs use distances and dot products (03.2)
+    1. *Scale* the attributes: SVMs use distances and dot products (topic 03.2)
     2. Try the *linear* kernel first: fast, and often enough
     3. Then *RBF*, tuning $C$ and $gamma$ together
-    4. Search on a *logarithmic* scale (03.1): $10^(-2), 10^(-1), ...,
+    4. Search on a *logarithmic* scale (topic 03.1): $10^(-2), 10^(-1), ...,
       10^3$
   ],
   [
@@ -356,7 +356,7 @@ too, a smooth boundary.]
 set text(size: 0.86em)
 ```python
 from sklearn.svm import SVC
-model = Pipeline([("prep", prep), ("svm", SVC())])   # prep: as in 03.2
+model = Pipeline([("prep", prep), ("svm", SVC())])   # prep: as in topic 03.2
 grid = [{"svm__kernel": ["linear"], "svm__C": [0.01, 0.1, 1, 10, 100]},
         {"svm__kernel": ["rbf"], "svm__C": [0.1, 1, 10, 100, 1000],
          "svm__gamma": [0.0001, 0.001, 0.01, 0.1, 1]}]
@@ -375,7 +375,7 @@ print(f"{outer.mean():.3f}", search.best_params_)
     ```)
   ],
   [
-    #small[84.6%, from 82.1% with KNN (03.2). A list of two grids: $gamma$
+    #small[84.6%, from 82.1% with KNN (topic 03.2). A list of two grids: $gamma$
     only makes sense with RBF. The *linear* kernel wins: 377 of the 1000
     members are support vectors.]
   ],
@@ -384,7 +384,7 @@ print(f"{outer.mean():.3f}", search.best_params_)
 == A linear SVM can be read
 
 The weights $bold(w)$ of the linear SVM, on the scaled attributes. Positive:
-pushes towards *leaving*.
+pushes towards *cancelling*.
 
 #grid(columns: (1fr, 1fr), gutter: 1.6em, align: horizon,
   data-table(

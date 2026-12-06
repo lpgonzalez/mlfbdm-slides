@@ -34,7 +34,7 @@ Rows, columns, and the column we want to predict.
 == A dataset: the members of #ds[Overfit Gym]
 
 #data-table(
-  ([Member], [Months enrolled], [Contract], [Fee (€)], [Visits/week], [Days since visit], [Leaves?]),
+  ([Member], [Months enrolled], [Contract], [Fee (€)], [Visits/week], [Days since visit], [Cancels?]),
   (
     ([#ds[C0001]], [8], [annual], [30.90], [1.4], [39], [yes]),
     ([#ds[C0002]], [15], [monthly], [47.92], [2.2], [2], [no]),
@@ -89,7 +89,7 @@ Rows, columns, and the column we want to predict.
   [
     *The target decides the task*
     - Categorical: #alert[classification]
-      - Two classes (leaves or stays): #alert[binary]
+      - Two classes (cancels or stays): #alert[binary]
       - More than two (which plan): #alert[multi-class]
     - Numeric (the rent of a flat): #alert[regression]
   ],
@@ -589,7 +589,7 @@ data only, and apply them as they are to new data. Why, in block 3.]
     ```)
     #v(0.5em)
     #small[A member of 3 months who goes half a day a week, has not been
-    for 40 days and complained twice: 13 of the 15 neighbours left.]
+    for 40 days and complained twice: 13 of the 15 neighbours cancelled.]
 
     #v(0.4em)
     #small[For rents, the same with `KNeighborsRegressor`.]

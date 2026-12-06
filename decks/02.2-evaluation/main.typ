@@ -72,7 +72,7 @@ accuracy. Measured on *new* data, because:
   #small[If the classes overlap, no model gets everything right. How much
   can we expect?]],
   [*The business asks*\
-  #small[Do we use it? How many of the members who will leave will it
+  #small[Do we use it? How many of the members who will cancel will it
   catch? A number is needed before deciding.]],
 )
 
@@ -142,7 +142,7 @@ $ "accuracy" = 1 / n sum_(k=1)^n [hat(y)_k = y_k] $
 #grid(columns: (1.6fr, 1fr), gutter: 1em,
   ```python
   from sklearn.model_selection import train_test_split
-  ...  # X, y: Overfit Gym, as in 02.1, plus the monthly fee
+  ...  # X, y: Overfit Gym, as in topic 02.1, plus the monthly fee
 
   # 1. Split: 2/3 to train, 1/3 to test
   X_train, X_test, y_train, y_test = train_test_split(
@@ -163,7 +163,7 @@ $ "accuracy" = 1 / n sum_(k=1)^n [hat(y)_k = y_k] $
     ```)
     #v(0.5em)
     #small[`random_state=42` fixes the shuffle, so the result is the same
-    every time. `stratify=y` keeps 23% of leavers in both partitions (more
+    every time. `stratify=y` keeps 23% of cancellations in both partitions (more
     on this later).]
   ],
 )
@@ -346,7 +346,7 @@ once, and the model is trained with the others:
 
 #grid(columns: (1fr, 1fr), gutter: 1.4em,
   [
-    Share of leavers in each test fold of #ds[Overfit Gym]:
+    Share of cancellations in each test fold of #ds[Overfit Gym]:
 
     #data-table(
       ([], [Fold 1], [2], [3], [4], [5]),

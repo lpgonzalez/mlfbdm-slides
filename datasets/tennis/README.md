@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 The classic weather example: 14 days, the weather on each one, and whether
 tennis was played. Small enough to build a decision tree by hand, computing
-the entropy of each split (02.3).
+the entropy of each split (topic 02.3).
 
 | Column | Meaning |
 |---|---|

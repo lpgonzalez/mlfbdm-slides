@@ -27,11 +27,11 @@ About 23% of the members cancelled.
 ## What is hidden in it
 
 - **Very different scales**: euros, days, visits. KNN without scaling is
-  dominated by the columns with the largest numbers (02.1, 03.2).
-- **An interaction**: complaints only make members leave on monthly
-  contracts. Decision trees find this naturally (02.3).
+  dominated by the columns with the largest numbers (topics 02.1 and 03.2).
+- **An interaction**: complaints only make members cancel on monthly
+  contracts. Decision trees find this naturally (topic 02.3).
 - **Missing values** in `age` and **categorical columns** (`contract`,
-  `payment`, `signup_weekday`), for preprocessing and pipelines (03.2).
+  `payment`, `signup_weekday`), for preprocessing and pipelines (topic 03.2).
 - **An irrelevant column**: `signup_weekday` has nothing to do with churn,
-  although by chance some days look different. For feature selection (05.1).
-- **Unbalanced classes**: fewer than one in four members leave (05.3).
+  although by chance some days look different. For feature selection (topic 05.1).
+- **Unbalanced classes**: fewer than one in four members cancel (topic 05.3).

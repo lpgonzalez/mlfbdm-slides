@@ -56,7 +56,7 @@ Weak models, one after another.
   previous ones got *wrong*
 - The base models are *weak learners*: only a little better than chance.
   Typical: *stumps*, trees with a single question (depth 1)
-- Bagging (04.2) averages strong, unstable models to reduce *variance*;
+- Bagging (topic 04.2) averages strong, unstable models to reduce *variance*;
   boosting adds weak, simple models to reduce *bias*
 
 = AdaBoost
@@ -334,7 +334,7 @@ first (fitted on `X_fit` only).]
 #grid(columns: (1fr, 1fr), gutter: 1.4em,
   [
     - *Categories as they are*: give it the column names, no one-hot
-    - Inside, *target encoding* (03.2) done *in order*: each instance is
+    - Inside, *target encoding* (topic 03.2) done *in order*: each instance is
       encoded only with the instances *before* it, so its own target never
       leaks
     - *Symmetric trees*: the same question across a whole level. Simple,
@@ -408,9 +408,9 @@ learning rate 0.011.]
   data-table(
     ([#ds[Overfit Gym]], [Accuracy]),
     (
-      ([KNN (03.2)], [82.1%]),
-      ([Linear SVM (04.1)], [*84.6%*]),
-      ([Random forest (04.2)], [81.9%]),
+      ([KNN (topic 03.2)], [82.1%]),
+      ([Linear SVM (topic 04.1)], [*84.6%*]),
+      ([Random forest (topic 04.2)], [81.9%]),
       ([AdaBoost, 50 stumps], [82.7%]),
       ([Gradient boosting, tuned], [82.4%]),
     ),
@@ -418,9 +418,9 @@ learning rate 0.011.]
   data-table(
     ([#ds[Gradient Falls]], [MAE]),
     (
-      ([KNN (03.2)], [161 €]),
-      ([RBF SVR (04.1)], [*95 €*]),
-      ([Random forest (04.2)], [119 €]),
+      ([KNN (topic 03.2)], [161 €]),
+      ([RBF SVR (topic 04.1)], [*95 €*]),
+      ([Random forest (topic 04.2)], [119 €]),
       ([Gradient boosting, tuned], [113 €]),
     ),
   ),

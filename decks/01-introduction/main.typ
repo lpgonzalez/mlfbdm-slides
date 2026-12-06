@@ -121,7 +121,7 @@ Three tasks, depending on what we want to find out.
 #v(0.3em)
 
 #grid(columns: (1fr, 1fr, 1fr), gutter: 1em,
-  small[The target is a *category*: stays or leaves.],
+  small[The target is a *category*: stays or cancels.],
   small[The target is a *number*: the rent in euros.],
   small[There is *no target*: we look for groups of similar customers.],
 )
@@ -286,7 +286,7 @@ From the first models to the methodology to trust them.
 
 #grid(columns: (1fr, 1fr), gutter: 1.4em,
   example(title: [Customer churn])[
-    *Will this customer leave?* Classification, with customers of a
+    *Will this customer cancel?* Classification, with customers of a
     subscription service and what they do.
   ],
   example(title: [Flat rents])[

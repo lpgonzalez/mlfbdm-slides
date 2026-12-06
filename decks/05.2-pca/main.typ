@@ -29,7 +29,7 @@
 #course-roadmap(4)
 
 = Permutation importance
-A reminder from 04.2, now to select attributes.
+A reminder from topic 04.2, now to select attributes.
 
 == Permutation importance, in one slide
 
@@ -51,7 +51,7 @@ A reminder from 04.2, now to select attributes.
   ],
 )
 
-#small[The algorithm and an example, step by step, in 04.2.]
+#small[The algorithm and an example, step by step, in topic 04.2.]
 
 == Using it to select: KNN on #ds[Overfit Gym]
 
@@ -109,7 +109,7 @@ Building new, uncorrelated attributes.
 
 #grid(columns: (1fr, 1fr), gutter: 1.4em, align: horizon,
   [
-    + *Scale* the attributes (03.2): PCA follows variance, and euros would
+    + *Scale* the attributes (topic 03.2): PCA follows variance, and euros would
       dominate percentages
     + *PC1*: the direction in which the data spread the most
     + *PC2*: the one that spreads the most among those *perpendicular* to
@@ -150,7 +150,7 @@ redundancy between attributes.]
 set text(size: 0.86em)
 ```python
 from sklearn.decomposition import PCA
-model = Pipeline([("prep", prep), ("pca", PCA()),       # prep: as in 03.2
+model = Pipeline([("prep", prep), ("pca", PCA()),       # prep: as in topic 03.2
                   ("knn", KNeighborsClassifier(15))])
 search = GridSearchCV(model, {"pca__n_components": [2, 4, 6, 8, 10, 13]},
                       cv=KFold(n_splits=3, shuffle=True, random_state=42))
@@ -178,7 +178,7 @@ print(f"{outer.mean():.3f}", search.best_params_)
       the classes differ *across* it, along PC2
     - On #ds[Overfit Gym] with 50 columns of *random noise* added, PCA
       keeps their variance: KNN stays at *79%* with 5, 10 or 20
-      components. A filter (05.1), which looks at the class, got 82.8%
+      components. A filter (topic 05.1), which looks at the class, got 82.8%
   ],
 )
 
@@ -193,7 +193,7 @@ useful one for predicting.]
   [
     - 17 columns cannot be drawn; 2 components can
     - PC1 is roughly `days_since_last_visit` minus `visits_per_week`
-      (weights $+0.69$ and $-0.69$): "stopped coming". Members who leave
+      (weights $+0.69$ and $-0.69$): "stopped coming". Members who cancel
       sit on its *right*
     - Only 34% of the variance: a *view*, not the whole story
     - Useful to explore, and before clustering (block 6)

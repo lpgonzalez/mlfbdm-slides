@@ -31,7 +31,7 @@ def read(name: str) -> dict[str, np.ndarray]:
 
 
 gym = read("churn")
-leave = gym["churn"] == "yes"
+cancel = gym["churn"] == "yes"
 
 # 1. Regions of a classification tree, for three depths: always boxes with
 # sides parallel to the axes.
@@ -40,11 +40,11 @@ xx, yy = np.meshgrid(np.linspace(-1, 60, 400), np.linspace(0, 6.2, 300))
 regions = ListedColormap(["#D7E8F4", "#FBEBCB"])  # pale C[0], pale C[1]
 fig, axes = plt.subplots(1, 3, figsize=(9.6, 3.0), sharey=True)
 for ax, depth in zip(axes, (1, 3, 12), strict=True):
-    tree = DecisionTreeClassifier(max_depth=depth, random_state=42).fit(X2, leave)
+    tree = DecisionTreeClassifier(max_depth=depth, random_state=42).fit(X2, cancel)
     zz = tree.predict(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)
     ax.contourf(xx, yy, zz, levels=[-0.5, 0.5, 1.5], cmap=regions)
-    ax.scatter(*X2[~leave].T, s=5, color=C[0], alpha=0.5)
-    ax.scatter(*X2[leave].T, s=8, color=C[1], marker="^", alpha=0.8)
+    ax.scatter(*X2[~cancel].T, s=5, color=C[0], alpha=0.5)
+    ax.scatter(*X2[cancel].T, s=8, color=C[1], marker="^", alpha=0.8)
     ax.set_title(f"max_depth = {depth}  ({tree.get_n_leaves()} leaves)")
     ax.set_xlim(-1, 60)
     ax.set_ylim(0, 6.2)
@@ -65,7 +65,7 @@ depths = list(range(1, 16))
 fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.1))
 cls_train, cls_cv, reg_train, reg_cv = [], [], [], []
 for d in depths:
-    r = cross_validate(DecisionTreeClassifier(max_depth=d, random_state=42), gym_X, leave, cv=CV,
+    r = cross_validate(DecisionTreeClassifier(max_depth=d, random_state=42), gym_X, cancel, cv=CV,
                        return_train_score=True)  # fmt: skip
     cls_train.append(r["train_score"].mean())
     cls_cv.append(r["test_score"].mean())
@@ -77,7 +77,7 @@ for d in depths:
 ax = axes[0]
 ax.plot(depths, cls_train, color=C[1], lw=2, marker="o", ms=3, label="On the training data")
 ax.plot(depths, cls_cv, color=C[0], lw=2, marker="s", ms=3, label="On new data (cross-validation)")
-ax.axhline(np.mean(~leave), color=MUTED, lw=1.2, ls="--")
+ax.axhline(np.mean(~cancel), color=MUTED, lw=1.2, ls="--")
 ds_title(ax, "Overfit Gym", "accuracy (higher is better)")
 ax.set_xlabel("max_depth")
 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))

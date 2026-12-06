@@ -1249,19 +1249,19 @@ L 307.257656 178.385972
    <g id="legend_1">
     <g id="PathCollection_3">
      <g>
-      <use xlink:href="#m119890ed82" x="262.955156" y="20.808972" style="fill: #0072b2; fill-opacity: 0.6; stroke: #0072b2; stroke-opacity: 0.6"/>
+      <use xlink:href="#m119890ed82" x="259.841406" y="20.808972" style="fill: #0072b2; fill-opacity: 0.6; stroke: #0072b2; stroke-opacity: 0.6"/>
      </g>
     </g>
     <g id="text_18">
-     <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: start" x="277.355156" y="22.908972" transform="rotate(-0 277.355156 22.908972)">Stays</text>
+     <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: start" x="274.241406" y="22.908972" transform="rotate(-0 274.241406 22.908972)">Stays</text>
     </g>
     <g id="PathCollection_4">
      <g>
-      <use xlink:href="#m2276af928e" x="262.955156" y="35.416972" style="fill: #e69f00; fill-opacity: 0.8; stroke: #e69f00; stroke-opacity: 0.8"/>
+      <use xlink:href="#m2276af928e" x="259.841406" y="35.416972" style="fill: #e69f00; fill-opacity: 0.8; stroke: #e69f00; stroke-opacity: 0.8"/>
      </g>
     </g>
     <g id="text_19">
-     <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: start" x="277.355156" y="37.516972" transform="rotate(-0 277.355156 37.516972)">Leaves</text>
+     <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: start" x="274.241406" y="37.516972" transform="rotate(-0 274.241406 37.516972)">Cancels</text>
     </g>
    </g>
   </g>

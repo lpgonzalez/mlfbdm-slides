@@ -34,13 +34,13 @@ def question(ax, x, y, size=380):
 
 gym = read("churn")
 flats = read("rents")
-stay, leave = gym["churn"] == "no", gym["churn"] == "yes"
+stay, cancel = gym["churn"] == "no", gym["churn"] == "yes"
 
 # 1. Feature space, classification: each member is a point.
 fig, ax = plt.subplots(figsize=(4.6, 3.3))
 x, y = gym["days_since_last_visit"], gym["tenure_months"]
 ax.scatter(x[stay], y[stay], s=10, color=C[0], alpha=0.6, label="Stays")
-ax.scatter(x[leave], y[leave], s=14, color=C[1], marker="^", alpha=0.8, label="Leaves")
+ax.scatter(x[cancel], y[cancel], s=14, color=C[1], marker="^", alpha=0.8, label="Cancels")
 ax.set_xlim(-2, 60)
 ax.set_ylim(0, 72)
 ax.set_xlabel("Days since last visit")

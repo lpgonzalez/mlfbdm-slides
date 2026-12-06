@@ -12,9 +12,9 @@ fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.2))
 # Classification: two groups of customers and the boundary between them.
 ax = axes[0]
 stay = rng.normal([3.0, 6.5], [1.3, 1.4], (40, 2))
-leave = rng.normal([7.0, 3.0], [1.3, 1.4], (40, 2))
+cancel = rng.normal([7.0, 3.0], [1.3, 1.4], (40, 2))
 ax.scatter(*stay.T, s=18, color=C[0], label="Stays")
-ax.scatter(*leave.T, s=22, color=C[1], marker="^", label="Leaves")
+ax.scatter(*cancel.T, s=22, color=C[1], marker="^", label="Cancels")
 ax.plot([1.0, 9.5], [0.5, 9.5], color=MUTED, lw=1.5, ls="--")
 ax.set_title("Classification: a category")
 ax.set_xlabel("Days without buying")
