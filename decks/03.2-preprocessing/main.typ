@@ -117,7 +117,7 @@ A reminder, and what outliers do to it.
 
 == Which models need scaling?
 
-#data-table(
+#data-table(prose: true,
   ([Model], [Needs scaling?], [Why]),
   (
     ([KNN, SVM\*, neural networks], [*Yes*], [They use distances or add up attributes: the largest numbers dominate]),
@@ -509,7 +509,7 @@ cross-validation:
 
 == Other encoders
 
-#data-table(
+#data-table(prose: true,
   ([Encoder], [Each category becomes], [Useful when]),
   (
     ([*Frequency* (count)], [how often it appears: #ds[Sigmoid Hills] 0.25, #ds[Bias Bay] 0.14], [frequency itself means something (popular products)]),
@@ -603,7 +603,7 @@ the truth: 49%, a coin toss. A classic mistake in genetics
 What preprocessing *learns* from the training data is kept in the model and
 reused, unchanged, on the test and on new data:
 
-#data-table(
+#data-table(prose: true,
   ([Step], [Learns from training], [Applies to new data]),
   (
     ([Scaling], [mean and standard deviation (or min, max)], [the same formula with those values]),
@@ -620,7 +620,7 @@ members, not of whatever data arrive later.]
 
 == How much does each leak cost?
 
-#data-table(
+#data-table(prose: true,
   ([Kind of step], [Examples], [Risk if done before splitting]),
   (
     ([Learns nothing from the data], [Drop `customer_id`, drop constant columns, fix typos], [None: can be done on all the data]),

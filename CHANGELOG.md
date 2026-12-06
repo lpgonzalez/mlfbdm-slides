@@ -34,6 +34,11 @@ versión de clase y en handout.
 - Presentación 04.2, bagging y random forests: bootstrap y voto,
   instancias fuera de la bolsa, random forests, importancia por impureza y
   por permutación, y extra-trees, con cuatro figuras nuevas.
+- Presentación 04.3, boosting: AdaBoost con un ejemplo a mano, gradient
+  boosting como ajuste de residuos, tasa de aprendizaje y número de
+  árboles, XGBoost (con parada temprana), LightGBM y CatBoost probados con
+  los datos del curso, y comparación final del bloque 4, con cinco figuras
+  nuevas.
 - `#ds` también lleva contorno blanco en las cabeceras de las tablas.
 - Las letras griegas llevan su nombre en inglés la primera vez que
   aparecen en cada presentación.
@@ -71,6 +76,8 @@ versión de clase y en handout.
 
 ### Cambiado
 
+- Las tablas (`#data-table`) salen centradas, y con `prose: true` alinean
+  todas las columnas a la izquierda, para tablas de texto.
 - `build.py` también encuentra Futura en `fonts/futura/` de la carpeta
   superior (ver `fonts/futura/README.txt`).
 - La plantilla (tema, logos de la UC3M, catálogo y esqueleto) pasa a

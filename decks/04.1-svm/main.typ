@@ -177,7 +177,7 @@ huge $C$.]
 The slacks $xi_i$ are *not* hyper-parameters: the SVM *learns* them, one per
 training instance, like $bold(w)$ and $b$. What we choose:
 
-#data-table(
+#data-table(prose: true,
   ([Hyper-parameter], [In scikit-learn], [What it controls]),
   (
     ([$C$], [`C=1.0`], [cost of the slacks: how much mistakes matter]),

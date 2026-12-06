@@ -292,6 +292,7 @@ de aparición:
 | `#notation((símbolo, significado), ...)` | Qué es cada símbolo de una fórmula |
 | `#ds[...]` | Nombre propio de un conjunto de datos del curso (cursiva verde) |
 | `#data-table(header, rows, target: i)` | Conjunto de datos con la columna objetivo resaltada |
+| `#data-table(header, rows, prose: true)` | Tabla centrada con todas las columnas alineadas a la izquierda, para tablas de texto |
 | `#unknown` | Celda "?" con el valor que el modelo debe predecir |
 | `#code-file("nombre", bloque)` | Bloque de código con nombre de fichero (ver catálogo) |
 | `#ml-workflow(highlight: "model")` | Flujo de datos, algoritmo, modelo y predicción |

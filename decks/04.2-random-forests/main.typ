@@ -475,7 +475,7 @@ Even more randomness.
 
 == Hyper-parameters
 
-#data-table(
+#data-table(prose: true,
   ([Hyper-parameter], [In scikit-learn], [Advice]),
   (
     ([Number of trees], [`n_estimators=100`], [more is never worse, only slower; a few hundred]),

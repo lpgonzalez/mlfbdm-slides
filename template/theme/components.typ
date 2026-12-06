@@ -118,11 +118,13 @@
 /// `#ds` then adds a white outline.
 #let on-dark = state("uc3m-on-dark", false)
 
-#let data-table(header, rows, target: none, highlight-rows: ()) = {
+/// Centred on the slide. `prose: true` left-aligns every column, for
+/// tables of words rather than numbers.
+#let data-table(header, rows, target: none, highlight-rows: (), prose: false) = align(center, {
   set text(size: size.sm)
   table(
     columns: header.len(),
-    align: (x, _) => if x == 0 { left } else { center },
+    align: (x, _) => if prose or x == 0 { left } else { center },
     fill: (x, y) => {
       if y == 0 { if x == target { accent } else { uc3m-blue } }
       else if (y - 1) in highlight-rows { marker-soft }
@@ -138,7 +140,7 @@
     })),
     ..rows.flatten(),
   )
-}
+})
 
 /// The "?" in the cell the model has to predict.
 #let unknown = text(fill: accent, weight: "bold", "?")
