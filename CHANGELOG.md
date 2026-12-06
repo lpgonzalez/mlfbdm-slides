@@ -76,6 +76,11 @@ versión de clase y en handout.
 
 ### Cambiado
 
+- Presentación 05.2, importancia por permutación y PCA, rehecha con los
+  datos del curso: la importancia queda como repaso aplicado a la
+  selección, y la PCA se explica con tamaño y habitaciones de Gradient
+  Falls, la varianza del gimnasio, un pipeline ajustado y la prueba con
+  ruido. Tres figuras nuevas, guion, cierre y una referencia nueva.
 - Presentación 05.1, selección de atributos, rehecha con Overfit Gym:
   puntuaciones del filtro, prueba con columnas de ruido, redundancia entre
   contrato y cuota, y selección hacia delante con números reales (el

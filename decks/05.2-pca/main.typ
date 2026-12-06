@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 //
 // 05.2 Feature importance by permutation and feature generation with PCA.
-// Rebuilt from the 2025 slides of the course with the new template.
+// Rebuilt from the 2025 slides of the course with the new template. The
+// examples use the course datasets; every number comes from running the code
+// shown.
 
 #import "/template/theme/uc3m-slides.typ": *
 #import "/decks/course.typ": course-roadmap, cover-author
@@ -15,7 +17,7 @@
     subtitle: [Ranking features with a model, and building new ones],
     author: cover-author,
     institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 11, day: 26),
+    date: datetime(year: 2026, month: 10, day: 1),
   ),
   config-common(datetime-format: "[month repr:long] [year]"),
 )
@@ -27,131 +29,217 @@
 #course-roadmap(4)
 
 = Permutation importance
-Which features does *my* model actually use?
+A reminder from 04.2, now to select attributes.
 
-== The idea
+== Permutation importance, in one slide
 
-#definition(title: [Permutation importance])[
-  The importance of a feature is *how much the model gets worse* when the
-  values of that feature are shuffled at random.
-]
-
-#v(0.5em)
-
-#think(title: [An analogy])[
-  To find out which ingredient matters in a recipe, swap it for a random one
-  and taste. If the dish is ruined, it mattered. If nobody notices, it did not.
-]
-
-== How it works
-
-#align(center, pipeline-diagram((
-  ([Measure the error\ on validation data], "transformer"),
-  ([Shuffle one column\ and measure again], "transformer"),
-  ([Importance = increase\ in the error], "estimator"),
-)))
-
-#v(0.6em)
-
-#grid(columns: (1fr, 1fr), gutter: 1.2em,
+#grid(columns: (1.1fr, 1fr), gutter: 1.4em, align: horizon,
+  code-file("idea", ```text
+  train the model once, on the training data
+  base = accuracy on the test
+  for each attribute:
+      shuffle its column in the test (20 times)
+      importance = base - mean accuracy
+  ```),
   [
-    - Shuffling a column breaks its link with the target, but keeps its values
-    - Repeat for every column and sort them by importance
-  ],
-  example(title: [Churn model with 10% error])[
-    Shuffle *days without purchase*: error 25%, importance *15 points*.\
-    Shuffle *gender*: error 10.5%, importance *0.5 points*.
+    - Shuffling breaks the link between the attribute and each instance:
+      as if the model had to do without it
+    - Works with *any* model: KNN has no `feature_importances_`, but this
+      works
+    - Not a filter (it uses a trained model) nor a wrapper (it does not
+      retrain): a third way
   ],
 )
 
-#tnote[It is neither a filter nor a wrapper: features are scored one at a time,
-but using an already trained model. In scikit-learn:
-`sklearn.inspection.permutation_importance`.]
+#small[The algorithm and an example, step by step, in 04.2.]
+
+== Using it to select: KNN on #ds[Overfit Gym]
+
+#grid(columns: (1fr, 1fr), gutter: 1.6em, align: horizon,
+  data-table(
+    ([Attribute], [Importance], [Spread]),
+    (
+      ([`complaints_3m`], [2.4], [1.0]),
+      ([`days_since_last_visit`], [2.2], [1.1]),
+      ([`contract`], [0.5], [1.0]),
+      ([`visits_per_week`], [0.4], [0.9]),
+      ([`tenure_months`], [$-0.4$], [1.3]),
+      ([`age`], [$-1.1$], [1.1]),
+      ([`monthly_fee`], [$-1.4$], [1.0]),
+    ),
+  ),
+  [
+    - In accuracy points, on a 30% test; *spread*: standard deviation of
+      the 20 shuffles
+    - Negative: shuffling *improved* accuracy, by chance. Both negative and
+      small positive values are *within the noise*
+    - Keeping only the top 3: *81.1%* (5-fold CV), against *82.7%* with
+      all
+  ],
+)
+
+#pitfall[Importance from *one* test of 300 members is noisy, and attributes
+that are weak alone may help together. Decide with cross-validation, not
+with the ranking alone.]
 
 = PCA
-Building new, uncorrelated features.
+Building new, uncorrelated attributes.
 
 == What is PCA?
 
-#definition(title: [Principal component analysis (PCA)])[
-  Builds *new features* (components), each a weighted sum of the original
-  ones, ordered by how much *variance* (spread) they capture.
-]
-
-#grid(columns: (1fr, 1fr), gutter: 1.2em,
+#grid(columns: (1fr, 1fr), gutter: 1.4em, align: horizon,
   [
-    #example(title: [Height and weight of people])[
-      - PC1 $= 0.7 dot "height" + 0.7 dot "weight"$: *size*
-      - PC2 $= 0.7 dot "height" - 0.7 dot "weight"$: *body shape*,
-        heavy or light for one's height
+    #definition(title: [Principal component analysis (PCA)])[
+      Builds *new attributes* (components), each a weighted sum of the
+      original ones, ordered by how much *variance* (spread) they capture
+      @jolliffe2016principal.
     ]
+
+    $ z_1 = 0.71 dot "size" + 0.71 dot "rooms" $
+    $ z_2 = 0.71 dot "size" - 0.71 dot "rooms" $
+
+    #small[$z_1$: how *big* the flat is (92% of the variance). $z_2$: size
+    *for its number of rooms* (8%).]
   ],
-  think(title: [An analogy])[
-    Photographing a pencil: from the side you see its full length; from the
-    tip, just a dot. PCA looks for the "side view" that shows most of the
-    shape.
-  ],
+  fig(image("/figures/out/pca_rents.svg", width: 100%),
+    caption: [Size and rooms, scaled (rooms jittered to be seen).]),
 )
+
+== How the components are built
+
+#grid(columns: (1fr, 1fr), gutter: 1.4em, align: horizon,
+  [
+    + *Scale* the attributes (03.2): PCA follows variance, and euros would
+      dominate percentages
+    + *PC1*: the direction in which the data spread the most
+    + *PC2*: the one that spreads the most among those *perpendicular* to
+      PC1. And so on: as many as attributes
+    + Each instance gets new coordinates $z_1, z_2, ...$ along those
+      directions
+  ],
+  notation(
+    ($z_j$, [component $j$ of an instance: its new coordinate]),
+    ($w_(j i)$, [weight of attribute $i$ in component $j$ (`components_`)]),
+    ($z_j = sum_i w_(j i) x_i$, [a weighted sum of the scaled attributes]),
+  ),
+)
+
+#small[Perpendicular components are *uncorrelated*: PCA removes the
+redundancy between attributes.]
 
 == Choosing how many components
 
-- Each component explains a share of the total variance; the shares add up to 100%
-- Typical rule: keep the smallest number of components that explains *at least 95%*
-- If a few components explain almost everything, the data really lives in
-  fewer dimensions
-
-#example(title: [Hidden dimension])[
-  Points that lie on a flat sheet inside a 3D space: two components explain
-  almost all the variance, and the third can be dropped.
-]
-
-#tnote[In scikit-learn, `PCA(n_components=0.95)` keeps as many components as
-needed to reach 95%. Scale the features first: PCA is driven by variance,
-so a feature in euros would dominate one in percentages.]
-
-== Beware: PCA ignores the class
-
-#grid(columns: (1fr, 1.15fr), gutter: 1.2em,
-  fig(image("/figures/out/pca_pitfall.svg", height: 5.8cm)),
+#grid(columns: (1.2fr, 1fr), gutter: 1.4em, align: horizon,
+  fig(image("/figures/out/pca_gym_variance.svg", width: 100%),
+    caption: [Variance explained by each component of #ds[Overfit Gym].]),
   [
-    - Points: customers with two features, coloured by class
-    - *PC1* follows the long side of the cloud: 88% of the variance
-    - But the classes differ *across* it, along PC2: keep only PC1 and
-      they end up mixed
+    - Typical rule: the fewest that explain *95%*: here *12* of 17
+    - Not much to compress: the numeric attributes of the gym are almost
+      *uncorrelated* (about 16% to 22% each)
+    - In #ds[Gradient Falls], size and rooms: 1 component explains 92%
+    - Or tune the number like any hyper-parameter
   ],
 )
 
-#pitfall[PCA ignores the target: the direction with most variance is not
-necessarily the most useful one for prediction.]
+#tnote[`PCA(n_components=0.95)` keeps as many components as needed to reach
+95%; `PCA(n_components=4)`, exactly 4.]
+
+== PCA in a pipeline
+
+#{
+set text(size: 0.86em)
+```python
+from sklearn.decomposition import PCA
+model = Pipeline([("prep", prep), ("pca", PCA()),       # prep: as in 03.2
+                  ("knn", KNeighborsClassifier(15))])
+search = GridSearchCV(model, {"pca__n_components": [2, 4, 6, 8, 10, 13]},
+                      cv=KFold(n_splits=3, shuffle=True, random_state=42))
+outer = cross_val_score(search, gym, y, cv=cv)          # nested
+search.fit(gym, y)
+print(f"{outer.mean():.3f}", search.best_params_)
+```
+}
+
+#grid(columns: (1fr, 1.4fr), gutter: 1.2em,
+  code-file("output", ```text
+  0.833 {'pca__n_components': 4}
+  ```),
+  small[83.3% with *4* components, against 82.7% with the 17 columns: here
+  PCA helps KNN a little. With 2 components, 79.9%: too few.],
+)
+
+== Beware: PCA ignores the class
+
+#grid(columns: (1fr, 1.15fr), gutter: 1.2em, align: horizon,
+  fig(image("/figures/out/pca_pitfall.svg", height: 5.4cm),
+    caption: [Made-up data with two classes.]),
+  [
+    - *PC1* follows the long side of the cloud: 88% of the variance. But
+      the classes differ *across* it, along PC2
+    - On #ds[Overfit Gym] with 50 columns of *random noise* added, PCA
+      keeps their variance: KNN stays at *79%* with 5, 10 or 20
+      components. A filter (05.1), which looks at the class, got 82.8%
+  ],
+)
+
+#pitfall[The direction with most variance is not necessarily the most
+useful one for predicting.]
+
+== PCA to look at the data
+
+#grid(columns: (1.15fr, 1fr), gutter: 1.4em, align: horizon,
+  fig(image("/figures/out/pca_gym_2d.svg", width: 100%),
+    caption: [The 1000 members on their first two components.]),
+  [
+    - 17 columns cannot be drawn; 2 components can
+    - PC1 is roughly `days_since_last_visit` minus `visits_per_week`
+      (weights $+0.69$ and $-0.69$): "stopped coming". Members who leave
+      sit on its *right*
+    - Only 34% of the variance: a *view*, not the whole story
+    - Useful to explore, and before clustering (block 6)
+  ],
+)
 
 == PCA: pros and cons
 
 #grid(columns: (1fr, 1fr), gutter: 1.4em,
   [
     *Advantages*
-    - Can reveal the actual dimensionality of the data
-    - Removes correlation (redundancy) between features
+    - Removes the correlation (redundancy) between attributes
+    - Fewer columns, sometimes with no loss
+    - Lets us *see* data with many attributes
   ],
   [
     *Disadvantages*
-    - Unsupervised: no guarantee that the kept components help classify
-    - New features are mixtures, harder to interpret than the originals
-    - Slow with very many features
+    - Ignores the target: no guarantee that the kept components predict
+    - Components are mixtures, harder to explain than "days since the last
+      visit"
+    - Needs scaling, and only finds *straight* directions
   ],
 )
 
 #v(0.6em)
 
 #keyidea[Feature selection keeps original columns; PCA creates new ones. Both
-go inside the pipeline, and the number to keep is tuned with cross-validation.]
+go inside the pipeline, and how many to keep is tuned with cross-validation.]
+
+#focus-slide[
+  Better attributes, done. \
+  What if one class is *rare*? \
+  #text(size: 0.7em)[Next: *imbalanced data*]
+]
 
 == Summary
 
 #takeaways(
-  [Permutation importance measures how much a trained model depends on each feature.],
-  [PCA builds uncorrelated features ordered by explained variance; keeping the first ones reduces dimensionality.],
-  [PCA ignores the target: always check that the reduced data still predicts well.],
+  [Permutation importance ranks the attributes a trained model uses, but one test is noisy: validate any selection with cross-validation.],
+  [PCA builds uncorrelated components ordered by explained variance; keeping the first ones reduces dimensionality.],
+  [PCA ignores the target: tune how many components to keep, and check that the reduced data still predict well.],
 )
+
+== References
+
+#references(bibliography("/references/mlfbdm.bib", title: none, style: "ieee"))
 
 #closing-slide(
   name: [Lisardo Prieto González],
