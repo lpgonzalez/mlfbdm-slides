@@ -6,7 +6,7 @@
 // number comes from running the code shown.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-roadmap, cover-author
+#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Support vector machines],
@@ -15,10 +15,8 @@
     title: [Support vector machines],
     subtitle: [The boundary with the widest margin],
     author: cover-author,
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 10, day: 1),
+    institution: cover-institution,
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 #title-slide()
@@ -103,10 +101,11 @@ Maximum margin and support vectors.
     $ min_(bold(w), b) 1/2 norm(bold(w))^2 $
     $ "such that" y_i (bold(w) dot bold(x)_i + b) >= 1 "for every" i $
 
-    #small[Every instance on its side, at least on the margin. A
-    *quadratic* optimisation problem: one solution, found efficiently.]
+    #small[Every instance on its side, at least on the margin. A *quadratic* optimisation problem (shaped like a bowl, with a single
+    lowest point): one solution, found efficiently.]
   ],
   notation(
+    ($min_(bold(w), b)$, [find the $bold(w)$ and $b$ that make what follows as small as possible]),
     ($norm(bold(w))$, [length of $bold(w)$: $sqrt(w_1^2 + ... + w_n^2)$]),
     ($2 / norm(bold(w))$, [width of the margin]),
     ($bold(x)_i, y_i$, [training instance $i$ and its class, $+1$ or $-1$]),
@@ -268,17 +267,16 @@ values.
     $ K(bold(x)_i, bold(x)) = exp(-gamma norm(bold(x)_i - bold(x))^2) $
 
     #notation(
-      ($norm(bold(x)_i - bold(x))$, [Euclidean distance between the two instances, as in KNN]),
+      ($norm(bold(x)_i - bold(x))$, [distance between the two instances, as in KNN]),
       ($gamma$, [*gamma*: how fast similarity fades with distance, a *hyper-parameter*]),
+      ($exp(-z)$, [$e^(-z)$: 1 when $z = 0$, shrinking towards 0 as $z$ grows]),
     )
   ],
   fig(image("/figures/out/svm_rbf_kernel.svg", width: 100%),
-    caption: [Similarity 1 at distance 0, fading to 0.]),
+        caption: [Similarity 1 at distance 0, fading to 0. Large $gamma$: only
+    very close support vectors count, a wiggly boundary (like KNN with a
+    small $k$). Small $gamma$: far ones count too, a smooth boundary.]),
 )
-
-#small[Large $gamma$: only very close support vectors count, a wiggly,
-local boundary (like KNN with a small $k$). Small $gamma$: far ones count
-too, a smooth boundary.]
 
 == RBF: one bump per support vector
 
@@ -499,7 +497,7 @@ cross-validation (slower).]
 #focus-slide[
   One model, carefully tuned. \
   What if we asked *many* models? \
-  #text(size: 0.7em)[Next: *bagging and random forests*]
+  #text(size: 0.7em)[Next: *bagging and random forests* (topic 04.2)]
 ]
 
 == Summary

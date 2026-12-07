@@ -113,12 +113,12 @@ pantalla de ponente, o con el modo presentación de cualquier lector.
 Para empezar una presentación nueva, basta con copiar `template/new-deck/`
 como `decks/NN-tema/` y compilarla con `python build.py deck NN-tema`.
 
-Los datos de `config-info` (título, subtítulo, autor y fecha) aparecen en
-la portada y también en los metadatos del PDF, junto con una descripción y
-las palabras clave de la asignatura. Conviene añadir en `keywords` los temas
-de cada sesión, porque es lo que usan los buscadores y los repositorios
-institucionales para indexar el documento. El handout lleva "(handout)" en
-el título, para distinguirlo en la barra del lector.
+Los datos de `config-info` (título, subtítulo, autor e institución)
+aparecen en la portada y también en los metadatos del PDF, junto con una
+descripción y las palabras clave de la asignatura. Conviene añadir en
+`keywords` los temas de cada sesión, porque es lo que usan los buscadores y
+los repositorios institucionales para indexar el documento. El handout
+lleva "(handout)" en el título, para distinguirlo en la barra del lector.
 
 ## Estructura
 
@@ -262,7 +262,10 @@ bibliografía que cita el catálogo.
    (cursiva verde): *Overfit Gym*, *Gradient Falls*, sus distritos y los
    identificadores de socios y pisos. Así no se confunden con conceptos de
    aprendizaje automático (*Random Forest* es un distrito, no un modelo).
-   Los nombres literales de columnas van como código: `contract`.
+   Sobre fondo oscuro (cabeceras de tabla, diapositivas azules) el verde
+   pasa solo a un tono claro de la misma familia (`ds-on-dark`, contraste
+   10,3:1 sobre el azul), para que se lea al proyectar. Los nombres
+   literales de columnas van como código: `contract`.
 
 ## Bibliografía
 
@@ -370,6 +373,16 @@ MOOC y Aula Global: exige citar al autor, impide el uso comercial y obliga a
 compartir las obras derivadas con la misma licencia.
 
 ## Agradecimientos
+
+Mi agradecimiento, en primer lugar, a Ricardo Aler Mur, coordinador de la
+asignatura, por las transparencias originales del curso. Fueron el punto de
+partida: de ellas salen el contenido mínimo de cada tema y el orden inicial
+en que se cuentan. Sobre esa base, el material se ha reestructurado y
+ampliado a fondo: conjuntos de datos propios con los que cada cifra se
+reproduce ejecutando el código, un tema nuevo (clustering), más
+diapositivas de explicación, figuras, notación y referencias, y una
+plantilla común para todo. Aun así, todo ello se levanta sobre años de
+docencia suya, y es de bien nacido ser agradecido.
 
 Esta plantilla se ha desarrollado con la ayuda de Claude (Opus 5.5), de
 Anthropic, como asistente para agilizar y verificar el desarrollo, revisar

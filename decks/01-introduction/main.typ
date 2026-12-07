@@ -6,7 +6,7 @@
 // without going into the models, which start in 02.1.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-overview, cover-author
+#import "/decks/course.typ": course-overview, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Introduction to machine learning],
@@ -15,10 +15,8 @@
     title: [Introduction to machine learning],
     subtitle: [What it is, what it can do for a business, and how this course works],
     author: cover-author,
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 9, day: 1),
+    institution: cover-institution,
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 #title-slide()
@@ -92,24 +90,20 @@ Learning from examples instead of writing the rules by hand.
 )
 
 #tnote[Every field has its own names for rows and columns (instances,
-features, predictors, target, label...). They are all introduced in the next
-session.]
+features, predictors, target, label...). They are all introduced in topic 02.1.]
 
 == A real case: which product will a customer buy?
 
 #demo-card("https://www.kaggle.com/c/santander-product-recommendation",
   title: [Santander Product Recommendation, on Kaggle])[
-  - *Data*: a year and a half of bank customers, with their age, income and
-    location, and the products they held (accounts, cards, funds...)
-  - *Goal*: predict which new products each customer would take out the
-    next month
-  - *Prize*: 60 000 dollars, for more than 1 700 competing teams
+  - *Data*: 18 months of bank customers (age, income, place) and the
+    products they held (accounts, cards, funds...)
+  - *Goal*: which new products each one would take out next month
+  - *Prize*: 60 000 dollars, 1 700 teams. Kaggle hosts data science
+    competitions like this one
 ]
 
-#think[
-  Why would a bank pay 60 000 dollars for this? What decision does the
-  model help to make?
-]
+#think[Why would a bank pay 60 000 dollars for this?]
 
 = What machine learning can do
 Three tasks, depending on what we want to find out.
@@ -282,24 +276,26 @@ From the first models to the methodology to trust them.
 #tnote[Learning a model is easy. Most of the course is about knowing
 *whether it works* before using it, and making it work better.]
 
-== Two datasets that keep coming back
+== The datasets of the course
 
 #grid(columns: (1fr, 1fr), gutter: 1.4em,
-  example(title: [Customer churn])[
-    *Will this customer cancel?* Classification, with customers of a
-    subscription service and what they do.
+  example(title: [#ds[Overfit Gym]: churn])[
+    *Will this member cancel?* Classification, with 1000 members of a
+    gym and how they use it.
   ],
-  example(title: [Flat rents])[
-    *How much will this flat rent for?* Regression, with the size, location
-    and features of each flat.
+  example(title: [#ds[Gradient Falls]: rents])[
+    *How much will this flat rent for?* Regression, with the size, district
+    and features of 800 flats.
   ],
 )
 
 #v(0.6em)
 
-- Each new topic is tried on the same data, so it is easy to compare
-- For decision trees we also work out a small example by hand: whether to
-  play tennis depending on the weather
+- Each new topic is tried on the same data, so it is easy to compare.
+  Made up for the course, with effects hidden on purpose
+- Two more: a small example to build a decision tree by hand (whether to
+  play tennis, depending on the weather) and, for clustering, the habits
+  of the gym's members
 
 == Who teaches what
 
@@ -339,8 +335,8 @@ From the first models to the methodology to trust them.
 #grid(columns: (1fr, 1fr), gutter: 1.4em,
   [
     *Supported in class*
-    - #alert[Google Colab]: #alert[Jupyter] notebooks in the browser,
-      nothing to install
+    - #alert[Google Colab]: #alert[Jupyter] notebooks (documents that mix
+      code, its results and text) in the browser, nothing to install
     - #alert[Python] and #alert[scikit-learn], the most widely used machine
       learning library
   ],
@@ -372,6 +368,12 @@ helps.]
 
 #tnote[There is no minimum mark in the exam: what counts is the sum.]
 
+#focus-slide[
+  A new member arrives. \
+  Will they cancel? Look at the most *similar* members. \
+  #text(size: 0.7em)[Next: *k-nearest neighbours* (topic 02.1)]
+]
+
 == Summary
 
 #takeaways(
@@ -379,6 +381,17 @@ helps.]
   [*Classification* predicts a category, *regression* a number, and *clustering* finds groups without labels.],
   [The course covers the models and, above all, *how to know whether they work*.],
 )
+
+== Further reading
+
+- A free textbook that covers most of the course, with Python examples:
+  _An Introduction to Statistical Learning_ @james2023islp
+- scikit-learn, the library we use @pedregosa2011sklearn. Its online user
+  guide is excellent
+
+#v(1fr)
+
+#references(bibliography("/references/mlfbdm.bib", title: none, style: "ieee"))
 
 #closing-slide(
   name: [Lisardo Prieto González],

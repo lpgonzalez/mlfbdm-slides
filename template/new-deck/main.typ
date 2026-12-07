@@ -6,6 +6,7 @@
 // The template catalogue (template/catalog) shows every component.
 
 #import "/template/theme/uc3m-slides.typ": *
+#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Short title for the footer],
@@ -15,11 +16,12 @@
   config-info(
     title: [Lecture title],
     subtitle: [One-line description of what students will learn],
-    author: [Lisardo Prieto González],
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime.today(),
+    author: cover-author,
+    institution: cover-institution,
+    // No date: the decks are reused year after year. For a one-off talk,
+    // add `date: datetime.today()` and `config-common(datetime-format:
+    // "[month repr:long] [year]")`.
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 #title-slide()

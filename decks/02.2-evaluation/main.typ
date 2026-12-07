@@ -5,7 +5,7 @@
 // evaluation", now taught before decision trees, with the course datasets.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-roadmap, cover-author
+#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Model evaluation],
@@ -14,10 +14,8 @@
     title: [Model evaluation],
     subtitle: [How good will a model be with data it has never seen?],
     author: cover-author,
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 9, day: 17),
+    institution: cover-institution,
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 // A row of data split into training (blue) and test (orange) parts.
@@ -176,8 +174,8 @@ $ "accuracy" = 1 / n sum_(k=1)^n [hat(y)_k = y_k] $
     - *Larger test*: more precise estimate
     - but *smaller training*: a worse model
 
-    An accuracy measured on few instances is uncertain. With a 95%
-    *confidence interval*:
+    An accuracy measured on few instances is uncertain. A 95% *confidence
+    interval* is a range that holds the true accuracy 95 times in 100:
     - 90% on 100 instances: between *83% and 95%*
     - 82.6% on #ds[Overfit Gym]'s 334: about *±4 points*
 
@@ -359,7 +357,7 @@ once, and the model is trained with the others:
   [
     - *Stratified* partitions keep the class proportions of the whole
       dataset in every fold
-    - Essential when one class is rare (block 5)
+    - Essential when one class is rare (a later topic, 05.3)
     - In `train_test_split`: `stratify=y`
   ],
 )
@@ -490,7 +488,7 @@ Is 81.5% good?
     - The confusion matrix, and the share of each class found
     - Balanced accuracy, the area under the ROC curve, F1
 
-    #small[All of them, in block 5 (imbalanced classes).]
+    #small[All of them, in a later topic, 05.3 (imbalanced classes).]
   ],
 )
 
@@ -545,8 +543,7 @@ actual value. Three ways to summarise them:
 
 #grid(columns: (1fr, 1fr, 1fr), gutter: 1em,
   small[*MAE*, mean absolute error: in *euros*, like the rent.],
-  small[*MSE*, mean squared error: in *euros squared*. KNN in Gradient
-  Falls: about 61 000 €², a number nobody can picture.],
+  small[*MSE*, mean squared error: in *euros squared*. KNN in #ds[Gradient Falls]: about 61 000 €², a number nobody can picture.],
   small[*RMSE*, its square root: back in *euros*. KNN: 247 €, which can be
   compared with a rent or with the MAE.],
 )
@@ -659,7 +656,7 @@ below 0 because, in each fold, its mean comes from the training part.]
 
 #focus-slide[
   Now we can measure any model. \
-  #text(size: 0.7em)[Next session: *decision trees*, measured from the first minute]
+  #text(size: 0.7em)[Next: *decision trees* (topic 02.3), measured from the first minute]
 ]
 
 == Summary

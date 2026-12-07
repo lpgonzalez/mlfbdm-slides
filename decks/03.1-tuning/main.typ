@@ -6,7 +6,7 @@
 // course datasets. Every number comes from running the code shown.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-roadmap, cover-author
+#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Hyper-parameter tuning],
@@ -15,10 +15,8 @@
     title: [Overfitting and hyper-parameter tuning],
     subtitle: [Choosing $k$, the depth of a tree and the rest, without cheating],
     author: cover-author,
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 10, day: 1),
+    institution: cover-institution,
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 // A row of data split into parts: (share, label, fill, ink) for each one.
@@ -70,6 +68,7 @@ Learning the noise instead of the pattern.
     ([KNN], [`n_neighbors`, `weights`, `metric`], [How many neighbours vote, how much each one weighs, what "close" means]),
     ([Tree], [`max_depth`, `min_samples_leaf`, `criterion`], [How big the tree grows and how it chooses its questions]),
   ),
+  prose: true,
 )
 
 #tnote[Most hyper-parameters control, directly or not, how *complex* the
@@ -194,8 +193,8 @@ is not enough to choose well. Cross-validation is better.]
   spacing: (1.6em, 1em),
   edge-stroke: 1pt + uc3m-blue-mid,
   node((0, 0), step[Data], name: <d>),
-  node((1, 0), step[1. Tune \ choose the best `max_depth`], name: <t>),
-  node((2, 0), step[2. Train \ with that value], name: <tr>),
+  node((1, 0), step[1\. Tune \ choose the best `max_depth`], name: <t>),
+  node((2, 0), step[2\. Train \ with that value], name: <tr>),
   node((3, 0), step(fill: accent, ink: white)[Model], name: <m>),
   edge(<d>, <t>, "-|>"), edge(<t>, <tr>, "-|>"), edge(<tr>, <m>, "-|>"),
   node(enclose: (<t>, <tr>), stroke: (paint: accent, dash: "dashed", thickness: 1pt),
@@ -282,8 +281,9 @@ print(f"Test: {search.score(X_test, y_test):.3f}")
   ],
   [
     #small[`GridSearchCV` *is* the two-step method: `fit` tunes and then
-    retrains with the best value. `best_score_` is the inner result;
-    `Test` is the outer estimate.]
+    retrains with the best value. `best_score_` is the inner result; `Test` is the outer estimate.
+    The name of the hyper-parameter is the pipeline step, two underscores,
+    and the parameter.]
   ],
 )
 
@@ -376,11 +376,12 @@ Each hyper-parameter, with its type and range:
 #grid(columns: (1fr, 1fr), gutter: 1.2em,
   [
     - *Integer*: `max_depth` from 2 to 15
-    - *Real*: a learning rate between 0.001 and 1
+    - *Real*: a number between 0.001 and 1, such as the learning rate of
+      boosting (a later topic, 04.3)
     - *Categorical*: `criterion`, `"squared_error"` or `"absolute_error"`
   ],
   [
-    - Ranges that span orders of magnitude (0.001 to 1000) are sampled on a
+    - Ranges that span several powers of ten (0.001 to 1000) are sampled on a
       *logarithmic scale*: as many tries between 0.001 and 0.01 as between
       100 and 1000
     - In scikit-learn: lists for grid search, distributions from
@@ -501,7 +502,7 @@ print(study.best_params, f"MAE {study.best_value:.0f}")
 #focus-slide[
   Scaling inside cross-validation: \
   are we leaking information? \
-  #text(size: 0.7em)[Next session: *preprocessing and pipelines*]
+  #text(size: 0.7em)[Next: *preprocessing and pipelines* (topic 03.2)]
 ]
 
 == Summary

@@ -6,7 +6,7 @@
 // number comes from running the code shown.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-roadmap, cover-author
+#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Bagging and random forests],
@@ -15,10 +15,8 @@
     title: [Bagging and random forests],
     subtitle: [Many unstable trees, one stable model],
     author: cover-author,
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 10, day: 1),
+    institution: cover-institution,
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 // Boxes of the diagrams below.
@@ -78,9 +76,12 @@ Bootstrap aggregating.
 #fig(image("/figures/out/ens_bootstrap.svg", width: 58%),
   caption: [A data table with 6 instances (rows) and three bootstrap samples of it. Orange: rows drawn more than once.])
 
-- *Rows*: drawn *at random, with replacement*, as many as in the data
+- *Rows*: drawn *at random, with replacement* (a row can be drawn again),
+  as many as in the data
 - *Columns*: *all* of them in bagging. Random attributes come with random
   forests, and change at *every node*, not per tree
+
+#let hl(x) = text(fill: accent, weight: "bold", x)
 
 == Bagging
 
@@ -103,7 +104,7 @@ Bootstrap aggregating.
 - The samples of the previous slide, each one training its own tree
 - To predict: *vote* (classification, also giving probabilities) or
   *average* (regression)
-- The name: #strong[b]ootstrap #strong[agg]regat#strong[ing] @breiman1996bagging
+- The name: #hl[b]ootstrap #hl[agg]regat#hl[ing] @breiman1996bagging
 
 == How many instances are left out?
 
@@ -137,7 +138,8 @@ Bootstrap aggregating.
     ),
   ),
   [
-    - *Unstable* models gain a lot: deep trees, neural networks
+    - *Unstable* models gain a lot: deep trees, neural networks (not in
+      this course)
     - *Stable* ones barely change: KNN, SVMs, linear models. Different
       samples give almost the same model, so there is nothing to average
       out
@@ -495,7 +497,7 @@ Even more randomness.
 #focus-slide[
   Bagging: many trees, side by side. \
   What if each tree learnt from the previous one? \
-  #text(size: 0.7em)[Next: *boosting*]
+  #text(size: 0.7em)[Next: *boosting* (topic 04.3)]
 ]
 
 == Summary

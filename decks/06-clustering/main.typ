@@ -7,7 +7,7 @@
 // shown.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-roadmap, cover-author
+#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Clustering],
@@ -16,10 +16,8 @@
     title: [Clustering],
     subtitle: [Finding groups when there is no target],
     author: cover-author,
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 10, day: 1),
+    institution: cover-institution,
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 #title-slide()

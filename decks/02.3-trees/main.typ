@@ -8,7 +8,7 @@
 // 02.2 from the start.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-roadmap, cover-author
+#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Decision trees],
@@ -17,10 +17,8 @@
     title: [Decision trees],
     subtitle: [A model made of questions, for classification and regression],
     author: cover-author,
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 9, day: 24),
+    institution: cover-institution,
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 // The play tennis tree, as built in this deck.
@@ -108,7 +106,7 @@ A model made of questions.
     - Small enough to build a tree *by hand*
     - Two categorical attributes (sky, windy) and two numeric ones
       (temperature, humidity)
-    - The classic example of the field, from Quinlan (1986)
+    - The classic example of the field, from Quinlan @quinlan1986induction
 
     #tnote[`datasets/tennis/tennis.csv`. Temperature is in degrees
     Fahrenheit, as in the original.]
@@ -184,9 +182,10 @@ Starting at the root, with all the data:
 
 #v(0.6em)
 
-#tnote[ID3 was the first algorithm of this kind; C4.5 added numeric
-attributes and statistical stopping rules; CART, the one in scikit-learn,
-always asks yes/no questions.]
+#tnote[ID3 was the first algorithm of this kind @quinlan1986induction;
+C4.5 added numeric attributes and statistical stopping rules
+@quinlan1993c45; CART, the one in scikit-learn, always asks yes/no
+questions @breiman1984classification.]
 
 == Which question at the root?
 
@@ -211,7 +210,7 @@ Four candidates, and how many days of each class each branch receives:
 
     #notation(
       ($p$, [proportion of one class in the group, e.g. of "yes"]),
-      ($log_2$, [logarithm in base 2; by convention $0 dot log_2 0 = 0$]),
+      ($log_2$, [logarithm in base 2: the power of 2 that gives the number ($log_2 8 = 3$, $log_2 0.5 = -1$); by convention $0 dot log_2 0 = 0$]),
     )
 
     - *0*: pure, all the same class
@@ -440,7 +439,7 @@ leaf is pure: almost always too much.]
   1.3.]],
   [*Categories*\
   #small[In theory trees handle them directly. scikit-learn's trees need
-  numbers: categories must be encoded first (block 3).]],
+  numbers: categories must be encoded first (a later topic, 03.2).]],
 )
 
 = Trees for regression
@@ -467,8 +466,8 @@ The same questions, a number in each leaf.
         ([No], (leaf: [772 € (355)])),
       ))),
       ([No], (test: [Distance $<= 3.6$ km?], branches: (
-        ([Yes], (leaf: [1874 € (183)])),
-        ([No], (leaf: [1239 € (171)])),
+        ([Yes], (leaf: [1874 € (141)])),
+        ([No], (leaf: [1239 € (213)])),
       ))),
     ),
   ), spacing: (0.8em, 3em))),
@@ -592,7 +591,8 @@ example: data miners earn 100 € more per year of age, the rest 10 €).
 )
 
 #tnote[No scaling needed: a tree compares each attribute with a threshold,
-never two attributes with each other. For regression,
+never two attributes with each other. Two leaves that both say "no" still
+help: one is much purer than the other. For regression,
 `DecisionTreeRegressor`.]
 
 == KNN or tree?
@@ -621,7 +621,7 @@ never two attributes with each other. For regression,
 - Neither model always wins: it depends on the problem, so both are
   measured the same way
 - Here the depth was chosen by looking at the cross-validation results:
-  slightly optimistic. How to do it properly, in block 3
+  slightly optimistic. How to do it properly, in a later topic, 03.1
 
 == Advantages and drawbacks
 
@@ -640,13 +640,13 @@ never two attributes with each other. For regression,
     - Unstable: small changes in the data can change the whole tree
 
     #small[Combining many trees fixes most of this: random forests and
-    boosting, block 4.]
+    boosting (later topics, 04.2 and 04.3).]
   ],
 )
 
 #focus-slide[
   How do we choose `max_depth`, or the `k` of KNN, properly? \
-  #text(size: 0.7em)[Next block: *hyper-parameter tuning*]
+  #text(size: 0.7em)[Next: *hyper-parameter tuning* (topic 03.1)]
 ]
 
 == Summary
@@ -656,6 +656,10 @@ never two attributes with each other. For regression,
   [It reads as *rules*, needs no scaling and finds interactions; its regions are boxes parallel to the axes.],
   [Left alone it *memorises*: limit it with `max_depth` and its relatives, and measure it with cross-validation.],
 )
+
+== References
+
+#references(bibliography("/references/mlfbdm.bib", title: none, style: "ieee"))
 
 #closing-slide(
   name: [Lisardo Prieto González],

@@ -7,7 +7,7 @@
 // shown.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-roadmap, cover-author
+#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Feature selection],
@@ -16,10 +16,8 @@
     title: [Feature selection],
     subtitle: [Filter and wrapper methods],
     author: cover-author,
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 10, day: 1),
+    institution: cover-institution,
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 #title-slide()
@@ -71,7 +69,8 @@ Not every column in the table helps the model.
 )
 
 #tnote[Made-up data. KNN falls from 0.90 to 0.72 with 100 random columns,
-while logistic regression (a linear model) barely moves: it can give those
+while logistic regression (a linear model, like the linear SVM of topic
+04.1, that gives probabilities) barely moves: it can give those
 columns a weight close to zero.]
 
 == The curse of dimensionality
@@ -142,10 +141,12 @@ about the class?* They differ in the kind of relation they can see.
     ([Chi-square], [Counts that differ from chance], [Non-negative: counts, one-hot], [`chi2`]),
     ([Pearson correlation], [Linear relation], [Numeric target (regression)], [`r_regression`]),
   ),
+  prose: true,
 )
 
-#tnote[Information gain, as in decision trees, is mutual information
-computed on discrete values.]
+#tnote[Mutual information: how much knowing the attribute lowers the
+uncertainty (the entropy of topic 02.3) about the class. The information
+gain of decision trees is the same idea.]
 
 == Which one with mixed attributes?
 
@@ -392,14 +393,13 @@ print(search.best_estimator_[:2].get_feature_names_out())
 
 #v(0.6em)
 
-#think[Some models already select attributes on their own: shallow decision
-trees, or Lasso regularisation in linear models. Feature selection may add
-little for them.]
+#think[Some models select on their own: shallow trees, or linear models with
+a *Lasso* penalty (it pushes useless weights to zero).]
 
 #focus-slide[
   Selecting keeps some columns and drops the rest. \
   What if we *combined* them into new ones? \
-  #text(size: 0.7em)[Next: *PCA*]
+  #text(size: 0.7em)[Next: *PCA* (topic 05.2)]
 ]
 
 == Summary

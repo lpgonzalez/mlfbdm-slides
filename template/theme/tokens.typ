@@ -38,6 +38,10 @@
 // Highlighter yellow, for #hl and the "new instance" row of a table.
 #let marker = rgb("#FFE8A3")
 #let marker-soft = rgb("#FFF4D6")
+// Dataset names on a blue background (#ds on blue slides and table
+// headers): a light tint of the example green. Contrast 10.3:1 on
+// uc3m-blue, above the 7:1 of WCAG AAA.
+#let ds-on-dark = rgb("#7FE3C4")
 
 // One colour pair per kind of box. Keep them fixed across all decks so
 // students learn what each colour means.

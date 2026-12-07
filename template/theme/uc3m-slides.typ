@@ -204,10 +204,14 @@
       v(0.3em)
       set text(size: size.sm)
       let lines = (
-        if info.author != none { strong(info.author) },
-        if info.institution != none { text(fill: uc3m-blue-soft, info.institution) },
-        if info.date != none { text(fill: uc3m-blue-soft, utils.display-info-date(self)) },
-        if extra != none { text(fill: uc3m-blue-soft, extra) },
+        // Typographic hierarchy: title (39 pt) and subtitle first; the author
+        // at about a third of the title (14.4 pt, semibold, to be
+        // remembered); institution, date and extra lines one step below
+        // (12.8 pt, regular, softer colour): context, read once.
+        if info.author != none { text(size: 0.9em, weight: "semibold", info.author) },
+        if info.institution != none { text(size: 0.8em, fill: uc3m-blue-soft, info.institution) },
+        if info.date != none { text(size: 0.8em, fill: uc3m-blue-soft, utils.display-info-date(self)) },
+        if extra != none { text(size: 0.8em, fill: uc3m-blue-soft, extra) },
       )
       lines.filter(l => l != none).join(linebreak())
     },

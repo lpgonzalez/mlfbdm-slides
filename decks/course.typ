@@ -16,6 +16,11 @@
 #let course-author = [Lisardo Prieto González]
 #let cover-author = if show-author { course-author } else { none }
 
+// Second and third lines of the cover. There is no date on purpose: the
+// decks are reused year after year, and the version of each one is in the
+// changelog and the git history.
+#let cover-institution = [Computer Science and Engineering Department \ Universidad Carlos III de Madrid]
+
 // (title, topics) of each block, in teaching order.
 #let course-blocks = (
   ([Introduction to machine learning], ([Tasks], [Data], [How the course works])),

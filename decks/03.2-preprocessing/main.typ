@@ -7,7 +7,7 @@
 // and 05.3. Every number comes from running the code shown.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-roadmap, cover-author
+#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Preprocessing and pipelines],
@@ -16,10 +16,8 @@
     title: [Preprocessing and pipelines],
     subtitle: [Preparing the data without peeking at the test],
     author: cover-author,
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 10, day: 1),
+    institution: cover-institution,
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 // A box of the diagrams below.
@@ -43,7 +41,8 @@ Everything we do to the *data matrix* before training:
 
 #grid(columns: (1fr, 1fr), gutter: 1.4em,
   definition(title: [On the instances (rows)])[
-    - Removing *outliers* and *noisy* instances
+    - Removing *outliers* (values far from all the others) and *noisy*
+      instances
     - *Resampling* to balance the classes (SMOTE): a later topic, 05.3
   ],
   definition(title: [On the attributes (columns)])[
@@ -83,16 +82,36 @@ all of them.]
 = Scaling
 A reminder, and what outliers do to it.
 
-== Scaling: a reminder
+== Three ways to scale
+
+Two from topic 02.1, and a third for attributes with outliers. On
+`days_since_last_visit` (0 to 107 days, half the members at 6 or fewer):
+
+#data-table(
+  ([Scaler], [What it does], [Result here], [Negatives?], [Outliers]),
+  (
+    ([*Min-max*], [Minus the minimum, over the range], [0 to 1], [No], [Squeeze the rest]),
+    ([*Standardisation*], [Minus the mean, over the standard deviation], [$-0.87$ to 8.89], [Yes, 66%], [Pull mean and deviation]),
+    ([*Robust*], [Minus the median, over the middle half's width], [$-0.60$ to 10.1], [Yes, 46%], [Barely move it]),
+  ),
+  prose: true,
+)
+
+#tnote[Negative values do not bother KNN, SVMs or trees. They matter only for
+the few methods that need values of 0 or more, such as the chi-square filter
+(a later topic, 05.1).]
+
+== Robust scaling, in detail
 
 #grid(columns: (1fr, 1fr), gutter: 1.6em, align: horizon,
   [
-    From topic 02.1: min-max and standardisation. A third option, for
-    attributes with outliers:
-
-    *Robust scaling*: median 0, middle half of width 1
+    *Robust scaling*: the median goes to 0, and the middle half of the
+    members spans a width of 1
 
     $ x'_j = (x_j - "median"(x_j)) / (Q_3(x_j) - Q_1(x_j)) $
+
+    #small[On `days_since_last_visit`: median 6, $Q_1 = 3$, $Q_3 = 13$. A
+    member at 25 days becomes $(25 - 6) / 10 = 1.9$.]
   ],
   notation(
     ($x_j$, [value of attribute $j$, e.g. 25 days since the last visit]),
@@ -262,10 +281,10 @@ The helper for `size_m2` needs `rooms`... but `rooms` may be missing too.
 #align(center, diagram(
   spacing: (1.4em, 0.6em),
   edge-stroke: 1pt + uc3m-blue-mid,
-  node((0, 0), step[1. Start: the mean \ in every gap], name: <a>),
-  node((1, 0), think-step[2. Re-predict the gaps \ of `size_m2` from the rest], name: <b>),
-  node((2, 0), think-step[3. Re-predict the gaps \ of `rooms` from the rest], name: <c>),
-  node((2, 1), step[4. Values stopped changing? \ Yes: done. No: back to 2], name: <d>),
+  node((0, 0), step[1\. Start: the mean \ in every gap], name: <a>),
+  node((1, 0), think-step[2\. Re-predict the gaps \ of `size_m2` from the rest], name: <b>),
+  node((2, 0), think-step[3\. Re-predict the gaps \ of `rooms` from the rest], name: <c>),
+  node((2, 1), step[4\. Values stopped changing? \ Yes: done. No: back to 2], name: <d>),
   edge(<a>, <b>, "-|>"), edge(<b>, <c>, "-|>"), edge(<c>, <d>, "-|>"),
   edge(<d>, (1, 1), <b>, "-|>"),
 ))
@@ -538,11 +557,11 @@ mistakes in machine learning:
   spacing: (1.4em, 0.5em),
   edge-stroke: 1pt + uc3m-blue-mid,
   node((0, 0.5), step[All the data], name: <d>),
-  node((1, 0.5), test-step[1. Preprocess \ (scale, impute, select...)], name: <p>),
-  node((2, 0), step[2. Split: training], name: <tr>),
-  node((2, 1), step[2. Split: test], name: <te>),
-  node((3, 0), step[3. Model], name: <m>),
-  node((3, 1), test-step[4. Evaluation: \ too optimistic], name: <e>),
+  node((1, 0.5), test-step[1\. Preprocess \ (scale, impute, select...)], name: <p>),
+  node((2, 0), step[2\. Split: training], name: <tr>),
+  node((2, 1), step[2\. Split: test], name: <te>),
+  node((3, 0), step[3\. Model], name: <m>),
+  node((3, 1), test-step[4\. Evaluation: \ too optimistic], name: <e>),
   edge(<d>, <p>, "-|>"), edge(<p>, <tr>, "-|>"), edge(<p>, <te>, "-|>"),
   edge(<tr>, <m>, "-|>"), edge(<m>, <e>, "-|>"), edge(<te>, <e>, "-|>"),
 ))
@@ -814,8 +833,8 @@ A model is trained once and used many times, often by another program:
 - If the file holds the *whole pipeline*, the app cannot apply a slightly
   different preprocessing by mistake: median, scaling and categories
   travel inside
-- Putting a model behind a real app (Streamlit, Gradio): later in the
-  course
+- Putting a model behind a real app (Streamlit, Gradio): in the course
+  notebooks
 
 == Saving a model artifact
 
@@ -876,7 +895,7 @@ data.]
 #focus-slide[
   KNN and trees are done. \
   Can we draw a better boundary? \
-  #text(size: 0.7em)[Next block: *advanced models*, starting with SVMs]
+  #text(size: 0.7em)[Next: *advanced models*, starting with SVMs (topic 04.1)]
 ]
 
 == Summary

@@ -7,7 +7,7 @@
 // shown.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-roadmap, cover-author
+#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Permutation importance and PCA],
@@ -16,10 +16,8 @@
     title: [Permutation importance and PCA],
     subtitle: [Ranking features with a model, and building new ones],
     author: cover-author,
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 10, day: 1),
+    institution: cover-institution,
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 #title-slide()
@@ -124,8 +122,8 @@ Building new, uncorrelated attributes.
   ),
 )
 
-#small[Perpendicular components are *uncorrelated*: PCA removes the
-redundancy between attributes.]
+#small[Perpendicular components are *uncorrelated* (one does not rise or
+fall with the other): PCA removes the redundancy between attributes.]
 
 == Choosing how many components
 
@@ -196,7 +194,7 @@ useful one for predicting.]
       (weights $+0.69$ and $-0.69$): "stopped coming". Members who cancel
       sit on its *right*
     - Only 34% of the variance: a *view*, not the whole story
-    - Useful to explore, and before clustering (block 6)
+    - Useful to explore, and before clustering (a later topic, 06)
   ],
 )
 
@@ -226,7 +224,7 @@ go inside the pipeline, and how many to keep is tuned with cross-validation.]
 #focus-slide[
   Better attributes, done. \
   What if one class is *rare*? \
-  #text(size: 0.7em)[Next: *imbalanced data*]
+  #text(size: 0.7em)[Next: *imbalanced data* (topic 05.3)]
 ]
 
 == Summary

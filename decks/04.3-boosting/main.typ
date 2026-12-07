@@ -5,7 +5,7 @@
 // with the course datasets. Every number comes from running the code shown.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-roadmap, cover-author
+#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Boosting],
@@ -14,10 +14,8 @@
     title: [Boosting],
     subtitle: [Each model fixes the mistakes of the previous ones],
     author: cover-author,
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 10, day: 1),
+    institution: cover-institution,
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 // Boxes of the diagrams below.
@@ -111,6 +109,7 @@ Each training instance $i$ gets a *weight* $w_i$; at the start, all equal
     ($alpha_t$, [*alpha*: the *say* of model $t$ in the final vote]),
     ($w_i$, [weight of instance $i$]),
     ($T$, [number of models]),
+    ($ln$, [natural logarithm (base $e$); $exp$ is its inverse, $e^x$]),
   ),
 )
 
@@ -321,8 +320,10 @@ first (fitted on `X_fit` only).]
     - *Histograms*: each attribute grouped into 255 bins, so only 255
       thresholds to try
     - *Leaf-wise* trees, limited by `num_leaves`
-    - *GOSS*: keep the instances with large errors, sample the rest
-    - *EFB*: join columns that are never non-zero together (one-hot
+    - *GOSS* (gradient-based one-side sampling): keep the instances with
+      large errors, sample the rest
+    - *EFB* (exclusive feature bundling): join columns that are never
+      non-zero together (one-hot
       groups) into one
   ],
 )
@@ -450,7 +451,7 @@ learning rate 0.011.]
 #focus-slide[
   Better models, done. \
   What about better *data*? \
-  #text(size: 0.7em)[Next block: *selecting attributes*]
+  #text(size: 0.7em)[Next: *selecting attributes* (topic 05.1)]
 ]
 
 == Summary

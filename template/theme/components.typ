@@ -327,7 +327,9 @@
 /// outline, so the green still stands out on the blue.
 #let ds(body) = context {
   if on-dark.get() {
-    text(fill: sem.example.main, style: "italic", weight: "bold", stroke: 0.25pt + white, body)
+    // On dark backgrounds the course green is too dark to read (2.7:1 on
+    // uc3m-blue): a light tint of the same green, with no outline.
+    text(fill: ds-on-dark, style: "italic", weight: "bold", body)
   } else {
     text(fill: sem.example.main, style: "italic", body)
   }

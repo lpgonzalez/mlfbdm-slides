@@ -7,7 +7,7 @@
 // example next to every classification one.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-roadmap, cover-author
+#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Basic concepts and KNN],
@@ -16,10 +16,8 @@
     title: [Basic concepts and KNN],
     subtitle: [The vocabulary of machine learning, and a first model: the $k$ nearest neighbours],
     author: cover-author,
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 9, day: 10),
+    institution: cover-institution,
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 #title-slide()
@@ -150,6 +148,9 @@ Tell me who your neighbours are, and I will tell you who you are.
   the training data: their majority class, or the average of their target.
 ]
 
+#small[One of the oldest methods in the field: described by Fix and Hodges in
+1951, and studied in depth by Cover and Hart @cover1967nearest.]
+
 == Training: just keep the data
 
 #grid(columns: (1fr, 1fr), gutter: 1.4em, align: horizon,
@@ -257,8 +258,7 @@ and is right 77.1% of the time: the share of members who stay.]
   [- $k = 15$ follows the trend and ignores the outliers],
 )
 
-#tnote[$k$ is a *hyper-parameter*: a setting chosen before training. How to
-choose it properly comes in block 3.]
+#tnote[$k$ is a *hyper-parameter*: a setting chosen before training. How to choose it properly comes in a later topic, 03.1.]
 
 = Distances and scaling
 What "close" means.
@@ -286,8 +286,7 @@ What "close" means.
     )
     #v(0.3em)
     #small[*Categorical attributes*: count 0 if the values are equal and 1
-    if not, or turn each category into a 0/1 column (*one-hot encoding*,
-    block 3). scikit-learn uses the Euclidean distance by default.]
+    if not, or turn each category into a 0/1 column (*one-hot encoding*, a later topic, 03.2). scikit-learn uses the Euclidean distance by default.]
   ],
 )
 
@@ -483,8 +482,8 @@ Which member is more similar to *N*?
 
 - *Raw*: B looks closer, yet B never goes to the gym. 10 months enrolled
   weigh more than 3 visits a week only because the numbers are larger
-- *Scaled* (each attribute divided by its standard deviation, 13.0 months
-  and 1.26 visits): A is the closest, as it should be
+- *Scaled* (each attribute divided by its *standard deviation*, the typical
+  distance of a value from the mean: 13.0 months and 1.26 visits): A is the closest, as it should be
 
 == Scaling: two common ways
 
@@ -517,12 +516,12 @@ Which member is more similar to *N*?
 #v(0.4em)
 
 #align(center, small[Accuracy (share of members whose churn is predicted right) with
-$k = 15$, measured with cross-validation: how, in the next session.])
+$k = 15$, measured with cross-validation: how, in topic 02.2.])
 
 #v(0.6em)
 
 #pitfall[Compute min, max, mean and standard deviation on the *training*
-data only, and apply them as they are to new data. Why, in block 3.]
+data only, and apply them as they are to new data. Why, in a later topic, 03.2.]
 
 == Weighting the neighbours
 
@@ -557,7 +556,7 @@ data only, and apply them as they are to new data. Why, in block 3.]
       #small[Keep only the useful instances]
     - *Confused by irrelevant attributes*: they add distance that means
       nothing\
-      #small[Select the attributes first: block 5]
+      #small[Select the attributes first (a later topic, 05.1)]
   ],
 )
 
@@ -588,7 +587,8 @@ data only, and apply them as they are to new data. Why, in block 3.]
     ['yes'] [[0.13 0.87]]
     ```)
     #v(0.5em)
-    #small[A member of 3 months who goes half a day a week, has not been
+    #small[`predict_proba`: probability of "no" and of "yes". A member
+    of 3 months who goes half a day a week, has not been
     for 40 days and complained twice: 13 of the 15 neighbours cancelled.]
 
     #v(0.4em)
@@ -599,7 +599,7 @@ data only, and apply them as they are to new data. Why, in block 3.]
 #focus-slide[
   KNN gets 81.5% right. \
   How do we know it will do as well with new members? \
-  #text(size: 0.7em)[Next session: *model evaluation*]
+  #text(size: 0.7em)[Next: *model evaluation* (topic 02.2)]
 ]
 
 == Summary
@@ -609,6 +609,10 @@ data only, and apply them as they are to new data. Why, in block 3.]
   [KNN predicts from the $k$ most similar training instances: majority class or average. The *model is the data*.],
   [Small $k$ memorises noise and large $k$ loses detail; and *without scaling*, the attributes with the largest numbers decide.],
 )
+
+== References
+
+#references(bibliography("/references/mlfbdm.bib", title: none, style: "ieee"))
 
 #closing-slide(
   name: [Lisardo Prieto González],

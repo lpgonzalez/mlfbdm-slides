@@ -82,6 +82,28 @@ versión de clase y en handout.
 
 ### Cambiado
 
+- Portadas sin fecha, para que las presentaciones no envejezcan: autor,
+  departamento y universidad (`cover-institution` en `decks/course.typ`),
+  con una jerarquía tipográfica clara: el autor en seminegrita a 14,4 pt
+  y el departamento y la universidad a 12,8 pt.
+  La versión de cada una queda en este registro y en la historia de git.
+- Los nombres de los conjuntos de datos sobre fondo oscuro pasan a un
+  verde claro sin contorno (`ds-on-dark`, contraste 10,3:1, nivel AAA).
+- La 03.2 explica los tres escaladores en una tabla (rango, negativos,
+  atípicos) antes del detalle del escalado robusto.
+- Retoques visuales: leyenda de la figura de clasificación de la 01, línea
+  naranja más gruesa en la figura del promedio de la 04.2, letras de
+  "bagging" en naranja y números de los diagramas de la 03.1 y la 03.2 en
+  el color de su caja.
+- Repaso de todo el temario: la 01 gana página de enlace y lecturas
+  recomendadas; la 02.1 y la 02.3, página de referencias con sus fuentes;
+  las páginas de enlace dicen todas "Next: ... (topic NN.N)"; las
+  referencias a temas posteriores señalan el tema exacto; y se explican
+  en la propia transparencia términos que se daban por sabidos
+  (desviación típica, intervalo de confianza, logaritmo, regresión
+  logística, entre otros). Los números de los temas 02.x se han vuelto
+  a calcular: corregidos los recuentos de dos hojas del árbol de
+  regresión de la 02.3 (141 y 213 pisos).
 - Los socios de Overfit Gym que se dan de baja son ahora "cancels" (y
   "cancellations") en todas las presentaciones y figuras, en lugar de
   "leaves", que se confundía con las hojas de los árboles.

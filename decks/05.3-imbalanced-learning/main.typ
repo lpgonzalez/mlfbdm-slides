@@ -7,7 +7,7 @@
 // shown.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-roadmap, cover-author
+#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Imbalanced learning],
@@ -16,10 +16,8 @@
     title: [Imbalanced learning],
     subtitle: [Evaluating and training models when one class is rare],
     author: cover-author,
-    institution: [Universidad Carlos III de Madrid],
-    date: datetime(year: 2026, month: 10, day: 1),
+    institution: cover-institution,
   ),
-  config-common(datetime-format: "[month repr:long] [year]"),
 )
 
 #title-slide()
@@ -226,8 +224,9 @@ pred = np.where(proba >= 0.3, "yes", "no")   # our own threshold, 0.3
 #grid(columns: (1.35fr, 1fr), gutter: 1.2em, align: horizon,
   fig(image("/figures/out/imb_threshold.svg", width: 100%)),
   [
-    - Now logistic regression, and the probability of all 1000 members
-    - Many who cancel get low probabilities: with 0.5, half of them are missed
+    - Now *logistic regression* (a linear model that gives probabilities),
+      all 1000 members
+    - Many who cancel get low probabilities: 0.5 misses half
     - Moving the line left finds more, with more false alarms
     #v(0.3em)
     #data-table(
@@ -462,7 +461,7 @@ then choose how to train.]
 #focus-slide[
   Supervised learning, done. \
   And if there is no target *at all*? \
-  #text(size: 0.7em)[Next: *clustering* (block 6)]
+  #text(size: 0.7em)[Next: *clustering* (topic 06)]
 ]
 
 == Summary
