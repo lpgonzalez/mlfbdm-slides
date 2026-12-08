@@ -8,7 +8,8 @@
 version = 1
 
 [[annotations]]
-path = ["figures/out/**", "build/**", "references/**", "datasets/**/*.csv"]
+path = ["figures/out/**", "build/**", "references/**", "datasets/**/*.csv",
+        "notebooks/*.py", "notebooks/*.ipynb", "notebooks/images/banner-*", "notebooks/images/badge-*"]
 SPDX-FileCopyrightText = "2026 Lisardo Prieto González"
 SPDX-License-Identifier = "CC-BY-NC-SA-4.0"
 
@@ -35,9 +36,19 @@ path = "assets/people/**"
 SPDX-FileCopyrightText = "2026 Lisardo Prieto González"
 SPDX-License-Identifier = "LicenseRef-Proprietary"
 
-# Project logo. It includes the UC3M identifier, so it follows the same
-# terms as template/logos.
+# Photos of the three iris species, from Wikimedia Commons (the ones used in
+# Wikipedia's article on the iris dataset), cropped and reduced.
 [[annotations]]
-path = ".github/logo.png"
-SPDX-FileCopyrightText = ["2026 Lisardo Prieto González", "Universidad Carlos III de Madrid"]
-SPDX-License-Identifier = "LicenseRef-Proprietary"
+path = "notebooks/images/iris-setosa.jpg"
+SPDX-FileCopyrightText = "Radomil (Wikimedia Commons, Kosaciec_szczecinkowaty_Iris_setosa.jpg)"
+SPDX-License-Identifier = "CC-BY-SA-3.0"
+
+[[annotations]]
+path = "notebooks/images/iris-versicolor.jpg"
+SPDX-FileCopyrightText = "Danielle Langlois (Wikimedia Commons, Iris_versicolor_3.jpg)"
+SPDX-License-Identifier = "CC-BY-SA-3.0"
+
+[[annotations]]
+path = "notebooks/images/iris-virginica.jpg"
+SPDX-FileCopyrightText = "Frank Mayfield (Wikimedia Commons, Iris_virginica.jpg)"
+SPDX-License-Identifier = "CC-BY-SA-2.0"

@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Lisardo Prieto González
 # SPDX-License-Identifier: MIT
 #
-# Python libraries for the figure scripts (figures/src) and for releases.
+# Python libraries for the figure scripts (figures/src), the notebooks
+# (notebooks/, built and run with build.py) and for releases.
 # Install with: python -m pip install -r requirements.txt
 #
 # Versions are pinned on purpose: another version can write a slightly
@@ -11,3 +12,10 @@ matplotlib==3.11.2
 numpy==2.5.3
 scikit-learn==1.9.1
 scipy==1.18.1
+# Notebooks: pandas for the data; jupytext, nbformat, nbclient and ipykernel
+# to build them from their .py source and run them.
+pandas==3.0.5
+jupytext==1.19.8
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0

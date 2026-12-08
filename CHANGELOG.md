@@ -17,6 +17,13 @@ versión de clase y en handout.
 
 ### Añadido
 
+- Cuadernos de apoyo (`notebooks/`), uno por tema, con el mismo número y
+  título que sus transparencias. Primero, el 02.1 (KNN): iris para empezar,
+  análisis exploratorio de Overfit Gym, KNN, escalado, elección de k con el
+  modelo trivial como referencia, regresión con Gradient Falls y ejercicios
+  guiados. Se escriben como `.py` (jupytext) y `build.py notebooks` genera
+  el `.ipynb` con todo incrustado (cabecera, imágenes y etiquetas de los
+  recuadros), probado en Colab, VS Code y JupyterLab.
 - Presentación 06, clustering, tema nuevo: aprender sin variable
   objetivo, k-means paso a paso, elegir k (codo y silueta), leer e
   interpretar los grupos, sus límites, clustering jerárquico y DBSCAN.

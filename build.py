@@ -8,6 +8,9 @@ Usage:
     python build.py datasets       regenerate datasets/*/*.csv
     python build.py figures        regenerate figures/out/*.svg
     python build.py all            datasets, figures, then every deck
+    python build.py notebooks [NAME] [--run]
+                                   build the notebooks (notebooks/*.py to .ipynb),
+                                   and with --run also execute them
     python build.py check          look for characters we do not want in sources
     python build.py release X.Y.Z  build everything and prepare release vX.Y.Z
     python build.py release X.Y.Z --publish
@@ -19,7 +22,7 @@ the catalogue in template/catalog/. Output goes to build/NAME/:
     NAME-handout.pdf   for students, each slide once in its final state
 
 Needs Typst 0.15 or newer on the PATH (https://typst.app). The figures
-also need the libraries in requirements.txt, and --publish
+and the notebooks also need the libraries in requirements.txt, and --publish
 needs the GitHub CLI (https://cli.github.com), logged in with `gh auth login`.
 """
 
@@ -40,6 +43,7 @@ BUILD = ROOT / "build"
 FIG_SRC = ROOT / "figures" / "src"
 DATASETS = ROOT / "datasets"
 CHANGELOG = ROOT / "CHANGELOG.md"
+NOTEBOOKS = ROOT / "notebooks"
 
 # Futura Std cannot be published (see fonts/futura/README.txt). It is looked
 # for inside this folder and in fonts/futura/ of the folder that contains it.
@@ -147,6 +151,24 @@ def watch_deck(name: str) -> None:
     # Runs until you stop it with Ctrl+C, so its exit code means nothing.
     pdf = out / f"{name}.pdf"
     subprocess.run(typst("watch", *futura_args(), str(src), str(pdf)), check=False)
+
+
+def build_notebooks(name: str | None, execute: bool) -> None:
+    sys.path.insert(0, str(NOTEBOOKS))
+    import _build  # noqa: PLC0415  (needs jupytext, only for this command)
+
+    sources = [NOTEBOOKS / f"{name}.py"] if name else sorted(NOTEBOOKS.glob("[0-9]*.py"))
+    # Banners and badges are SVG: the shared Typst options, minus the PDF standard.
+    shell = [a for a in typst("compile") if a not in ("--pdf-standard", "a-2b")] + futura_args()
+    print("Notebooks:")
+    for src in sources:
+        if not src.exists():
+            sys.exit(f"No such notebook: {src.relative_to(ROOT)}")
+        out = _build.build(src, shell)
+        print(f"  {out.relative_to(ROOT)}")
+        if execute:
+            _build.run(out)
+            print("    ran without errors")
 
 
 def text_files() -> list[Path]:
@@ -319,6 +341,9 @@ def main(argv: list[str]) -> None:
             build_figures()
             for name in deck_sources():
                 build_deck(name)
+        case ["notebooks", *rest] if len(rest) <= 2:
+            names = [r for r in rest if r != "--run"]
+            build_notebooks(names[0] if names else None, "--run" in rest)
         case ["check"]:
             check()
         case ["release", version]:
