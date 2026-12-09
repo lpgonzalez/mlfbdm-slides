@@ -44,12 +44,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+# Where the datasets are: online, and in your copy of the repository.
 DATA_URL = "https://raw.githubusercontent.com/lpgonzalez/mlfbdm-slides/main/datasets"
 LOCAL = Path("../datasets")
 
 
 def load(name):
-    """Read datasets/<name>/<name>.csv, locally if possible."""
+    """Read datasets/<name>/<name>.csv, from your copy if there is one."""
     local = LOCAL / name / f"{name}.csv"
     if local.exists():
         return pd.read_csv(local)
@@ -61,6 +62,33 @@ def load(name):
             f"connection, or upload {name}.csv to Colab and read it with "
             f"pd.read_csv('{name}.csv')."
         ) from error
+
+
+# Colours of the slides. The palette (Okabe-Ito) can be told apart by
+# people with colour blindness, so the plots work for everyone.
+BLUE, ORANGE, GREEN, PINK = "#0072B2", "#E69F00", "#009E73", "#CC79A7"
+RED = "#B3470A"  # the accent colour of the slides, for what must stand out
+GREY = "#5A5F78"  # secondary text and reference lines
+plt.rcParams.update({
+    "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, GREEN, PINK]),
+    "axes.spines.top": False,  # no box around the plot: less ink, same data
+    "axes.spines.right": False,
+    "axes.edgecolor": "#DCDFEA",
+    "axes.labelcolor": GREY,
+    "axes.titlecolor": "#000E78",  # titles in UC3M blue, as in the slides
+    "axes.titleweight": "bold",
+    "axes.titlelocation": "left",
+    "xtick.color": GREY,
+    "ytick.color": GREY,
+    "legend.frameon": False,
+    "figure.dpi": 110,
+})
+
+
+def percent(ax, axis="y"):
+    """Show the ticks of an axis as percentages (0.8 becomes 80%)."""
+    target = ax.yaxis if axis == "y" else ax.xaxis
+    target.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
 
 
 # %% [markdown]
@@ -86,9 +114,10 @@ def load(name):
 # %%
 from sklearn.datasets import load_iris
 
-iris = load_iris(as_frame=True)
+iris = load_iris(as_frame=True)  # comes with scikit-learn, no download needed
+# The species comes as a number (0, 1, 2); we add its name, easier to read.
 flowers = iris.frame.assign(species=iris.target_names[iris.target])
-flowers.sample(5, random_state=42)
+flowers.sample(5, random_state=42)  # five flowers at random
 
 # %% [markdown]
 # With only two attributes we can **see** the data: each flower is a point,
@@ -96,9 +125,9 @@ flowers.sample(5, random_state=42)
 
 # %%
 fig, ax = plt.subplots(figsize=(5, 3.5))
-for species, group in flowers.groupby("species"):
+for species, group in flowers.groupby("species"):  # one colour per species
     ax.scatter(group["petal length (cm)"], group["petal width (cm)"], s=18, label=species)
-ax.scatter(4.9, 1.6, s=150, marker="*", color="black", label="new flower")
+ax.scatter(4.9, 1.6, s=150, marker="*", color="black", label="new flower")  # the one to classify
 ax.set_xlabel("Petal length (cm)")
 ax.set_ylabel("Petal width (cm)")
 ax.legend()
@@ -111,14 +140,16 @@ plt.show()
 # %%
 from sklearn.neighbors import KNeighborsClassifier
 
-X_iris = flowers[["petal length (cm)", "petal width (cm)"]]
-y_iris = flowers["species"]
+X_iris = flowers[["petal length (cm)", "petal width (cm)"]]  # attributes (what we measure)
+y_iris = flowers["species"]  # class (what we want to predict)
 
 knn = KNeighborsClassifier(n_neighbors=5)  # 1. choose the model
 knn.fit(X_iris, y_iris)  # 2. train: KNN just stores the data
 
+# The new flower, in a table with the same columns as the training data.
 new_flower = pd.DataFrame([[4.9, 1.6]], columns=X_iris.columns)
 print(knn.predict(new_flower))  # 3. predict
+# Share of each species among the 5 neighbours, in the order of knn.classes_.
 print(knn.predict_proba(new_flower).round(2), knn.classes_)
 
 # %% [markdown]
@@ -135,7 +166,7 @@ print(knn.predict_proba(new_flower).round(2), knn.classes_)
 # %%
 gym = load("churn")
 print(gym.shape)  # (instances, columns)
-gym.head()
+gym.head()  # the first five rows
 
 # %% [markdown]
 # ## 3. Exploratory data analysis (EDA)
@@ -156,7 +187,7 @@ gym.head()
 
 # %%
 print(f"{gym.shape[0]} instances (rows), {gym.shape[1]} columns")
-gym.dtypes
+gym.dtypes  # the type of each column: numbers (int64, float64) or text (object)
 
 # %% [markdown]
 # - Each **row** is a member: an *instance*.
@@ -167,6 +198,7 @@ gym.dtypes
 
 # %%
 numeric = gym.select_dtypes("number").columns.tolist()
+# Text columns, except the identifier (no information) and the class itself.
 categorical = [c for c in gym.select_dtypes(exclude="number").columns if c not in ("customer_id", "churn")]
 print("Numeric:    ", numeric)
 print("Categorical:", categorical)
@@ -175,11 +207,11 @@ print("Categorical:", categorical)
 # ### 3.2 The target: classification or regression?
 
 # %%
-print(gym["churn"].unique())
-counts = gym["churn"].value_counts()
-counts.plot.bar(color=["tab:blue", "tab:orange"], figsize=(3.5, 2.5), rot=0, title="churn")
+print(gym["churn"].unique())  # the values the class takes: two, so classification
+counts = gym["churn"].value_counts()  # how many members of each class
+counts.plot.bar(color=[BLUE, ORANGE], figsize=(3.5, 2.5), rot=0, title="churn")
 plt.show()
-print((counts / len(gym)).round(3))
+print((counts / len(gym)).round(3))  # the same, as shares of the total
 
 # %% [markdown]
 # Two values, `yes` and `no`: a **category**, so this is
@@ -191,8 +223,8 @@ print((counts / len(gym)).round(3))
 # ### 3.3 Missing values
 
 # %%
-missing = gym.isna().sum()
-missing[missing > 0]
+missing = gym.isna().sum()  # empty cells in each column
+missing[missing > 0]  # only the columns that have some
 
 # %% [markdown]
 # Only `age` has gaps, 52 of 1000. Most models refuse missing values: we
@@ -208,10 +240,11 @@ missing[missing > 0]
 
 # %%
 fig, axes = plt.subplots(2, 3, figsize=(11, 5.5))
-for ax, col in zip(axes.flat, numeric):
-    for label, colour in [("no", "tab:blue"), ("yes", "tab:orange")]:
+for ax, col in zip(axes.flat, numeric):  # one small plot per numeric attribute
+    for label, colour in [("no", BLUE), ("yes", ORANGE)]:  # stays, then cancels
         ax.hist(gym.loc[gym["churn"] == label, col].dropna(), bins=20, alpha=0.6,
                 color=colour, label=f"churn = {label}", density=True)  # fmt: skip
+        # density=True: same total area for both classes, though "yes" has fewer members
     ax.set_title(col)
 axes.flat[0].legend()
 fig.tight_layout()
@@ -227,7 +260,7 @@ plt.show()
 # `describe()` gives the same in numbers:
 
 # %%
-gym[numeric].describe().round(1)
+gym[numeric].describe().round(1)  # count, mean, spread and quartiles of each column
 
 # %% [markdown]
 # ### 3.5 Categorical attributes: the share of cancellations
@@ -235,9 +268,10 @@ gym[numeric].describe().round(1)
 # %%
 fig, axes = plt.subplots(1, 3, figsize=(11, 3))
 for ax, col in zip(axes, categorical):
+    # For each value of the column, the share of members who cancel.
     rate = gym.groupby(col)["churn"].apply(lambda s: (s == "yes").mean())
-    rate.sort_values().plot.barh(ax=ax, color="tab:orange")
-    ax.axvline((gym["churn"] == "yes").mean(), color="grey", ls="--")
+    rate.sort_values().plot.barh(ax=ax, color=ORANGE)
+    ax.axvline((gym["churn"] == "yes").mean(), color=GREY, ls="--")  # the overall rate
     ax.set_title(f"Cancel rate by {col}")
 fig.tight_layout()
 plt.show()
@@ -266,8 +300,8 @@ plt.show()
 
 # %%
 cols = ["tenure_months", "monthly_fee", "visits_per_week", "days_since_last_visit", "complaints_3m"]
-X = gym[cols]
-y = gym["churn"]
+X = gym[cols]  # attributes
+y = gym["churn"]  # class
 
 # %% [markdown]
 # ## 4. KNN by hand, then with scikit-learn
@@ -277,11 +311,15 @@ y = gym["churn"]
 # to every member, by hand.
 
 # %%
+# A new member: 3 months, 49 euros a month, half a visit a week, 40 days
+# without coming, 2 complaints.
 new = pd.DataFrame([[3, 49.0, 0.5, 40, 2]], columns=cols)
 
+# Euclidean distance from the new member to every member: subtract, square,
+# add up the columns and take the square root.
 distances = np.sqrt(((X - new.iloc[0]) ** 2).sum(axis=1))
-nearest = distances.nsmallest(15).index
-print(y[nearest].value_counts())
+nearest = distances.nsmallest(15).index  # the 15 closest members
+print(y[nearest].value_counts())  # the vote: the majority class wins
 
 # %% [markdown]
 # The 15 nearest members vote. But look at the distance: `monthly_fee`
@@ -300,9 +338,12 @@ from sklearn.model_selection import KFold, cross_val_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+# Cross-validation in 5 parts (explained in topic 02.2); random_state fixes
+# how the members are shuffled, so the result is the same every time.
 cv = KFold(n_splits=5, shuffle=True, random_state=42)
 
 raw = KNeighborsClassifier(n_neighbors=15)
+# A pipeline: first standardise every attribute, then KNN.
 scaled = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=15))
 
 print(f"Without scaling: {cross_val_score(raw, X, y, cv=cv).mean():.3f}")
@@ -342,15 +383,15 @@ print(f'Always "stays": {baseline:.3f}')
 # ### 6.2 Now, KNN for several values of $k$
 
 # %%
-ks = [1, 3, 5, 9, 15, 25, 51, 101, 201]
+ks = [1, 3, 5, 9, 15, 25, 51, 101, 201]  # odd, so the vote cannot tie
 scores = [cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k)),
                           X, y, cv=cv).mean() for k in ks]  # fmt: skip
 
 fig, ax = plt.subplots(figsize=(6, 3.2))
-ax.plot(ks, scores, "o-", label="KNN, accuracy for each k")
-ax.axhline(baseline, ls="--", color="grey",
+ax.plot(ks, scores, "o-", color=BLUE, label="KNN, accuracy for each k")
+ax.axhline(baseline, ls="--", color=GREY,
            label=f'reference: always "stays" ({baseline:.1%})')  # fmt: skip
-ax.set_xscale("log")
+ax.set_xscale("log")  # k goes from 1 to 201: a log scale spreads the small values
 ax.set_xticks(ks, [str(k) for k in ks])
 ax.minorticks_off()
 ax.set_xlabel("k (number of neighbours, log scale)")
@@ -379,7 +420,9 @@ plt.show()
 # neighbours more say.
 
 # %%
+# Default KNN, then Manhattan distance, then votes weighted by distance.
 for params in [{}, {"metric": "manhattan"}, {"weights": "distance"}]:
+    # **params passes the dictionary as arguments: metric="manhattan", and so on.
     model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=15, **params))
     print(f"{str(params):25} {cross_val_score(model, X, y, cv=cv).mean():.3f}")
 
@@ -390,7 +433,7 @@ for params in [{}, {"metric": "manhattan"}, {"weights": "distance"}]:
 
 # %%
 final = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=15))
-final.fit(X, y)
+final.fit(X, y)  # with all the members
 print(final.predict(new), final.predict_proba(new).round(2), final.classes_)
 
 # %% [markdown]
@@ -401,13 +444,15 @@ print(final.predict(new), final.predict_proba(new).round(2), final.classes_)
 
 # %%
 rents = load("rents")
-rents.head()
+rents.head()  # the target, rent_eur, is a number: regression
 
 # %%
 from sklearn.neighbors import KNeighborsRegressor
 
 num = ["size_m2", "distance_centre_km", "rooms", "floor", "year_built"]
+# KNeighborsRegressor predicts the mean rent of the 5 nearest flats.
 reg = make_pipeline(StandardScaler(), KNeighborsRegressor(n_neighbors=5))
+# scikit-learn gives errors with a minus sign (it always maximises): we flip it.
 mae = -cross_val_score(reg, rents[num], rents["rent_eur"], cv=cv,
                        scoring="neg_mean_absolute_error").mean()  # fmt: skip
 print(f"Mean absolute error: {mae:.0f} €")

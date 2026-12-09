@@ -24,6 +24,13 @@ versión de clase y en handout.
   guiados. Se escriben como `.py` (jupytext) y `build.py notebooks` genera
   el `.ipynb` con todo incrustado (cabecera, imágenes y etiquetas de los
   recuadros), probado en Colab, VS Code y JupyterLab.
+- Cuaderno 02.2 (evaluación): por qué no medir sobre los datos de
+  entrenamiento, train/test con su intervalo de confianza, validación
+  cruzada a mano y con `cross_val_score`, estratificación, grupos, modelo
+  trivial, errores en regresión y curva de aprendizaje, con diez gráficas
+  y ejercicios guiados. Las gráficas de los cuadernos usan los colores de
+  las transparencias, y el código y los ficheros de soporte llevan
+  comentarios completos.
 - Presentación 06, clustering, tema nuevo: aprender sin variable
   objetivo, k-means paso a paso, elegir k (codo y silueta), leer e
   interpretar los grupos, sus límites, clustering jerárquico y DBSCAN.
@@ -89,6 +96,8 @@ versión de clase y en handout.
 
 ### Cambiado
 
+- El ejemplo de filas agrupadas de la 02.2 usa Overfit Gym con un registro
+  por socio y mes, en lugar de pacientes de un hospital.
 - Portadas sin fecha, para que las presentaciones no envejezcan: autor,
   departamento y universidad (`cover-institution` en `decks/course.typ`),
   con una jerarquía tipográfica clara: el autor en seminegrita a 14,4 pt

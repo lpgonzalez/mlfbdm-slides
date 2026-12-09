@@ -381,35 +381,36 @@ random_state=42)` does both.]
         fill: if t { white } else { uc3m-blue }, l)))
   }),
 )
-#let patients = ("A", "A", "A", "B", "B", "B", "C", "C", "C", "D", "D", "D")
+#let members = ("A", "A", "A", "B", "B", "B", "C", "C", "C", "D", "D", "D")
 
-A hospital keeps one record per *visit*, so each patient (A, B, C, D) has
-several rows. In orange, the test partition:
+Suppose #ds[Overfit Gym] kept one record per member and *month*, so each
+member (A, B, C, D) has several rows. In orange, the test partition:
 
 #grid(columns: (auto, 1fr), column-gutter: 1em, row-gutter: 0.3em, align: horizon,
-  small[*KFold*, iteration 1], records(patients, (1, 4, 7, 10)),
-  small[iteration 2], records(patients, (2, 5, 6, 11)),
-  small[*GroupKFold*, iteration 1], records(patients, (3, 4, 5)),
-  small[iteration 2], records(patients, (9, 10, 11)),
+  small[*KFold*, iteration 1], records(members, (1, 4, 7, 10)),
+  small[iteration 2], records(members, (2, 5, 6, 11)),
+  small[*GroupKFold*, iteration 1], records(members, (3, 4, 5)),
+  small[iteration 2], records(members, (9, 10, 11)),
 )
 
 #v(0.4em)
 
 #grid(columns: (1fr, 1fr), gutter: 1.4em,
   [
-    #small[*KFold*: every patient is on both sides. The model has seen
-    other visits of the patient it is tested on and *recognises* them: the
+    #small[*KFold*: every member is on both sides. The model has seen
+    other months of the member it is tested on and *recognises* them: the
     estimate is too optimistic.]
   ],
   [
-    #small[*GroupKFold*: all the visits of a patient go to the same side,
-    so the model is tested on *patients it has never seen*, as in real
+    #small[*GroupKFold*: all the months of a member go to the same side,
+    so the model is tested on *members it has never seen*, as in real
     use.]
   ],
 )
 
 #tnote[In scikit-learn: `cross_val_score(model, X, y, cv=GroupKFold(5),
-groups=patient_id)`. The same applies to one row per customer and month.]
+groups=member_id)`. The same applies to several purchases of one customer,
+or several visits of one patient.]
 
 == When the rows are not independent: time
 

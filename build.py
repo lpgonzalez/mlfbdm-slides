@@ -154,8 +154,13 @@ def watch_deck(name: str) -> None:
 
 
 def build_notebooks(name: str | None, execute: bool) -> None:
+    """Build one notebook (by name, e.g. 02.1-knn) or all of them, and with
+    --run also run each one to check that every cell works. The real work
+    is in notebooks/_build.py; this only finds the sources and reports."""
     sys.path.insert(0, str(NOTEBOOKS))
     import _build  # noqa: PLC0415  (needs jupytext, only for this command)
+
+    # Only files that start with a digit are notebooks: _build.py is not one.
 
     sources = [NOTEBOOKS / f"{name}.py"] if name else sorted(NOTEBOOKS.glob("[0-9]*.py"))
     # Banners and badges are SVG: the shared Typst options, minus the PDF standard.

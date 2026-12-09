@@ -5,7 +5,9 @@
 // a small SVG with the colours of the slides. Colab removes every colour
 // from the text of a notebook, but shows images, so the colour goes in the
 // label and the advice itself stays as plain text. Built by
-// `python build.py notebooks` with the label and colour as inputs.
+// `python build.py notebooks` with the label and colour as inputs. Typst
+// writes the letters as shapes, so the label looks the same on any computer,
+// with or without the font installed.
 
 #import "/template/theme/tokens.typ": *
 

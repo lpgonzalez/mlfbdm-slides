@@ -37,7 +37,9 @@ SPDX-FileCopyrightText = "2026 Lisardo Prieto González"
 SPDX-License-Identifier = "LicenseRef-Proprietary"
 
 # Photos of the three iris species, from Wikimedia Commons (the ones used in
-# Wikipedia's article on the iris dataset), cropped and reduced.
+# Wikipedia's article on the iris dataset), cropped and reduced. Setosa and
+# versicolor are offered under several licences (GFDL and CC BY-SA); we take
+# CC BY-SA 3.0. Virginica comes from Flickr under CC BY-SA 2.0 only.
 [[annotations]]
 path = "notebooks/images/iris-setosa.jpg"
 SPDX-FileCopyrightText = "Radomil (Wikimedia Commons, Kosaciec_szczecinkowaty_Iris_setosa.jpg)"
