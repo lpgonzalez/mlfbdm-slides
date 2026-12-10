@@ -75,7 +75,7 @@ Look at each class separately.
     #data-table(
       ([], [Fold 1], [2], [3], [4], [5]),
       (
-        ([`KFold`], [9], [6], [8], [7], [10]),
+        ([`KFold`], [5], [9], [10], [6], [10]),
         ([`StratifiedKFold`], [8], [8], [8], [8], [8]),
       ),
     )
@@ -256,8 +256,8 @@ pred = np.where(proba >= 0.3, "yes", "no")   # our own threshold, 0.3
 == A good AUC is not a good list
 
 #grid(columns: (1fr, 1fr, 1fr), gutter: 1em, align: center,
-  big-number([0.86], [AUC]),
-  big-number([0.72], [recall: cancellations found], color: accent),
+  big-number([0.87], [AUC]),
+  big-number([0.71], [recall: cancellations found], color: accent),
   big-number([0.17], [precision: flagged \ who really cancel]),
 )
 
@@ -362,7 +362,7 @@ Help the model pay attention to the rare class.
 #grid(columns: (1fr, 1fr), gutter: 1.4em,
   pitfall(title: [Members that cannot exist])[
     After one-hot encoding, SMOTE interpolates the 0s and 1s too. On the
-    rare gym, *88%* of the synthetic cancellations have some impossible value:
+    rare gym, *90%* of the synthetic cancellations have some impossible value:
     `contract_monthly = 0.92`, or a member who joined "0.7 on a Thursday
     and 0.3 on a Sunday".
   ],
@@ -374,9 +374,9 @@ Help the model pay attention to the rare class.
   ],
 )
 
-#tnote[Here the impossible values hardly hurt: KNN with SMOTE, 0.743 of
-balanced accuracy; with `SMOTENC`, 0.744. But the model is learning from
-members that do not exist, so check.]
+#tnote[Here the impossible values do not hurt: KNN with SMOTE, 0.736 of
+balanced accuracy; with `SMOTENC`, 0.707 (within the noise). But the model
+is learning from members that do not exist, so check.]
 
 == Resampling only touches the training data
 
@@ -403,12 +403,12 @@ original and imbalanced, as in real life.]
 #data-table(
   ([Strategy], [Logistic regression], [KNN, $k = 15$], [Random forest]),
   (
-    ([Nothing], [0.556], [0.500], [0.524]),
-    ([Class weights], [*0.768*], [no option], [0.516]),
-    ([Undersampling], [0.748], [0.734], [*0.702*]),
-    ([Oversampling], [0.763], [0.695], [0.498]),
-    ([SMOTE], [0.762], [*0.743*], [0.521]),
-    ([Threshold (tuned)], [0.754], [0.719], [*0.719*]),
+    ([Nothing], [0.576], [0.505], [0.545]),
+    ([Class weights], [0.766], [no option], [0.542]),
+    ([Undersampling], [0.770], [0.744], [0.722]),
+    ([Oversampling], [0.765], [0.724], [0.530]),
+    ([SMOTE], [0.759], [0.736], [0.537]),
+    ([Threshold (tuned)], [*0.783*], [*0.777*], [*0.734*]),
   ),
 )
 
@@ -434,7 +434,7 @@ nothing.]
   ],
   [
     *What the strategies really change*
-    - Logistic regression: AUC between 0.84 and 0.87 with every strategy.
+    - Logistic regression: AUC between 0.86 and 0.87 with every strategy.
       The *ranking* hardly changes
     - What changes is where the line falls: weights and resampling move
       the *threshold* in disguise

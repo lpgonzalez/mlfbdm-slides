@@ -62,6 +62,12 @@ versión de clase y en handout.
   hiperparámetro del pipeline, redundancia e interacción, y selección
   hacia delante a mano y con `SequentialFeatureSelector`, con estimación
   anidada.
+- Cuaderno 05.3 (clases desequilibradas): la versión rara de Overfit
+  Gym, por qué engaña la tasa de acierto, matriz de confusión y tasas por
+  clase calculadas a mano, el umbral y su barrido, ROC y AUC (comprobada
+  por parejas), precisión-recall, el ajuste del umbral, pesos de clase,
+  remuestreo y SMOTE dibujado, `SMOTENC`, la fuga al remuestrear antes de
+  partir, la tabla de estrategias y la receta en código.
 - Presentación 06, clustering, tema nuevo: aprender sin variable
   objetivo, k-means paso a paso, elegir k (codo y silueta), leer e
   interpretar los grupos, sus límites, clustering jerárquico y DBSCAN.
@@ -127,6 +133,11 @@ versión de clase y en handout.
 
 ### Cambiado
 
+- 05.3: cifras de la versión rara recalculadas con una construcción
+  reproducible (las 40 bajas con semilla 42, filtrando la tabla en su
+  orden): particiones sin estratificar, AUC y recall de la lista, SMOTE y
+  `SMOTENC`, la tabla de resultados (el umbral ajustado gana en los tres
+  modelos) y el rango de AUC.
 - 05.1: el experimento de las 50 columnas de ruido da 78,9% y 81,3% (decía
   78,2% y 82,8%, que no se podían reproducir), en la transparencia y el
   guion.

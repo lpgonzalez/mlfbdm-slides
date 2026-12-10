@@ -18,6 +18,8 @@ scipy==1.18.1
 pandas==3.0.5
 statsmodels==0.15.0
 optuna==5.1.0
+# Resampling for imbalanced classes (05.3), imported as imblearn.
+imbalanced-learn==0.14.2
 # As in Colab: pyarrow changes how pandas stores text (a notebook can work
 # without it and fail with it), and ipywidgets runs the extra notebook 03.2.
 pyarrow==26.0.1
