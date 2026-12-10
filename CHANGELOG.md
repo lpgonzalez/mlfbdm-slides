@@ -43,6 +43,19 @@ versión de clase y en handout.
   validación cruzada anidada frente al atajo optimista, y búsqueda en
   rejilla, aleatoria y bayesiana con Optuna, comparadas con diez
   repeticiones. Optuna se instala en la inicialización del cuaderno.
+- Cuaderno 03.2 (preprocesado y pipelines): escalado con valores
+  extremos, valores que faltan (borrar, imputar y la imputación
+  multivariante en Gradient Falls), las codificaciones de categorías
+  comparadas, la fuga de información, `ColumnTransformer`, el ajuste del
+  pipeline entero y el modelo guardado, con tres ejercicios guiados.
+- Cuaderno extra 03.2 (`03.2-extra-model-interfaces`): el modelo de
+  Overfit Gym detrás de una aplicación, con Streamlit, Gradio e
+  ipywidgets. Los controles se construyen desde un JSON sacado de los
+  datos y del pipeline.
+- Mapa del flujo de trabajo completo al final de la 03.2 (`course-workflow`
+  en `decks/course.typ`): la búsqueda de hiperparámetros envuelve el
+  pipeline entero y la evaluación externa envuelve la búsqueda. El
+  cuaderno 03.2 lo muestra como imagen y como receta de código.
 - Presentación 06, clustering, tema nuevo: aprender sin variable
   objetivo, k-means paso a paso, elegir k (codo y silueta), leer e
   interpretar los grupos, sus límites, clustering jerárquico y DBSCAN.
@@ -108,6 +121,9 @@ versión de clase y en handout.
 
 ### Cambiado
 
+- 03.2: codificación entera alfabética 178 € (decía 179 €) y distancia con
+  one-hot 168 € (decía 162 €), ahora con un único preprocesado. El código
+  de las transparencias pasa a los pipelines solo los atributos.
 - La media de k = 5 en la validación cruzada interna de la 03.1 es 78,7%
   (decía 78,8%, calculado con valores ya redondeados).
 - Los cuadernos se generan siempre iguales (identificadores de celda

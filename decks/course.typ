@@ -54,3 +54,43 @@
     )).flatten(),
   )
 }
+
+/// The whole machine learning workflow of the course, with the topic where
+/// each step is taught. The tuning search wraps the whole pipeline
+/// (preprocessing + model), and the outer evaluation wraps the search: the
+/// two boxes inside each other are the point of the drawing. Used at the
+/// end of 03.2 and, as an image, in its notebook.
+#let course-workflow() = {
+  let tag(topics) = text(size: 0.78em, weight: "regular", fill: ink-muted, topics)
+  let step(body, topics, fill: uc3m-blue-tint, ink: uc3m-blue) = block(
+    fill: fill, radius: 4pt, inset: (x: 0.65em, y: 0.45em),
+    align(center, text(size: size.sm, weight: "semibold", fill: ink, body) + [\ ] + tag(topics)),
+  )
+  let frame-label(body) = text(size: size.xs, weight: "semibold", fill: uc3m-blue, body)
+  diagram(
+    spacing: (0.9em, 0.75em),
+    edge-stroke: 1pt + uc3m-blue-mid,
+    mark-scale: 80%,
+    // First row: from the question to the estimate.
+    node((1, 1), step[Question, data \ and exploration][01, 02.1], name: <x>),
+    node((2.5, 0.25), frame-label[Hyper-parameter search (03.1): tunes every step], name: <sl>),
+    node((2, 1), step(fill: sem.think.tint, ink: sem.think.main)[Preprocess \ #text(weight: "regular")[impute, scale, encode]][03.2], name: <p>),
+    node((3, 1), step(fill: sem.think.tint, ink: sem.think.main)[Model][02.1 to 04.3], name: <m>),
+    node(enclose: (<sl>, <p>, <m>), stroke: 1pt + uc3m-blue-mid, fill: none, corner-radius: 6pt,
+      inset: 0.5em, name: <search>),
+    node((2.5, -0.45), frame-label[Outer evaluation (02.2, 03.1): estimates the whole method], name: <ol>),
+    node(enclose: (<ol>, <search>), stroke: (paint: uc3m-blue, thickness: 1pt, dash: "dashed"),
+      corner-radius: 8pt, inset: 0.6em, name: <outer>),
+    node((4.6, 1), step[Expected \ performance][02.2, 03.1], name: <e>),
+    // Second row: what is delivered.
+    node((2, 2.4), step[Final model: \ search on all the data][03.1], name: <f>),
+    node((3.3, 2.4), step(fill: accent, ink: white)[Model file \ (artifact)][#text(fill: white.darken(15%))[03.2]], name: <a>),
+    node((4.75, 2.4), step[App for \ the users][03.2 extra], name: <app>),
+    edge(<x>, <p>, "-|>"),
+    edge(<p>, <m>, "-|>"),
+    edge(<outer>, <e>, "-|>"),
+    edge(<search>, <f>, "-|>"),
+    edge(<f>, <a>, "-|>"),
+    edge(<a>, <app>, "-|>"),
+  )
+}

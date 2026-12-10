@@ -12,3 +12,10 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .ruff_cache/
+
+# Files the notebooks write when they run: the model of 03.2, and the app,
+# its settings and its log in the extra notebook 03.2.
+notebooks/*.joblib
+notebooks/app.py
+notebooks/churn_fields.json
+notebooks/streamlit.log

@@ -84,6 +84,18 @@ def badges(typst: list[str]) -> None:
         subprocess.run(cmd, check=True)
 
 
+def diagrams(typst: list[str]) -> None:
+    """Every diagrams/NAME.typ, as images/diagram-NAME.svg.
+
+    For drawings that the slides also use: the .typ file imports the same
+    component as the slide, so the notebook and the slide never disagree.
+    A notebook shows one with <img src="image:diagram-NAME.svg" ...>.
+    """
+    for source in sorted((HERE / "diagrams").glob("*.typ")):
+        out = IMAGES / f"diagram-{source.stem}.svg"
+        subprocess.run([*typst, "--format", "svg", str(source), str(out)], check=True)
+
+
 def callouts(source: str) -> str:
     """A quote that starts with a callout label gets the coloured badge on top.
 
@@ -136,6 +148,7 @@ def build(src: Path, typst: list[str], fmt: str = BANNER_FORMAT, out: Path | Non
     name = src.stem
     img = banner(name, topic, title, typst, fmt)
     badges(typst)
+    diagrams(typst)
     # The banner goes on top of the first cell, before the title.
     top = f'<img src="image:{img.name}" alt="{topic} {title}" width="100%">\n\n'
     nb.cells[0].source = top + nb.cells[0].source

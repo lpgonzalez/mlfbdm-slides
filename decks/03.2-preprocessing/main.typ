@@ -7,7 +7,7 @@
 // and 05.3. Every number comes from running the code shown.
 
 #import "/template/theme/uc3m-slides.typ": *
-#import "/decks/course.typ": course-roadmap, cover-author, cover-institution
+#import "/decks/course.typ": course-roadmap, course-workflow, cover-author, cover-institution
 
 #show: uc3m-theme.with(
   short-title: [Preprocessing and pipelines],
@@ -510,7 +510,7 @@ cross-validation:
     ([`district`], [MAE]),
     (
       ([Left out], [210 €]),
-      ([Integer, alphabetical], [179 €]),
+      ([Integer, alphabetical], [178 €]),
       ([Integer, order of appearance], [172 €]),
       ([One-hot (5 columns)], [173 €]),
       ([Target encoding], [*171 €*]),
@@ -521,7 +521,7 @@ cross-validation:
     - The two integer encodings differ only in an *arbitrary* order, and
       give different results: luck
     - *With* the distance, the district adds nothing (159 € without it,
-      162 € with one-hot): they carry the same information. Choosing
+      168 € with one-hot, even worse): they carry the same information. Choosing
       attributes is a later topic, 05.1
   ],
 )
@@ -758,7 +758,8 @@ prep = ColumnTransformer([
     ("cat", OneHotEncoder(handle_unknown="ignore"),
             ["contract", "payment", "signup_weekday"])])
 model = Pipeline([("prep", prep), ("knn", KNeighborsClassifier(15))])
-scores = cross_val_score(model, gym, y, cv=cv)   # the whole table
+members = gym.drop(columns="churn")              # attributes only
+scores = cross_val_score(model, members, y, cv=cv)
 print(scores.round(3), f"{scores.mean():.3f}")
 ```
 }
@@ -785,8 +786,8 @@ grid = {"prep__num__scale": [StandardScaler(), RobustScaler()],
         "knn__n_neighbors": [5, 15, 31, 61]}
 search = GridSearchCV(model, grid,
                       cv=KFold(n_splits=3, shuffle=True, random_state=42))
-outer = cross_val_score(search, gym, y, cv=cv)   # nested, as in topic 03.1
-search.fit(gym, y)                               # final model
+outer = cross_val_score(search, members, y, cv=cv)   # nested, as in 03.1
+search.fit(members, y)                               # final model
 print(f"{outer.mean():.3f}", search.best_params_)
 ```
 }
@@ -891,6 +892,16 @@ print(loaded["model"].predict(new), loaded["model"].predict_proba(new).round(2))
 #keyidea[In this course, *every* model that needs preprocessing is a
 pipeline. From now on, no `StandardScaler().fit_transform(X)` on all the
 data.]
+
+== The whole workflow
+
+#align(center, course-workflow())
+
+#v(0.2em)
+
+#small[The hyper-parameter search tunes the *whole pipeline*, preprocessing
+included; the outer evaluation repeats that *whole search* in each fold. The
+final model runs the same search once more, on all the data.]
 
 #focus-slide[
   KNN and trees are done. \

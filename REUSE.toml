@@ -9,7 +9,8 @@ version = 1
 
 [[annotations]]
 path = ["figures/out/**", "build/**", "references/**", "datasets/**/*.csv",
-        "notebooks/*.py", "notebooks/*.ipynb", "notebooks/images/banner-*", "notebooks/images/badge-*"]
+        "notebooks/*.py", "notebooks/*.ipynb", "notebooks/images/banner-*", "notebooks/images/badge-*",
+        "notebooks/images/diagram-*"]
 SPDX-FileCopyrightText = "2026 Lisardo Prieto González"
 SPDX-License-Identifier = "CC-BY-NC-SA-4.0"
 
