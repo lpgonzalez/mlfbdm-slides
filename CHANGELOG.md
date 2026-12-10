@@ -31,6 +31,12 @@ versión de clase y en handout.
   y ejercicios guiados. Las gráficas de los cuadernos usan los colores de
   las transparencias, y el código y los ficheros de soporte llevan
   comentarios completos.
+- Cuaderno 02.3 (árboles): play tennis a mano con entropía y ganancia de
+  información, el mismo problema con scikit-learn (y por qué sale otro
+  árbol), Overfit Gym con sus regiones e importancias, la profundidad que
+  memoriza, árboles de regresión en Gradient Falls, un árbol de modelos a
+  mano y la comparación con KNN. Los árboles dibujados usan los colores
+  del curso.
 - Presentación 06, clustering, tema nuevo: aprender sin variable
   objetivo, k-means paso a paso, elegir k (codo y silueta), leer e
   interpretar los grupos, sus límites, clustering jerárquico y DBSCAN.

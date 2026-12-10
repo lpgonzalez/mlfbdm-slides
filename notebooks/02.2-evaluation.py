@@ -385,10 +385,10 @@ plt.show()
 #
 # ### 4.1 When rows are not independent: groups
 #
-# If the same customer appears in several rows, all their rows must fall
-# on the same side. Otherwise the model is tested on a customer it has
-# already seen. Suppose Overfit Gym kept one row per member and month: a
-# small example with four members (A, B, C, D) and three months each.
+# Suppose Overfit Gym kept one row per member and **month**. Then the same
+# member appears in several rows, and all their rows must fall on the same
+# side; otherwise the model is tested on a member it has already seen. A
+# small example with four members (A, B, C, D) and three months each:
 
 # %%
 from sklearn.model_selection import GroupKFold
@@ -420,8 +420,11 @@ plt.show()
 # months of the member it is tested on. With `GroupKFold`, the test members
 # are new ones, as in real use:
 # `cross_val_score(model, X, y, cv=GroupKFold(5), groups=member_id)`.
-# The same happens with several purchases of one customer, or several
-# visits of one patient.
+#
+# The same happens whenever something groups the rows and new groups
+# arrive in real use: several purchases of one customer in a shop, several
+# photos of one product, several visits of one patient to a hospital. The
+# group is then the customer, the product or the patient.
 
 # %% [markdown]
 # ## 5. Compare with a trivial model
