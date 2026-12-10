@@ -37,6 +37,12 @@ versión de clase y en handout.
   memoriza, árboles de regresión en Gradient Falls, un árbol de modelos a
   mano y la comparación con KNN. Los árboles dibujados usan los colores
   del curso.
+- Cuaderno 03.1 (sobreajuste y ajuste de hiperparámetros): polinomios y
+  curva de complejidad, tres particiones (y cómo cambia el ganador con la
+  partición), validación cruzada interna a mano y con `GridSearchCV`,
+  validación cruzada anidada frente al atajo optimista, y búsqueda en
+  rejilla, aleatoria y bayesiana con Optuna, comparadas con diez
+  repeticiones. Optuna se instala en la inicialización del cuaderno.
 - Presentación 06, clustering, tema nuevo: aprender sin variable
   objetivo, k-means paso a paso, elegir k (codo y silueta), leer e
   interpretar los grupos, sus límites, clustering jerárquico y DBSCAN.
@@ -102,6 +108,10 @@ versión de clase y en handout.
 
 ### Cambiado
 
+- La media de k = 5 en la validación cruzada interna de la 03.1 es 78,7%
+  (decía 78,8%, calculado con valores ya redondeados).
+- Los cuadernos se generan siempre iguales (identificadores de celda
+  fijos) y sus ejes de porcentaje usan pasos redondos.
 - El ejemplo de filas agrupadas de la 02.2 usa Overfit Gym con un registro
   por socio y mes, en lugar de pacientes de un hospital.
 - Portadas sin fecha, para que las presentaciones no envejezcan: autor,

@@ -82,8 +82,13 @@ plt.rcParams.update({
 
 
 def percent(ax, axis="y"):
-    """Show the ticks of an axis as percentages (0.8 becomes 80%)."""
+    """Show the ticks of an axis as percentages (0.8 becomes 80%).
+
+    The ticks are placed at round steps (1, 2 or 5 points, or tens), so
+    that no label is rounded to a misleading value.
+    """
     target = ax.yaxis if axis == "y" else ax.xaxis
+    target.set_major_locator(plt.MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
     target.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
 
 

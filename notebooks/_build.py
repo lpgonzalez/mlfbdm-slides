@@ -139,7 +139,10 @@ def build(src: Path, typst: list[str], fmt: str = BANNER_FORMAT, out: Path | Non
     # The banner goes on top of the first cell, before the title.
     top = f'<img src="image:{img.name}" alt="{topic} {title}" width="100%">\n\n'
     nb.cells[0].source = top + nb.cells[0].source
-    for cell in nb.cells:
+    for number, cell in enumerate(nb.cells, start=1):
+        # Fixed identifiers (cell-001, cell-002...): new random ones on every
+        # build would show every cell as changed in git.
+        cell.id = f"cell-{number:03d}"
         if cell.cell_type == "markdown":
             cell.source = embed(callouts(cell.source))
         else:
