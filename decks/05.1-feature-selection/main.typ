@@ -220,15 +220,15 @@ sizes.]
     (
       ([All 17 columns], [82.7%]),
       ([Best $k$ columns, tuned (nested)], [82.2%]),
-      ([Adding 50 columns of random noise], [78.2%]),
-      ([Same, keeping the best 10], [*82.8%*]),
+      ([Adding 50 columns of random noise], [78.9%]),
+      ([Same, keeping the best 10], [81.3%]),
     ),
   ),
   [
     - On the real data, *little to gain*: only a few columns are useless,
       and KNN copes
-    - Add 50 useless columns and KNN *drops* 4.5 points; a filter in the
-      pipeline brings it *back*
+    - Add 50 useless columns and KNN *drops* almost 4 points; a filter in
+      the pipeline brings most of it *back*
     - Selection pays off when there are *many* attributes and many of them
       are irrelevant (texts, genes, sensors)
   ],
@@ -357,8 +357,8 @@ model = Pipeline([("prep", prep),                       # as in topic 03.2
                   ("knn", KNeighborsClassifier(15))])
 search = GridSearchCV(model, {"select__k": [3, 5, 8, 10, 13, 17]},
                       cv=KFold(n_splits=3, shuffle=True, random_state=42))
-outer = cross_val_score(search, gym, y, cv=cv)          # nested
-search.fit(gym, y)
+outer = cross_val_score(search, members, y, cv=cv)      # nested
+search.fit(members, y)
 print(f"{outer.mean():.3f}", search.best_params_)
 print(search.best_estimator_[:2].get_feature_names_out())
 ```

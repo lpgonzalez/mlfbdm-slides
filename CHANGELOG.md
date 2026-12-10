@@ -56,6 +56,12 @@ versión de clase y en handout.
   en `decks/course.typ`): la búsqueda de hiperparámetros envuelve el
   pipeline entero y la evaluación externa envuelve la búsqueda. El
   cuaderno 03.2 lo muestra como imagen y como receta de código.
+- Cuaderno 05.1 (selección de atributos): por qué molestan las columnas
+  inútiles y la maldición de la dimensionalidad, filtros (F e información
+  mutua, a mano y con scikit-learn), el número de atributos como
+  hiperparámetro del pipeline, redundancia e interacción, y selección
+  hacia delante a mano y con `SequentialFeatureSelector`, con estimación
+  anidada.
 - Presentación 06, clustering, tema nuevo: aprender sin variable
   objetivo, k-means paso a paso, elegir k (codo y silueta), leer e
   interpretar los grupos, sus límites, clustering jerárquico y DBSCAN.
@@ -121,6 +127,9 @@ versión de clase y en handout.
 
 ### Cambiado
 
+- 05.1: el experimento de las 50 columnas de ruido da 78,9% y 81,3% (decía
+  78,2% y 82,8%, que no se podían reproducir), en la transparencia y el
+  guion.
 - 03.2: codificación entera alfabética 178 € (decía 179 €) y distancia con
   one-hot 168 € (decía 162 €), ahora con un único preprocesado. El código
   de las transparencias pasa a los pipelines solo los atributos.
