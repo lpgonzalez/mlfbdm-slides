@@ -1,0 +1,131 @@
+{
+  "topic": "05.1",
+  "numbers": [
+    {
+      "id": "score_days_since_last_visit",
+      "shown": "[`days_since_last_visit`], [134.4], [0.048]",
+      "format": "[`days_since_last_visit`], [{0[0]:.1f}], [{0[1]:.3f}]",
+      "how": "F-score (f_classif) and mutual information (mutual_info_classif, random_state=42) of column days_since_last_visit, after the preprocessing of 03.2 on all members."
+    },
+    {
+      "id": "score_complaints_3m",
+      "shown": "[`complaints_3m`], [81.3], [0.025]",
+      "format": "[`complaints_3m`], [{0[0]:.1f}], [{0[1]:.3f}]",
+      "how": "F-score (f_classif) and mutual information (mutual_info_classif, random_state=42) of column complaints_3m, after the preprocessing of 03.2 on all members."
+    },
+    {
+      "id": "score_visits_per_week",
+      "shown": "[`visits_per_week`], [76.1], [0.052]",
+      "format": "[`visits_per_week`], [{0[0]:.1f}], [{0[1]:.3f}]",
+      "how": "F-score (f_classif) and mutual information (mutual_info_classif, random_state=42) of column visits_per_week, after the preprocessing of 03.2 on all members."
+    },
+    {
+      "id": "score_contract_monthly",
+      "shown": "[`contract_monthly`], [68.0], [0.026]",
+      "format": "[`contract_monthly`], [{0[0]:.1f}], [{0[1]:.3f}]",
+      "how": "F-score (f_classif) and mutual information (mutual_info_classif, random_state=42) of column contract_monthly, after the preprocessing of 03.2 on all members."
+    },
+    {
+      "id": "score_monthly_fee",
+      "shown": "[`monthly_fee`], [64.8], [0.033]",
+      "format": "[`monthly_fee`], [{0[0]:.1f}], [{0[1]:.3f}]",
+      "how": "F-score (f_classif) and mutual information (mutual_info_classif, random_state=42) of column monthly_fee, after the preprocessing of 03.2 on all members."
+    },
+    {
+      "id": "score_tenure_months",
+      "shown": "[`tenure_months`], [25.4], [0.010]",
+      "format": "[`tenure_months`], [{0[0]:.1f}], [{0[1]:.3f}]",
+      "how": "F-score (f_classif) and mutual information (mutual_info_classif, random_state=42) of column tenure_months, after the preprocessing of 03.2 on all members."
+    },
+    {
+      "id": "score_signup_weekday_Mon",
+      "shown": "[`signup_weekday_Mon`], [6.7], [0.002]",
+      "format": "[`signup_weekday_Mon`], [{0[0]:.1f}], [{0[1]:.3f}]",
+      "how": "F-score (f_classif) and mutual information (mutual_info_classif, random_state=42) of column signup_weekday_Mon, after the preprocessing of 03.2 on all members."
+    },
+    {
+      "id": "score_age",
+      "shown": "[`age`], [0.5], [0.000]",
+      "format": "[`age`], [{0[0]:.1f}], [{0[1]:.3f}]",
+      "how": "F-score (f_classif) and mutual information (mutual_info_classif, random_state=42) of column age, after the preprocessing of 03.2 on all members."
+    },
+    {
+      "id": "mi_thursday",
+      "shown": "0.035, more than",
+      "format": "{:.3f}, more than",
+      "how": "Mutual information of signup_weekday_Thu."
+    },
+    {
+      "id": "all_columns",
+      "shown": "[All 17 columns], [82.7%]",
+      "format": "[All 17 columns], [{:.1%}]",
+      "how": "Pipeline of 03.2 + KNN k = 15, 5-fold cv."
+    },
+    {
+      "id": "nested_k",
+      "shown": "[Best $k$ columns, tuned (nested)], [82.2%]",
+      "format": "[Best $k$ columns, tuned (nested)], [{:.1%}]",
+      "how": "SelectKBest(f_classif) between prep and KNN; GridSearchCV over k = 3, 5, 8, 10, 13, 17 (inner_cv) inside the 5-fold cv."
+    },
+    {
+      "id": "nested_print",
+      "shown": "0.822 {'select__k': 8}",
+      "format": "{0[0]:.3f} {{'select__k': {0[1]}}}",
+      "how": "Printed estimate and the k chosen on all the members."
+    },
+    {
+      "id": "with_noise",
+      "shown": "[Adding 50 columns of random noise], [78.9%]",
+      "format": "[Adding 50 columns of random noise], [{:.1%}]",
+      "how": "50 noise columns (course.json noise) added as numeric attributes; pipeline + KNN k = 15."
+    },
+    {
+      "id": "noise_best10",
+      "shown": "[Same, keeping the best 10], [81.3%]",
+      "format": "[Same, keeping the best 10], [{:.1%}]",
+      "how": "The same with SelectKBest(f_classif, k=10) in the pipeline."
+    },
+    {
+      "id": "fee_by_contract",
+      "shown": "(49 € against\n      37 €",
+      "format": "({0[0]:.0f} € against\n      {0[1]:.0f} €",
+      "how": "Average monthly fee of monthly and annual members."
+    },
+    {
+      "id": "forward_1",
+      "shown": "[`days_since_last_visit`], [79.6%]",
+      "format": "[`{0[0]}`], [{0[1]:.1%}]",
+      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), KNN k = 15 with the 5-fold cv: step 1."
+    },
+    {
+      "id": "forward_2",
+      "shown": "[`complaints_3m`], [81.1%]",
+      "format": "[`{0[0]}`], [{0[1]:.1%}]",
+      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), KNN k = 15 with the 5-fold cv: step 2."
+    },
+    {
+      "id": "forward_3",
+      "shown": "[`contract`], [81.1%]",
+      "format": "[`{0[0]}`], [{0[1]:.1%}]",
+      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), KNN k = 15 with the 5-fold cv: step 3."
+    },
+    {
+      "id": "forward_4",
+      "shown": "[`tenure_months`], [*83.5%*]",
+      "format": "[`{0[0]}`], [*{0[1]:.1%}*]",
+      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), KNN k = 15 with the 5-fold cv: step 4."
+    },
+    {
+      "id": "forward_5",
+      "shown": "[`visits_per_week`], [83.4%]",
+      "format": "[`{0[0]}`], [{0[1]:.1%}]",
+      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), KNN k = 15 with the 5-fold cv: step 5."
+    },
+    {
+      "id": "forward_9",
+      "shown": "[`monthly_fee`], [82.7%]",
+      "format": "[`{0[0]}`], [{0[1]:.1%}]",
+      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), KNN k = 15 with the 5-fold cv: step 9."
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "topic": "05.3",
+  "numbers": [
+    {
+      "id": "rare_share",
+      "shown": "only 40 who cancel (4.9%)",
+      "format": "only 40 who cancel ({:.1%})",
+      "how": "The rare version (course.json rare): share of cancellations."
+    },
+    {
+      "id": "rare_trivial",
+      "shown": "95.1%",
+      "format": "{:.1%}",
+      "in_deck": "big-number([95.1%], [always",
+      "how": "Rare version, 70/30 stratified split (seed 42): share of stayers in the test, the accuracy of always 'stays'."
+    },
+    {
+      "id": "rare_knn",
+      "shown": "95.1%",
+      "format": "{:.1%}",
+      "in_deck": "big-number([95.1%], [KNN",
+      "how": "Pipeline of 03.2 + KNN k = 15 on that split."
+    },
+    {
+      "id": "kfold_count_1",
+      "shown": "5",
+      "format": "{}",
+      "in_deck": "[`KFold`], [5], [9], [10], [6], [10]",
+      "how": "Rare version, KFold(5, shuffle, 42): cancellations in test fold 1."
+    },
+    {
+      "id": "kfold_count_2",
+      "shown": "9",
+      "format": "{}",
+      "in_deck": "[`KFold`], [5], [9], [10], [6], [10]",
+      "how": "Rare version, KFold(5, shuffle, 42): cancellations in test fold 2."
+    },
+    {
+      "id": "kfold_count_3",
+      "shown": "10",
+      "format": "{}",
+      "in_deck": "[`KFold`], [5], [9], [10], [6], [10]",
+      "how": "Rare version, KFold(5, shuffle, 42): cancellations in test fold 3."
+    },
+    {
+      "id": "kfold_count_4",
+      "shown": "6",
+      "format": "{}",
+      "in_deck": "[`KFold`], [5], [9], [10], [6], [10]",
+      "how": "Rare version, KFold(5, shuffle, 42): cancellations in test fold 4."
+    },
+    {
+      "id": "kfold_count_5",
+      "shown": "10",
+      "format": "{}",
+      "in_deck": "[`KFold`], [5], [9], [10], [6], [10]",
+      "how": "Rare version, KFold(5, shuffle, 42): cancellations in test fold 5."
+    },
+    {
+      "id": "recall",
+      "shown": "21/69 = *0.30*",
+      "format": "{0[0]}/{0[1]} = *{0[2]:.2f}*",
+      "how": "Real gym, 70/30 stratified split (seed 42), pipeline + KNN k = 15: TP/(TP+FN)."
+    },
+    {
+      "id": "specificity",
+      "shown": "222/231 = *0.96*",
+      "format": "{0[0]}/{0[1]} = *{0[2]:.2f}*",
+      "how": "TN/(TN+FP)."
+    },
+    {
+      "id": "precision",
+      "shown": "21/30 = *0.70*",
+      "format": "{0[0]}/{0[1]} = *{0[2]:.2f}*",
+      "how": "TP/(TP+FP)."
+    },
+    {
+      "id": "bac_f1",
+      "shown": "BAC *0.633*, $F_1$ *0.42*",
+      "format": "BAC *{0[0]:.3f}*, $F_1$ *{0[1]:.2f}*",
+      "how": "Balanced accuracy and F1 (positive class 'yes')."
+    },
+    {
+      "id": "report_no",
+      "shown": "          no       0.82      0.96      0.89       231",
+      "format": "{}",
+      "how": "Line 'no' of classification_report."
+    },
+    {
+      "id": "report_yes",
+      "shown": "         yes       0.70      0.30      0.42        69",
+      "format": "{}",
+      "how": "Line 'yes' of classification_report."
+    },
+    {
+      "id": "member_C0176",
+      "shown": "[11 of 15], [0.73]",
+      "format": "[{0[0]} of 15], [{0[1]:.2f}]",
+      "how": "Probability of cancelling of member C0176 (test of the 70/30 split)."
+    },
+    {
+      "id": "member_C0419",
+      "shown": "[6 of 15], [0.40]",
+      "format": "[{0[0]} of 15], [{0[1]:.2f}]",
+      "how": "Member C0419."
+    },
+    {
+      "id": "member_C0607",
+      "shown": "[1 of 15], [0.07]",
+      "format": "[{0[0]} of 15], [{0[1]:.2f}]",
+      "how": "Member C0607."
+    },
+    {
+      "id": "threshold_0.5",
+      "shown": "[0.5], [0.47], [0.93], [0.700]",
+      "format": "[{0[0]}], [{0[1]:.2f}], [{0[2]:.2f}], [{0[3]:.3f}]",
+      "how": "Logistic regression on every member, probabilities from cross_val_predict with StratifiedKFold(5, shuffle, 42): TPR, TNR and BAC at threshold 0.5."
+    },
+    {
+      "id": "threshold_0.2",
+      "shown": "[0.2], [0.82], [0.75], [*0.784*]",
+      "format": "[{0[0]}], [{0[1]:.2f}], [{0[2]:.2f}], [*{0[3]:.3f}*]",
+      "how": "The same at 0.2."
+    },
+    {
+      "id": "auc",
+      "shown": "Logistic regression: *0.87*",
+      "format": "Logistic regression: *{:.2f}*",
+      "how": "AUC of those probabilities."
+    },
+    {
+      "id": "rare_auc",
+      "shown": "big-number([0.87], [AUC])",
+      "format": "big-number([{:.2f}], [AUC])",
+      "how": "Rare version, logistic regression with class_weight='balanced', repeated_cv: AUC."
+    },
+    {
+      "id": "rare_recall",
+      "shown": "big-number([0.71]",
+      "format": "big-number([{:.2f}]",
+      "how": "Same: recall."
+    },
+    {
+      "id": "rare_precision",
+      "shown": "big-number([0.17]",
+      "format": "big-number([{:.2f}]",
+      "how": "Same: precision."
+    },
+    {
+      "id": "tuned",
+      "shown": "0.21 0.824",
+      "format": "{0[0]:.2f} {0[1]:.3f}",
+      "how": "Real gym: TunedThresholdClassifierCV of the logistic regression (balanced accuracy, cv=5) on the 70%: threshold and test BAC."
+    },
+    {
+      "id": "untuned",
+      "shown": "from 0.739",
+      "format": "from {:.3f}",
+      "how": "Test BAC with the threshold at 0.5."
+    },
+    {
+      "id": "weights_gym",
+      "shown": "stays 0.65, cancels *2.18*",
+      "format": "stays {0[0]:.2f}, cancels *{0[1]:.2f}*",
+      "how": "compute_class_weight('balanced') on the real gym."
+    },
+    {
+      "id": "weights_rare",
+      "shown": "0.53 and *10.14*",
+      "format": "{0[0]:.2f} and *{0[1]:.2f}*",
+      "how": "On the rare version."
+    },
+    {
+      "id": "impossible",
+      "shown": "*90%*",
+      "format": "*{:.0%}*",
+      "how": "SMOTE(random_state=42) on the preprocessed rare version: share of synthetic rows with a one-hot value that is not 0 or 1."
+    },
+    {
+      "id": "smote_vs_smotenc",
+      "shown": "KNN with SMOTE, 0.736 of\nbalanced accuracy; with `SMOTENC`, 0.707",
+      "format": "KNN with SMOTE, {0[0]:.3f} of\nbalanced accuracy; with `SMOTENC`, {0[1]:.3f}",
+      "how": "KNN k = 15 with SMOTE after the preprocessing, or with SMOTENC on the raw columns (age imputed) before scaling and one-hot; repeated_cv, balanced accuracy."
+    },
+    {
+      "id": "table_Nothing",
+      "shown": "[Nothing], [0.576], [0.505], [0.545]",
+      "format": "[Nothing], [{0[0]:.3f}], [{0[1]:.3f}], [{0[2]:.3f}]",
+      "how": "Rare version, repeated_cv, balanced accuracy: logistic regression, KNN k = 15, random forest (200 trees, seed 42), strategy 'Nothing' as in the notebook."
+    },
+    {
+      "id": "table_Class weights",
+      "shown": "[Class weights], [0.766], [no option], [0.542]",
+      "format": "[Class weights], [{0[0]:.3f}], [no option], [{0[2]:.3f}]",
+      "how": "Rare version, repeated_cv, balanced accuracy: logistic regression, KNN k = 15, random forest (200 trees, seed 42), strategy 'Class weights' as in the notebook."
+    },
+    {
+      "id": "table_Undersampling",
+      "shown": "[Undersampling], [0.770], [0.744], [0.722]",
+      "format": "[Undersampling], [{0[0]:.3f}], [{0[1]:.3f}], [{0[2]:.3f}]",
+      "how": "Rare version, repeated_cv, balanced accuracy: logistic regression, KNN k = 15, random forest (200 trees, seed 42), strategy 'Undersampling' as in the notebook."
+    },
+    {
+      "id": "table_Oversampling",
+      "shown": "[Oversampling], [0.765], [0.724], [0.530]",
+      "format": "[Oversampling], [{0[0]:.3f}], [{0[1]:.3f}], [{0[2]:.3f}]",
+      "how": "Rare version, repeated_cv, balanced accuracy: logistic regression, KNN k = 15, random forest (200 trees, seed 42), strategy 'Oversampling' as in the notebook."
+    },
+    {
+      "id": "table_SMOTE",
+      "shown": "[SMOTE], [0.759], [0.736], [0.537]",
+      "format": "[SMOTE], [{0[0]:.3f}], [{0[1]:.3f}], [{0[2]:.3f}]",
+      "how": "Rare version, repeated_cv, balanced accuracy: logistic regression, KNN k = 15, random forest (200 trees, seed 42), strategy 'SMOTE' as in the notebook."
+    },
+    {
+      "id": "table_Threshold (tuned)",
+      "shown": "[Threshold (tuned)], [*0.783*], [*0.777*], [*0.734*]",
+      "format": "[Threshold (tuned)], [*{0[0]:.3f}*], [*{0[1]:.3f}*], [*{0[2]:.3f}*]",
+      "how": "Rare version, repeated_cv, balanced accuracy: logistic regression, KNN k = 15, random forest (200 trees, seed 42), strategy 'Threshold (tuned)' as in the notebook."
+    },
+    {
+      "id": "auc_range",
+      "shown": "AUC between 0.86 and 0.87",
+      "format": "AUC between {0[0]:.2f} and {0[1]:.2f}",
+      "how": "Rare version: AUC of the logistic regression with each strategy except the threshold (lowest and highest)."
+    },
+    {
+      "id": "real_gym_lr",
+      "shown": "goes from 0.708",
+      "format": "goes from {:.3f}",
+      "how": "Real gym, logistic regression with nothing, repeated_cv, balanced accuracy."
+    }
+  ]
+}

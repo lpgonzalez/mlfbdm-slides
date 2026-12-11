@@ -17,6 +17,13 @@ versión de clase y en handout.
 
 ### Añadido
 
+- Comprobación de las cifras de las transparencias (`checks/` y
+  `python build.py numbers`): `course.json` recoge la configuración común
+  (semilla, particiones, columnas y cómo se construyen los datos
+  derivados), y cada presentación con cuaderno tiene un JSON con sus
+  cifras y un script que las recalcula. Comprueba que el cálculo da lo que
+  dice el JSON y que el JSON dice lo que pone la transparencia. Cubre 241
+  cifras de 02.1, 02.2, 02.3, 03.1, 03.2, 05.1 y 05.3.
 - Cuadernos de apoyo (`notebooks/`), uno por tema, con el mismo número y
   título que sus transparencias. Primero, el 02.1 (KNN): iris para empezar,
   análisis exploratorio de Overfit Gym, KNN, escalado, elección de k con el

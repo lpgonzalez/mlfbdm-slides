@@ -12,6 +12,9 @@ Usage:
                                    build the notebooks (notebooks/*.py to .ipynb),
                                    and with --run also execute them
     python build.py check          look for characters we do not want in sources
+    python build.py numbers [NAME ...]
+                                   recalculate the numbers of the slides and check
+                                   them against checks/NAME.json and the deck
     python build.py release X.Y.Z  build everything and prepare release vX.Y.Z
     python build.py release X.Y.Z --publish
                                    ...and also tag it and publish it on GitHub
@@ -174,6 +177,14 @@ def build_notebooks(name: str | None, execute: bool) -> None:
         if execute:
             _build.run(out)
             print("    ran without errors")
+
+
+def check_numbers(names: list[str]) -> None:
+    """Recalculate the numbers of the slides (see checks/README.md)."""
+    sys.path.insert(0, str(ROOT / "checks"))
+    import run  # noqa: PLC0415  (needs the libraries of requirements.txt)
+
+    run.main(names)
 
 
 def text_files() -> list[Path]:
@@ -351,6 +362,8 @@ def main(argv: list[str]) -> None:
             build_notebooks(names[0] if names else None, "--run" in rest)
         case ["check"]:
             check()
+        case ["numbers", *names]:
+            check_numbers(names)
         case ["release", version]:
             release(version, publish=False)
         case ["release", version, "--publish"]:

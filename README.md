@@ -89,6 +89,7 @@ python build.py datasets                   # regenera los conjuntos de datos
 python build.py figures                    # regenera las figuras
 python build.py all                        # datos, figuras y todas las presentaciones
 python build.py check                      # revisa caracteres no deseados
+python build.py numbers                    # recalcula las cifras de las transparencias
 python build.py release 0.2.0              # prepara una versión (ver Versiones)
 ```
 
@@ -105,6 +106,11 @@ rayas largas, semirrayas, flechas ni puntos suspensivos de un solo
 carácter. Son caracteres que no se escriben directamente con el teclado y
 suelen llegar al copiar y pegar texto de otras fuentes; en las fórmulas se
 escriben con la sintaxis de Typst (`$->$`, `$<=$`).
+
+La orden `numbers` recalcula las cifras de las transparencias que salen de
+los datos del curso (tasas de acierto, errores, tablas de resultados) y
+comprueba que coinciden con lo que dicen las presentaciones. Se explica en
+`checks/README.md`.
 
 Para presentar con notas del ponente, conviene abrir `NOMBRE.pdf` con
 [pdfpc](https://pdfpc.github.io), un visor de presentaciones PDF con
@@ -160,6 +166,10 @@ contenido de MLFBDM.
   - `out/*.svg`: el resultado, en SVG, que es lo que incluyen las
     diapositivas.
   - `uc3m.mplstyle`: estilo de Matplotlib coherente con el tema.
+- `notebooks/`: los cuadernos de apoyo, uno por tema (ver su README).
+- `checks/`: la comprobación de las cifras de las transparencias:
+  `course.json` con la configuración común, y un JSON y un script por
+  presentación (ver su README).
 - `assets/people/`: fotos de los profesores para la diapositiva de cierre.
 - `references/mlfbdm.bib`: bibliografía común a todas las presentaciones.
 - `fonts/`: Source Sans 3 y JetBrains Mono, más Futura Std si se añade a

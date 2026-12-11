@@ -55,3 +55,8 @@ SPDX-License-Identifier = "CC-BY-SA-3.0"
 path = "notebooks/images/iris-virginica.jpg"
 SPDX-FileCopyrightText = "Frank Mayfield (Wikimedia Commons, Iris_virginica.jpg)"
 SPDX-License-Identifier = "CC-BY-SA-2.0"
+
+[[annotations]]
+path = "checks/*.json"
+SPDX-FileCopyrightText = "2026 Lisardo Prieto González"
+SPDX-License-Identifier = "MIT"

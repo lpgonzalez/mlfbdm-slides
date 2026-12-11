@@ -1,0 +1,349 @@
+{
+  "topic": "03.1",
+  "numbers": [
+    {
+      "id": "valid_k1",
+      "shown": "76.0%",
+      "format": "{:.1%}",
+      "in_deck": "[Validation], [76.0%], [*81.5%*], [81.0%], [79.5%], [79.5%]",
+      "how": "Three partitions (test 20%, then a quarter of the rest for validation, stratified, seed 42); KNN k = 1 trained on the 600, scored on the 200 of validation."
+    },
+    {
+      "id": "valid_k5",
+      "shown": "81.5%",
+      "format": "{:.1%}",
+      "in_deck": "[Validation], [76.0%], [*81.5%*], [81.0%], [79.5%], [79.5%]",
+      "how": "Three partitions (test 20%, then a quarter of the rest for validation, stratified, seed 42); KNN k = 5 trained on the 600, scored on the 200 of validation."
+    },
+    {
+      "id": "valid_k15",
+      "shown": "81.0%",
+      "format": "{:.1%}",
+      "in_deck": "[Validation], [76.0%], [*81.5%*], [81.0%], [79.5%], [79.5%]",
+      "how": "Three partitions (test 20%, then a quarter of the rest for validation, stratified, seed 42); KNN k = 15 trained on the 600, scored on the 200 of validation."
+    },
+    {
+      "id": "valid_k31",
+      "shown": "79.5%",
+      "format": "{:.1%}",
+      "in_deck": "[Validation], [76.0%], [*81.5%*], [81.0%], [79.5%], [79.5%]",
+      "how": "Three partitions (test 20%, then a quarter of the rest for validation, stratified, seed 42); KNN k = 31 trained on the 600, scored on the 200 of validation."
+    },
+    {
+      "id": "valid_k61",
+      "shown": "79.5%",
+      "format": "{:.1%}",
+      "in_deck": "[Validation], [76.0%], [*81.5%*], [81.0%], [79.5%], [79.5%]",
+      "how": "Three partitions (test 20%, then a quarter of the rest for validation, stratified, seed 42); KNN k = 61 trained on the 600, scored on the 200 of validation."
+    },
+    {
+      "id": "valid_test",
+      "shown": "79.0%",
+      "format": "{:.1%}",
+      "how": "Best k on validation (5), retrained on the 800, scored on the 200 of the test."
+    },
+    {
+      "id": "inner_k1_fold1",
+      "shown": "71.2%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 1], [71.2%], [78.7%], [77.2%], [78.3%], [75.7%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 1, fold 1."
+    },
+    {
+      "id": "inner_k1_fold2",
+      "shown": "76.0%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 2], [76.0%], [79.0%], [82.0%], [82.0%], [79.8%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 1, fold 2."
+    },
+    {
+      "id": "inner_k1_fold3",
+      "shown": "74.1%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 3], [74.1%], [78.6%], [83.1%], [85.0%], [82.0%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 1, fold 3."
+    },
+    {
+      "id": "inner_k1_mean",
+      "shown": "73.8%",
+      "format": "{:.1%}",
+      "how": "Average of the three folds, k = 1."
+    },
+    {
+      "id": "inner_k5_fold1",
+      "shown": "78.7%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 1], [71.2%], [78.7%], [77.2%], [78.3%], [75.7%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 5, fold 1."
+    },
+    {
+      "id": "inner_k5_fold2",
+      "shown": "79.0%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 2], [76.0%], [79.0%], [82.0%], [82.0%], [79.8%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 5, fold 2."
+    },
+    {
+      "id": "inner_k5_fold3",
+      "shown": "78.6%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 3], [74.1%], [78.6%], [83.1%], [85.0%], [82.0%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 5, fold 3."
+    },
+    {
+      "id": "inner_k5_mean",
+      "shown": "78.7%",
+      "format": "{:.1%}",
+      "how": "Average of the three folds, k = 5."
+    },
+    {
+      "id": "inner_k15_fold1",
+      "shown": "77.2%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 1], [71.2%], [78.7%], [77.2%], [78.3%], [75.7%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 15, fold 1."
+    },
+    {
+      "id": "inner_k15_fold2",
+      "shown": "82.0%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 2], [76.0%], [79.0%], [82.0%], [82.0%], [79.8%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 15, fold 2."
+    },
+    {
+      "id": "inner_k15_fold3",
+      "shown": "83.1%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 3], [74.1%], [78.6%], [83.1%], [85.0%], [82.0%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 15, fold 3."
+    },
+    {
+      "id": "inner_k15_mean",
+      "shown": "80.8%",
+      "format": "{:.1%}",
+      "how": "Average of the three folds, k = 15."
+    },
+    {
+      "id": "inner_k31_fold1",
+      "shown": "78.3%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 1], [71.2%], [78.7%], [77.2%], [78.3%], [75.7%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 31, fold 1."
+    },
+    {
+      "id": "inner_k31_fold2",
+      "shown": "82.0%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 2], [76.0%], [79.0%], [82.0%], [82.0%], [79.8%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 31, fold 2."
+    },
+    {
+      "id": "inner_k31_fold3",
+      "shown": "85.0%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 3], [74.1%], [78.6%], [83.1%], [85.0%], [82.0%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 31, fold 3."
+    },
+    {
+      "id": "inner_k31_mean",
+      "shown": "81.8%",
+      "format": "{:.1%}",
+      "how": "Average of the three folds, k = 31."
+    },
+    {
+      "id": "inner_k61_fold1",
+      "shown": "75.7%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 1], [71.2%], [78.7%], [77.2%], [78.3%], [75.7%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 61, fold 1."
+    },
+    {
+      "id": "inner_k61_fold2",
+      "shown": "79.8%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 2], [76.0%], [79.0%], [82.0%], [82.0%], [79.8%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 61, fold 2."
+    },
+    {
+      "id": "inner_k61_fold3",
+      "shown": "82.0%",
+      "format": "{:.1%}",
+      "in_deck": "[Fold 3], [74.1%], [78.6%], [83.1%], [85.0%], [82.0%]",
+      "how": "Inner 3-fold CV (course.json inner_cv) on the 800 of training + validation: KNN k = 61, fold 3."
+    },
+    {
+      "id": "inner_k61_mean",
+      "shown": "79.1%",
+      "format": "{:.1%}",
+      "how": "Average of the three folds, k = 61."
+    },
+    {
+      "id": "inner_test",
+      "shown": "80.5%",
+      "format": "{:.1%}",
+      "how": "Best k by the inner average (31), retrained on the 800, scored on the test."
+    },
+    {
+      "id": "grid_inner",
+      "shown": "{'kneighborsclassifier__n_neighbors': 31} 0.800",
+      "format": "{{'kneighborsclassifier__n_neighbors': {0[0]}}} {0[1]:.3f}",
+      "how": "GridSearchCV over k in [1, 5, 15, 31, 61] with inner_cv, trained on a stratified two thirds (test_size=1/3, seed 42): best_params_ and best_score_."
+    },
+    {
+      "id": "grid_test",
+      "shown": "0.814",
+      "format": "{:.3f}",
+      "in_deck": "Test: 0.814",
+      "how": "The same search scored on the remaining third."
+    },
+    {
+      "id": "nested_folds",
+      "shown": "[0.79  0.825 0.805 0.835 0.815]",
+      "format": "[{0[0]:.2f}  {0[1]:.3f} {0[2]:.3f} {0[3]:.3f} {0[4]:.3f}]",
+      "how": "Nested CV: GridSearchCV over k = 1, 3, ..., 99 with inner_cv, inside the 5-fold cv. Printed as numpy prints the rounded scores."
+    },
+    {
+      "id": "nested",
+      "shown": "81.4%",
+      "format": "{:.1%}",
+      "how": "Mean of the nested scores."
+    },
+    {
+      "id": "final_k",
+      "shown": "21",
+      "format": "{}",
+      "in_deck": "'kneighborsclassifier__n_neighbors': 21}",
+      "how": "k chosen by the search run on all the members."
+    },
+    {
+      "id": "shortcut",
+      "shown": "81.9%",
+      "format": "{:.1%}",
+      "how": "Best mean of the 50 values of k, each scored with the same 5 folds."
+    },
+    {
+      "id": "grid_leaf1_depth2",
+      "shown": "259",
+      "format": "{:.0f}",
+      "in_deck": "[1], [259], [174], [149], [154]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 1, max_depth 2, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf1_depth4",
+      "shown": "174",
+      "format": "{:.0f}",
+      "in_deck": "[1], [259], [174], [149], [154]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 1, max_depth 4, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf1_depth6",
+      "shown": "149",
+      "format": "{:.0f}",
+      "in_deck": "[1], [259], [174], [149], [154]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 1, max_depth 6, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf1_depth8",
+      "shown": "154",
+      "format": "{:.0f}",
+      "in_deck": "[1], [259], [174], [149], [154]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 1, max_depth 8, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf5_depth2",
+      "shown": "259",
+      "format": "{:.0f}",
+      "in_deck": "[5], [259], [174], [148], [*146*]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 5, max_depth 2, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf5_depth4",
+      "shown": "174",
+      "format": "{:.0f}",
+      "in_deck": "[5], [259], [174], [148], [*146*]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 5, max_depth 4, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf5_depth6",
+      "shown": "148",
+      "format": "{:.0f}",
+      "in_deck": "[5], [259], [174], [148], [*146*]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 5, max_depth 6, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf5_depth8",
+      "shown": "146",
+      "format": "{:.0f}",
+      "in_deck": "[5], [259], [174], [148], [*146*]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 5, max_depth 8, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf10_depth2",
+      "shown": "259",
+      "format": "{:.0f}",
+      "in_deck": "[10], [259], [176], [147], [149]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 10, max_depth 2, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf10_depth4",
+      "shown": "176",
+      "format": "{:.0f}",
+      "in_deck": "[10], [259], [176], [147], [149]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 10, max_depth 4, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf10_depth6",
+      "shown": "147",
+      "format": "{:.0f}",
+      "in_deck": "[10], [259], [176], [147], [149]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 10, max_depth 6, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf10_depth8",
+      "shown": "149",
+      "format": "{:.0f}",
+      "in_deck": "[10], [259], [176], [147], [149]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 10, max_depth 8, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf20_depth2",
+      "shown": "259",
+      "format": "{:.0f}",
+      "in_deck": "[20], [259], [175], [155], [155]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 20, max_depth 2, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf20_depth4",
+      "shown": "175",
+      "format": "{:.0f}",
+      "in_deck": "[20], [259], [175], [155], [155]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 20, max_depth 4, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf20_depth6",
+      "shown": "155",
+      "format": "{:.0f}",
+      "in_deck": "[20], [259], [175], [155], [155]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 20, max_depth 6, MAE with the 5-fold cv."
+    },
+    {
+      "id": "grid_leaf20_depth8",
+      "shown": "155",
+      "format": "{:.0f}",
+      "in_deck": "[20], [259], [175], [155], [155]",
+      "how": "Gradient Falls, five numeric attributes + lift: GridSearchCV of DecisionTreeRegressor, min_samples_leaf 20, max_depth 8, MAE with the 5-fold cv."
+    },
+    {
+      "id": "random",
+      "shown": "MAE 136",
+      "format": "MAE {:.0f}",
+      "how": "RandomizedSearchCV, 20 tries: max_depth randint(2, 16), min_samples_leaf randint(1, 31), criterion squared or absolute error; random_state=42."
+    },
+    {
+      "id": "optuna",
+      "shown": "MAE 139",
+      "format": "MAE {:.0f}",
+      "how": "Optuna TPESampler(seed=42), 20 trials, the same space. Depends on the Optuna version (requirements.txt)."
+    }
+  ]
+}

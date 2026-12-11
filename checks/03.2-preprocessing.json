@@ -1,0 +1,311 @@
+{
+  "topic": "03.2",
+  "numbers": [
+    {
+      "id": "standard_range",
+      "shown": "$-0.87$ to 8.89",
+      "format": "${0[0]:.2f}$ to {0[1]:.2f}",
+      "how": "StandardScaler on days_since_last_visit: lowest and highest value."
+    },
+    {
+      "id": "standard_negatives",
+      "shown": "66%",
+      "format": "{:.0%}",
+      "in_deck": "Yes, 66%",
+      "how": "Share of negative values after StandardScaler."
+    },
+    {
+      "id": "robust_range",
+      "shown": "$-0.60$ to 10.1",
+      "format": "${0[0]:.2f}$ to {0[1]:.1f}",
+      "how": "RobustScaler on days_since_last_visit."
+    },
+    {
+      "id": "robust_negatives",
+      "shown": "46%",
+      "format": "{:.0%}",
+      "in_deck": "Yes, 46%",
+      "how": "Share of negative values after RobustScaler."
+    },
+    {
+      "id": "minmax_middle",
+      "shown": "between 0.03 and 0.12",
+      "format": "between {0[0]:.2f} and {0[1]:.2f}",
+      "how": "MinMaxScaler: first and third quartiles (the middle half of the members)."
+    },
+    {
+      "id": "knn_minmax",
+      "shown": "min-max *79.7%*",
+      "format": "min-max *{:.1%}*",
+      "how": "MinMaxScaler + KNN k = 15, five numeric attributes, 5-fold cv."
+    },
+    {
+      "id": "knn_standard",
+      "shown": "standardisation *81.5%*",
+      "format": "standardisation *{:.1%}*",
+      "how": "StandardScaler + KNN k = 15."
+    },
+    {
+      "id": "knn_robust",
+      "shown": "robust *81.8%*",
+      "format": "robust *{:.1%}*",
+      "how": "RobustScaler + KNN k = 15."
+    },
+    {
+      "id": "delete_rows",
+      "shown": "79.9%",
+      "format": "{:.1%}",
+      "in_deck": "#big-number([79.9%]",
+      "how": "Members with an age only, the six numeric attributes, StandardScaler + KNN k = 15."
+    },
+    {
+      "id": "delete_rows_n",
+      "shown": "KNN, 948 members",
+      "format": "KNN, {} members",
+      "how": "How many members have an age."
+    },
+    {
+      "id": "mean_age",
+      "shown": "The mean (36.0 years)",
+      "format": "The mean ({:.1f} years)",
+      "how": "Mean age."
+    },
+    {
+      "id": "median_age",
+      "shown": "The median (36 years)",
+      "format": "The median ({:.0f} years)",
+      "how": "Median age."
+    },
+    {
+      "id": "impute_mean",
+      "shown": "81.0%",
+      "format": "{:.1%}",
+      "in_deck": "[The mean (36.0 years)], [81.0%]",
+      "how": "SimpleImputer(mean) + StandardScaler + KNN k = 15, six numeric attributes."
+    },
+    {
+      "id": "impute_median",
+      "shown": "81.1%",
+      "format": "{:.1%}",
+      "in_deck": "[The median (36 years)], [81.1%]",
+      "how": "SimpleImputer(median), the same."
+    },
+    {
+      "id": "impute_indicator",
+      "shown": "81.0%",
+      "format": "{:.1%}",
+      "in_deck": "[The median + \"was missing\"], [81.0%]",
+      "how": "SimpleImputer(median, add_indicator=True)."
+    },
+    {
+      "id": "impute_iterative",
+      "shown": "81.0%",
+      "format": "{:.1%}",
+      "in_deck": "[A model (multivariate)], [81.0%]",
+      "how": "IterativeImputer(random_state=42)."
+    },
+    {
+      "id": "size_error_median",
+      "shown": "19.4 m²",
+      "format": "{:.1f} m²",
+      "how": "Gradient Falls, size hidden where default_rng(42).random(800) < 0.2 (162 flats); columns: five numeric + lift. Average error of the median on the hidden ones."
+    },
+    {
+      "id": "size_error_model",
+      "shown": "12.5 m²",
+      "format": "{:.1f} m²",
+      "how": "The same with IterativeImputer(random_state=42)."
+    },
+    {
+      "id": "flat_F0050",
+      "shown": "[1], [46 m²], [76 m²], [35 m²]",
+      "format": "[{0[0]}], [{0[1]:.0f} m²], [{0[2]:.0f} m²], [{0[3]:.0f} m²]",
+      "how": "Flat F0050: rooms, true size, median, helper model."
+    },
+    {
+      "id": "flat_F0036",
+      "shown": "[4], [86 m²], [76 m²], [100 m²]",
+      "format": "[{0[0]}], [{0[1]:.0f} m²], [{0[2]:.0f} m²], [{0[3]:.0f} m²]",
+      "how": "Flat F0036."
+    },
+    {
+      "id": "flat_F0060",
+      "shown": "[5], [131 m²], [76 m²], [117 m²]",
+      "format": "[{0[0]}], [{0[1]:.0f} m²], [{0[2]:.0f} m²], [{0[3]:.0f} m²]",
+      "how": "Flat F0060."
+    },
+    {
+      "id": "flat_F0099",
+      "shown": "[6], [204 m²], [76 m²], [139 m²]",
+      "format": "[{0[0]}], [{0[1]:.0f} m²], [{0[2]:.0f} m²], [{0[3]:.0f} m²]",
+      "how": "Flat F0099."
+    },
+    {
+      "id": "rent_median",
+      "shown": "185 €",
+      "format": "{:.0f} €",
+      "in_deck": "185 € (median)",
+      "how": "Rent MAE: SimpleImputer(median) + StandardScaler + KNeighborsRegressor k = 10, on the data with the hidden sizes."
+    },
+    {
+      "id": "rent_model",
+      "shown": "182 €",
+      "format": "{:.0f} €",
+      "in_deck": "*182 €* (helper model)",
+      "how": "The same with IterativeImputer."
+    },
+    {
+      "id": "rent_true",
+      "shown": "159 €",
+      "format": "{:.0f} €",
+      "in_deck": "*182 €* (helper model), 159 €",
+      "how": "The same with the true sizes (no gaps)."
+    },
+    {
+      "id": "rounds_only",
+      "shown": "[17.7 m²], [*12.0 m²*]",
+      "format": "[{0[0]:.1f} m²], [*{0[1]:.1f} m²*]",
+      "how": "Rooms also hidden where the next default_rng(42).random(800) < 0.2: flats with only the size missing, median and IterativeImputer."
+    },
+    {
+      "id": "rounds_both",
+      "shown": "[25.5 m²], [24.5 m²]",
+      "format": "[{0[0]:.1f} m²], [{0[1]:.1f} m²]",
+      "how": "Flats with size and rooms missing."
+    },
+    {
+      "id": "overall_rent",
+      "shown": "1149 €",
+      "format": "{:.0f} €",
+      "how": "Average rent of the 800 flats."
+    },
+    {
+      "id": "old_town_mean",
+      "shown": "1636 €",
+      "format": "{:.0f} €",
+      "how": "Average rent in Old Town."
+    },
+    {
+      "id": "old_town_encoded",
+      "shown": "*1603 €*",
+      "format": "*{:.0f} €*",
+      "how": "Target encoding of Old Town with m = 10."
+    },
+    {
+      "id": "small_district",
+      "shown": "*1291 €*",
+      "format": "*{:.0f} €*",
+      "how": "Target encoding of a district with 2 flats at 2000 €, m = 10."
+    },
+    {
+      "id": "share_sigmoid",
+      "shown": "Sigmoid Hills] 0.25",
+      "format": "Sigmoid Hills] {:.2f}",
+      "how": "Share of flats in Sigmoid Hills."
+    },
+    {
+      "id": "share_bias",
+      "shown": "Bias Bay] 0.14",
+      "format": "Bias Bay] {:.2f}",
+      "how": "Share of flats in Bias Bay."
+    },
+    {
+      "id": "encoding_left_out",
+      "shown": "[Left out], [210 €]",
+      "format": "[Left out], [{:.0f} €]",
+      "how": "Rent MAE, KNeighborsRegressor k = 10, attributes size, rooms, floor, year_built, lift (no distance), district encoded inside a ColumnTransformer, then StandardScaler on everything."
+    },
+    {
+      "id": "encoding_alphabetical",
+      "shown": "[Integer, alphabetical], [178 €]",
+      "format": "[Integer, alphabetical], [{:.0f} €]",
+      "how": "District with OrdinalEncoder (alphabetical)."
+    },
+    {
+      "id": "encoding_appearance",
+      "shown": "[Integer, order of appearance], [172 €]",
+      "format": "[Integer, order of appearance], [{:.0f} €]",
+      "how": "District as an integer in order of appearance in the file."
+    },
+    {
+      "id": "encoding_onehot",
+      "shown": "[One-hot (5 columns)], [173 €]",
+      "format": "[One-hot (5 columns)], [{:.0f} €]",
+      "how": "District with OneHotEncoder."
+    },
+    {
+      "id": "encoding_target",
+      "shown": "[Target encoding], [*171 €*]",
+      "format": "[Target encoding], [*{:.0f} €*]",
+      "how": "District with TargetEncoder(continuous, cv=KFold(5, shuffle, 42))."
+    },
+    {
+      "id": "encoding_frequency",
+      "shown": "Gradient Falls]: 192 €",
+      "format": "Gradient Falls]: {:.0f} €",
+      "how": "District as its share of the training data."
+    },
+    {
+      "id": "distance_alone",
+      "shown": "(159 € without it",
+      "format": "({:.0f} € without it",
+      "how": "With distance_centre_km added, no district."
+    },
+    {
+      "id": "distance_onehot",
+      "shown": "168 € with one-hot",
+      "format": "{:.0f} € with one-hot",
+      "how": "With distance_centre_km and the one-hot district."
+    },
+    {
+      "id": "leak_scaling",
+      "shown": "scaling before splitting: 80.6%",
+      "format": "scaling before splitting: {:.1%}",
+      "how": "StandardScaler fitted on all members, then KNN k = 15 with 5-fold cv."
+    },
+    {
+      "id": "inside_scaling",
+      "shown": "inside the folds: 81.5%",
+      "format": "inside the folds: {:.1%}",
+      "how": "Scaling inside the pipeline."
+    },
+    {
+      "id": "first_pipeline",
+      "shown": "0.811",
+      "format": "{:.3f}",
+      "how": "SimpleImputer(median) + StandardScaler + KNN k = 15, six numeric attributes."
+    },
+    {
+      "id": "column_folds",
+      "shown": "[0.785 0.86  0.815 0.845 0.83 ]",
+      "format": "[{0[0]:.3f} {0[1]:.2f}  {0[2]:.3f} {0[3]:.3f} {0[4]:.2f} ]",
+      "how": "ColumnTransformer pipeline of 03.2 (prep in _common.py) + KNN k = 15 on every attribute: the five fold scores, printed by numpy."
+    },
+    {
+      "id": "column_mean",
+      "shown": "0.827",
+      "format": "{:.3f}",
+      "in_deck": "] 0.827",
+      "how": "Their mean."
+    },
+    {
+      "id": "tuned",
+      "shown": "0.821",
+      "format": "{:.3f}",
+      "in_deck": "0.821 {'knn__n_neighbors'",
+      "how": "Nested: GridSearchCV (scaler Standard or Robust, k 5/15/31/61, inner 3-fold) inside the 5-fold cv."
+    },
+    {
+      "id": "tuned_params",
+      "shown": "{'knn__n_neighbors': 15,\n           'prep__num__scale': RobustScaler()}",
+      "format": "{{'knn__n_neighbors': {0[0]},\n           'prep__num__scale': {0[1]}()}}",
+      "how": "Parameters chosen by the search on all the members."
+    },
+    {
+      "id": "new_member_proba",
+      "shown": "[[0.13 0.87]]",
+      "format": "[[{0[0]:.2f} {0[1]:.2f}]]",
+      "how": "The saved model, a new member with no age (C1001)."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "topic": "02.1",
+  "numbers": [
+    {"id": "trivial", "shown": "77.1%", "format": "{:.1%}", "how": "DummyClassifier (most frequent class), 5-fold CV of course.json, the five numeric attributes."},
+    {"id": "knn_raw", "shown": "78.9%", "format": "{:.1%}", "how": "KNN k = 15, no scaling, the five numeric attributes, 5-fold CV."},
+    {"id": "knn_scaled", "shown": "81.5%", "format": "{:.1%}", "how": "StandardScaler + KNN k = 15, the five numeric attributes, 5-fold CV."},
+    {"id": "new_member_proba", "shown": "[[0.13 0.87]]", "format": "[[{0[0]:.2f} {0[1]:.2f}]]", "how": "Code slide: StandardScaler + KNN k = 15 on four attributes (no monthly_fee), trained with all members; new member [3, 0.5, 40, 2]."}
+  ]
+}

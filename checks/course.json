@@ -1,0 +1,31 @@
+{
+  "_about": "Shared settings for checking the numbers of the slides (python build.py numbers). The notebooks use the same values, written out in their code.",
+  "seed": 42,
+  "cv": {"n_splits": 5, "shuffle": true, "random_state": 42},
+  "inner_cv": {"n_splits": 3, "shuffle": true, "random_state": 42},
+  "repeated_cv": {"n_splits": 5, "n_repeats": 5, "random_state": 42},
+  "churn": {
+    "target": "churn",
+    "positive": "yes",
+    "identifier": "customer_id",
+    "five": ["tenure_months", "monthly_fee", "visits_per_week", "days_since_last_visit", "complaints_3m"],
+    "numeric": ["age", "tenure_months", "monthly_fee", "visits_per_week", "days_since_last_visit", "complaints_3m"],
+    "categorical": ["contract", "payment", "signup_weekday"]
+  },
+  "rare": {
+    "_about": "The rare version of 05.3: every member who stays and some who cancel, chosen with DataFrame.sample. The table is then FILTERED, so the rows keep their original order (the order changes how the folds are shuffled).",
+    "cancellations": 40,
+    "random_state": 42
+  },
+  "rents": {
+    "target": "rent_eur",
+    "numeric": ["size_m2", "distance_centre_km", "rooms", "floor", "year_built"],
+    "lift": "has_lift",
+    "_about_lift": "has_lift (yes/no) becomes a 0/1 column 'lift' where a model needs numbers (trees, 03.1, 03.2)."
+  },
+  "noise": {
+    "_about": "Columns of random numbers (05.1): numpy default_rng(seed).standard_normal((rows, columns)), named noise_0, noise_1...",
+    "columns": 50,
+    "random_state": 42
+  }
+}
