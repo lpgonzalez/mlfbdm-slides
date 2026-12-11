@@ -17,6 +17,22 @@ versión de clase y en handout.
 
 ### Añadido
 
+- Entorno con uv: `pyproject.toml` declara las dependencias (y un grupo
+  `dev` con las herramientas de revisión), `uv.lock` fija sus versiones
+  exactas y `.python-version`, la de Python. `uv run build.py ...` lo
+  instala todo la primera vez. Los `requirements*.txt` siguen para pip.
+- `build.py all` genera también los cuadernos.
+- `build.py clean` borra `build/`, las cachés y lo que escriben los
+  cuadernos al ejecutarse, y avisa si los ficheros generados que están en
+  git difieren del último commit.
+- `python build.py lint`: ruff, black (100 columnas; 88 en los cuadernos),
+  codespell sobre el material en inglés, reuse y los caracteres no
+  deseados. Solo avisa. Herramientas fijadas en `requirements-dev.txt`.
+- Las *releases* lo revisan todo antes (`lint`, `numbers` y los cuadernos
+  ejecutados), publican también los cuadernos y dejan fuera el catálogo de
+  la plantilla.
+- Textos de las licencias CC BY-SA 2.0 y 3.0 (fotos de iris) en
+  `LICENSES/`.
 - Comprobación de las cifras de las transparencias (`checks/` y
   `python build.py numbers`): `course.json` recoge la configuración común
   (semilla, particiones, columnas y cómo se construyen los datos
@@ -140,6 +156,11 @@ versión de clase y en handout.
 
 ### Cambiado
 
+- Cuadernos más legibles: código formateado a 88 columnas con los
+  comentarios largos en su propia línea, cada título en su celda y una
+  línea horizontal antes de cada sección.
+- 02.2: la transparencia de filas agrupadas se desbordaba a una segunda
+  página; textos acortados.
 - 05.3: cifras de la versión rara recalculadas con una construcción
   reproducible (las 40 bajas con semilla 42, filtrando la tabla en su
   orden): particiones sin estratificar, AUC y recall de la lista, SMOTE y

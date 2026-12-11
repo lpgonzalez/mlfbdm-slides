@@ -75,20 +75,22 @@ def load(name):
 BLUE, ORANGE, GREEN, PINK = "#0072B2", "#E69F00", "#009E73", "#CC79A7"
 RED = "#B3470A"  # the accent colour of the slides, for what must stand out
 GREY = "#5A5F78"  # secondary text and reference lines
-plt.rcParams.update({
-    "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, GREEN, PINK]),
-    "axes.spines.top": False,  # no box around the plot: less ink, same data
-    "axes.spines.right": False,
-    "axes.edgecolor": "#DCDFEA",
-    "axes.labelcolor": GREY,
-    "axes.titlecolor": "#000E78",  # titles in UC3M blue, as in the slides
-    "axes.titleweight": "bold",
-    "axes.titlelocation": "left",
-    "xtick.color": GREY,
-    "ytick.color": GREY,
-    "legend.frameon": False,
-    "figure.dpi": 110,
-})
+plt.rcParams.update(
+    {
+        "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, GREEN, PINK]),
+        "axes.spines.top": False,  # no box around the plot: less ink, same data
+        "axes.spines.right": False,
+        "axes.edgecolor": "#DCDFEA",
+        "axes.labelcolor": GREY,
+        "axes.titlecolor": "#000E78",  # titles in UC3M blue, as in the slides
+        "axes.titleweight": "bold",
+        "axes.titlelocation": "left",
+        "xtick.color": GREY,
+        "ytick.color": GREY,
+        "legend.frameon": False,
+        "figure.dpi": 110,
+    }
+)
 
 
 def percent(ax, axis="y"):
@@ -113,7 +115,13 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 gym = load("churn")
-cols = ["tenure_months", "monthly_fee", "visits_per_week", "days_since_last_visit", "complaints_3m"]
+cols = [
+    "tenure_months",
+    "monthly_fee",
+    "visits_per_week",
+    "days_since_last_visit",
+    "complaints_3m",
+]
 X, y = gym[cols], gym["churn"]
 
 rents = load("rents")
@@ -191,9 +199,14 @@ cv5 = KFold(n_splits=5, shuffle=True, random_state=42)
 depths = range(1, 16)
 train_mae, valid_mae = [], []
 for depth in depths:
-    out = cross_validate(DecisionTreeRegressor(max_depth=depth, random_state=42), Xr, yr,
-                         cv=cv5, scoring="neg_mean_absolute_error",
-                         return_train_score=True)  # fmt: skip
+    out = cross_validate(
+        DecisionTreeRegressor(max_depth=depth, random_state=42),
+        Xr,
+        yr,
+        cv=cv5,
+        scoring="neg_mean_absolute_error",
+        return_train_score=True,
+    )
     train_mae.append(-out["train_score"].mean())  # minus sign back to positive
     valid_mae.append(-out["test_score"].mean())
 
@@ -206,9 +219,13 @@ ax.plot(depths, valid_mae, color=BLUE, marker="s", ms=3, label="Validation (new 
 ax.axhline(min(valid_mae), color=BLUE, lw=0.8, ls=":")
 ax.text(2.6, 20, "underfitting", ha="center", color=BLUE)
 ax.text(12.5, 20, "overfitting", ha="center", color=RED)
-ax.annotate(f"lowest: {min(valid_mae):.0f} € at depth {best}", (best, min(valid_mae)),
-            xytext=(best + 0.8, 240), color=RED,
-            arrowprops={"arrowstyle": "->", "color": RED})  # fmt: skip
+ax.annotate(
+    f"lowest: {min(valid_mae):.0f} € at depth {best}",
+    (best, min(valid_mae)),
+    xytext=(best + 0.8, 240),
+    color=RED,
+    arrowprops={"arrowstyle": "->", "color": RED},
+)
 ax.set_xlabel("max_depth (model complexity)")
 ax.set_ylabel("MAE (€)")
 ax.legend(loc="upper right")
@@ -239,7 +256,9 @@ from sklearn.model_selection import train_test_split
 
 # First set the test apart (20%), then split the rest into training and
 # validation (a quarter of 80% is 20% of the total).
-X_rest, X_test, y_rest, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+X_rest, X_test, y_rest, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42
+)
 X_train, X_valid, y_train, y_valid = train_test_split(
     X_rest, y_rest, test_size=0.25, stratify=y_rest, random_state=42
 )
@@ -266,9 +285,12 @@ print(f"\nBest k = {best_k}. Test accuracy: {final.score(X_test, y_test):.1%}")
 # %%
 winners = []
 for seed in range(20):  # a different split each time
-    rest_X, _, rest_y, _ = train_test_split(X, y, test_size=0.2, stratify=y, random_state=seed)
-    tr_X, va_X, tr_y, va_y = train_test_split(rest_X, rest_y, test_size=0.25,
-                                              stratify=rest_y, random_state=seed)  # fmt: skip
+    rest_X, _, rest_y, _ = train_test_split(
+        X, y, test_size=0.2, stratify=y, random_state=seed
+    )
+    tr_X, va_X, tr_y, va_y = train_test_split(
+        rest_X, rest_y, test_size=0.25, stratify=rest_y, random_state=seed
+    )
     scores = {k: knn(k).fit(tr_X, tr_y).score(va_X, va_y) for k in ks}
     winners.append(max(scores, key=scores.get))
 
@@ -294,10 +316,18 @@ plt.show()
 # %%
 cv3 = KFold(n_splits=3, shuffle=True, random_state=42)
 table = pd.DataFrame(
-    {k: [knn(k).fit(X_rest.iloc[tr], y_rest.iloc[tr]).score(X_rest.iloc[va], y_rest.iloc[va])
-         for tr, va in cv3.split(X_rest)] for k in ks},  # one column per k, one row per fold
+    {
+        k: [
+            knn(k)
+            .fit(X_rest.iloc[tr], y_rest.iloc[tr])
+            .score(X_rest.iloc[va], y_rest.iloc[va])
+            # one column per k, one row per fold
+            for tr, va in cv3.split(X_rest)
+        ]
+        for k in ks
+    },
     index=["Fold 1", "Fold 2", "Fold 3"],
-)  # fmt: skip
+)
 table.loc["Average"] = table.mean()
 (table * 100).round(1)
 
@@ -312,8 +342,14 @@ ax.set_yticks(range(4), table.index)
 for i in range(4):
     for j in range(len(ks)):
         value = table.values[i, j]
-        ax.text(j, i, f"{value:.1%}", ha="center", va="center",
-                color="white" if value > 0.80 else "black")  # readable on dark cells
+        ax.text(
+            j,
+            i,
+            f"{value:.1%}",
+            ha="center",
+            va="center",
+            color="white" if value > 0.80 else "black",
+        )  # readable on dark cells
 ax.axhline(2.5, color="white", lw=3)  # separates the folds from the average
 ax.set_title("Each k on each fold")
 plt.show()
@@ -334,7 +370,9 @@ print(f"Best k = {best_k}. Test accuracy: {final.score(X_test, y_test):.1%}")
 # %%
 from sklearn.model_selection import GridSearchCV
 
-X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=1 / 3, random_state=42, stratify=y)
+X_tr, X_te, y_tr, y_te = train_test_split(
+    X, y, test_size=1 / 3, random_state=42, stratify=y
+)
 search = GridSearchCV(
     knn(),
     # The name: pipeline step, two underscores, hyper-parameter.
@@ -350,26 +388,45 @@ print(f"Test: {search.score(X_te, y_te):.3f}")  # outer estimate
 
 # %%
 results = pd.DataFrame(search.cv_results_)
-results[["param_kneighborsclassifier__n_neighbors", "mean_test_score", "std_test_score",
-         "rank_test_score"]].round(3)  # fmt: skip
+results[
+    [
+        "param_kneighborsclassifier__n_neighbors",
+        "mean_test_score",
+        "std_test_score",
+        "rank_test_score",
+    ]
+].round(3)
 
 # %% [markdown]
 # And with many more values of $k$, as a curve with its spread:
 
 # %%
-wide = GridSearchCV(knn(), {"kneighborsclassifier__n_neighbors": range(1, 100, 2)}, cv=cv3)
+wide = GridSearchCV(
+    knn(), {"kneighborsclassifier__n_neighbors": range(1, 100, 2)}, cv=cv3
+)
 wide.fit(X_tr, y_tr)
 res = pd.DataFrame(wide.cv_results_)
 k_values = res["param_kneighborsclassifier__n_neighbors"].astype(int)
 
 fig, ax = plt.subplots(figsize=(7, 3.2))
-ax.fill_between(k_values, res["mean_test_score"] - res["std_test_score"],
-                res["mean_test_score"] + res["std_test_score"], color=BLUE, alpha=0.15, lw=0)  # fmt: skip
+ax.fill_between(
+    k_values,
+    res["mean_test_score"] - res["std_test_score"],
+    res["mean_test_score"] + res["std_test_score"],
+    color=BLUE,
+    alpha=0.15,
+    lw=0,
+)
 ax.plot(k_values, res["mean_test_score"], color=BLUE)
 best = wide.best_params_["kneighborsclassifier__n_neighbors"]
 ax.scatter([best], [wide.best_score_], s=80, color=RED, zorder=3)
-ax.annotate(f"best: k = {best}", (best, wide.best_score_), xytext=(best + 10, 0.75),
-            color=RED, arrowprops={"arrowstyle": "->", "color": RED})  # fmt: skip
+ax.annotate(
+    f"best: k = {best}",
+    (best, wide.best_score_),
+    xytext=(best + 10, 0.75),
+    color=RED,
+    arrowprops={"arrowstyle": "->", "color": RED},
+)
 ax.set_xlabel("k")
 ax.set_ylabel("Accuracy (inner CV)")
 ax.set_title("Flat at the top: many values of k are about as good")
@@ -393,8 +450,9 @@ plt.show()
 # %%
 from sklearn.model_selection import cross_val_score
 
-search = GridSearchCV(knn(), {"kneighborsclassifier__n_neighbors": range(1, 100, 2)},
-                      cv=cv3)  # inner  # fmt: skip
+search = GridSearchCV(
+    knn(), {"kneighborsclassifier__n_neighbors": range(1, 100, 2)}, cv=cv3
+)  # inner
 outer = KFold(n_splits=5, shuffle=True, random_state=42)
 scores = cross_val_score(search, X, y, cv=outer)  # outer: the whole search, five times
 print(scores.round(3), f"{scores.mean():.3f}")
@@ -416,11 +474,16 @@ print(search.best_params_)
 shortcut = max(cross_val_score(knn(k), X, y, cv=outer).mean() for k in range(1, 100, 2))
 
 fig, ax = plt.subplots(figsize=(6, 1.8))
-ax.barh(["Nested CV (honest)", "Best of 50, same folds"], [scores.mean(), shortcut],
-        color=[RED, GREY], height=0.5)  # fmt: skip
+ax.barh(
+    ["Nested CV (honest)", "Best of 50, same folds"],
+    [scores.mean(), shortcut],
+    color=[RED, GREY],
+    height=0.5,
+)
 for i, v in enumerate([scores.mean(), shortcut]):
     ax.text(v - 0.003, i, f"{v:.1%}", ha="right", va="center", color="white")
-ax.set_xlim(0, 0.9)  # bars start at 0: the difference is small, and it should look small
+# bars start at 0: the difference is small, and it should look small
+ax.set_xlim(0, 0.9)
 ax.set_xlabel("Estimated accuracy")
 percent(ax, "x")
 plt.show()
@@ -449,8 +512,11 @@ grid = GridSearchCV(
 )
 grid.fit(Xr, yr)
 res = pd.DataFrame(grid.cv_results_)
-mae_table = res.pivot(index="param_min_samples_leaf", columns="param_max_depth",
-                      values="mean_test_score").mul(-1)  # back to positive euros  # fmt: skip
+mae_table = res.pivot(
+    index="param_min_samples_leaf", columns="param_max_depth", values="mean_test_score"
+).mul(
+    -1
+)  # back to positive euros
 
 fig, ax = plt.subplots(figsize=(5.5, 3))
 ax.imshow(mae_table.values, cmap="Greens_r", aspect="auto")  # darker = lower error
@@ -459,8 +525,15 @@ ax.set_yticks(range(4), mae_table.index)
 for i in range(4):
     for j in range(4):
         value = mae_table.values[i, j]
-        ax.text(j, i, f"{value:.0f}", ha="center", va="center",
-                color="white" if value < 160 else "black", weight="bold" if value == mae_table.values.min() else None)  # fmt: skip
+        ax.text(
+            j,
+            i,
+            f"{value:.0f}",
+            ha="center",
+            va="center",
+            color="white" if value < 160 else "black",
+            weight="bold" if value == mae_table.values.min() else None,
+        )
 ax.set_xlabel("max_depth")
 ax.set_ylabel("min_samples_leaf")
 ax.set_title("MAE (€) of each combination")
@@ -487,10 +560,13 @@ space = {
     "criterion": ["squared_error", "absolute_error"],  # a list: picked at random
 }
 random_search = RandomizedSearchCV(
-    DecisionTreeRegressor(random_state=42), space,
+    DecisionTreeRegressor(random_state=42),
+    space,
     n_iter=20,  # the budget: 20 combinations out of 840
-    scoring="neg_mean_absolute_error", random_state=42, cv=cv5,
-)  # fmt: skip
+    scoring="neg_mean_absolute_error",
+    random_state=42,
+    cv=cv5,
+)
 random_search.fit(Xr, yr)
 print(random_search.best_params_, f"MAE {-random_search.best_score_:.0f}")
 
@@ -503,13 +579,31 @@ tries = pd.DataFrame(random_search.cv_results_)
 fig, ax = plt.subplots(figsize=(7, 3.4))
 for criterion, marker in [("squared_error", "o"), ("absolute_error", "s")]:
     part = tries[tries["param_criterion"] == criterion]
-    points = ax.scatter(part["param_max_depth"], part["param_min_samples_leaf"],
-                        c=-part["mean_test_score"], cmap="Greens_r", vmin=130, vmax=260,
-                        marker=marker, s=80, edgecolor=GREY)  # colour: MAE; shape: criterion
-    ax.scatter([], [], marker=marker, s=80, color="white", edgecolor=GREY, label=criterion)  # legend only
+    points = ax.scatter(
+        part["param_max_depth"],
+        part["param_min_samples_leaf"],
+        c=-part["mean_test_score"],
+        cmap="Greens_r",
+        vmin=130,
+        vmax=260,
+        # colour: MAE; shape: criterion
+        marker=marker,
+        s=80,
+        edgecolor=GREY,
+    )
+    # legend only
+    ax.scatter(
+        [], [], marker=marker, s=80, color="white", edgecolor=GREY, label=criterion
+    )
 best = random_search.best_params_
-ax.scatter([best["max_depth"]], [best["min_samples_leaf"]], s=300, facecolor="none",
-           edgecolor=RED, lw=2)  # the winner, circled  # fmt: skip
+ax.scatter(
+    [best["max_depth"]],
+    [best["min_samples_leaf"]],
+    s=300,
+    facecolor="none",
+    edgecolor=RED,
+    lw=2,
+)  # the winner, circled
 fig.colorbar(points, ax=ax, label="MAE (€)")
 ax.set_xlabel("max_depth")
 ax.set_ylabel("min_samples_leaf")
@@ -528,7 +622,8 @@ plt.show()
 # %%
 import warnings
 
-warnings.filterwarnings("ignore", message="IProgress not found")  # a harmless notice of Optuna
+# a harmless notice of Optuna
+warnings.filterwarnings("ignore", message="IProgress not found")
 import optuna  # noqa: E402
 
 optuna.logging.set_verbosity(optuna.logging.WARNING)  # no line per trial
@@ -539,13 +634,19 @@ def objective(trial):
     tree = DecisionTreeRegressor(
         max_depth=trial.suggest_int("max_depth", 2, 15),
         min_samples_leaf=trial.suggest_int("min_samples_leaf", 1, 30),
-        criterion=trial.suggest_categorical("criterion", ["squared_error", "absolute_error"]),
+        criterion=trial.suggest_categorical(
+            "criterion", ["squared_error", "absolute_error"]
+        ),
         random_state=42,
     )
-    return -cross_val_score(tree, Xr, yr, cv=cv5, scoring="neg_mean_absolute_error").mean()
+    return -cross_val_score(
+        tree, Xr, yr, cv=cv5, scoring="neg_mean_absolute_error"
+    ).mean()
 
 
-study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=42))
+study = optuna.create_study(
+    direction="minimize", sampler=optuna.samplers.TPESampler(seed=42)
+)
 study.optimize(objective, n_trials=20)  # the same budget as the random search
 print(study.best_params, f"MAE {study.best_value:.0f}")
 
@@ -573,9 +674,15 @@ from sklearn.model_selection import ParameterSampler
 @cache  # remembers each result: a combination tried twice is not measured twice
 def measure(max_depth, min_samples_leaf, criterion):
     """MAE (€) of one combination, with the same 5 folds as before."""
-    tree = DecisionTreeRegressor(max_depth=max_depth, min_samples_leaf=min_samples_leaf,
-                                 criterion=criterion, random_state=42)  # fmt: skip
-    return -cross_val_score(tree, Xr, yr, cv=cv5, scoring="neg_mean_absolute_error").mean()
+    tree = DecisionTreeRegressor(
+        max_depth=max_depth,
+        min_samples_leaf=min_samples_leaf,
+        criterion=criterion,
+        random_state=42,
+    )
+    return -cross_val_score(
+        tree, Xr, yr, cv=cv5, scoring="neg_mean_absolute_error"
+    ).mean()
 
 
 tries_per_run, seeds = 40, range(10)
@@ -583,33 +690,54 @@ random_runs, optuna_runs = [], []
 for seed in seeds:
     # Random search: ParameterSampler draws the combinations from the same space.
     combos = ParameterSampler(space, n_iter=tries_per_run, random_state=seed)
-    scores = [measure(c["max_depth"], c["min_samples_leaf"], c["criterion"]) for c in combos]
+    scores = [
+        measure(c["max_depth"], c["min_samples_leaf"], c["criterion"]) for c in combos
+    ]
     random_runs.append(np.minimum.accumulate(scores))  # best so far, after each try
 
     # Optuna, with the same space and budget.
-    study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=seed))
-    study.optimize(lambda t: measure(t.suggest_int("max_depth", 2, 15),
-                                     t.suggest_int("min_samples_leaf", 1, 30),
-                                     t.suggest_categorical("criterion", ["squared_error",
-                                                                         "absolute_error"])),
-                   n_trials=tries_per_run)  # fmt: skip
+    study = optuna.create_study(
+        direction="minimize", sampler=optuna.samplers.TPESampler(seed=seed)
+    )
+    study.optimize(
+        lambda t: measure(
+            t.suggest_int("max_depth", 2, 15),
+            t.suggest_int("min_samples_leaf", 1, 30),
+            t.suggest_categorical("criterion", ["squared_error", "absolute_error"]),
+        ),
+        n_trials=tries_per_run,
+    )
     optuna_runs.append(np.minimum.accumulate([t.value for t in study.trials]))
 
-random_runs, optuna_runs = np.array(random_runs), np.array(optuna_runs)  # one row per seed
+# one row per seed
+random_runs, optuna_runs = np.array(random_runs), np.array(optuna_runs)
 tries_axis = np.arange(1, tries_per_run + 1)
 
 fig, ax = plt.subplots(figsize=(7, 3.4))
-for runs, colour, label in [(random_runs, GREY, "Random search"),
-                            (optuna_runs, GREEN, "Optuna (Bayesian)")]:  # fmt: skip
-    ax.plot(tries_axis, runs.mean(axis=0), color=colour, lw=2, label=f"{label}, average")
-    ax.fill_between(tries_axis, runs.min(axis=0), runs.max(axis=0), color=colour, alpha=0.12, lw=0)
+for runs, colour, label in [
+    (random_runs, GREY, "Random search"),
+    (optuna_runs, GREEN, "Optuna (Bayesian)"),
+]:
+    ax.plot(
+        tries_axis, runs.mean(axis=0), color=colour, lw=2, label=f"{label}, average"
+    )
+    ax.fill_between(
+        tries_axis, runs.min(axis=0), runs.max(axis=0), color=colour, alpha=0.12, lw=0
+    )
 ax.axvline(10.5, color=GREY, ls=":", lw=1)
 ax.text(11, 150, "from here, Optuna learns where to look", color=GREY)
 ax.axhline(-grid.best_score_, color=BLUE, ls="--", lw=1)
-ax.text(tries_per_run, -grid.best_score_ - 1.2, "best of the 16-point grid", ha="right", color=BLUE)
+ax.text(
+    tries_per_run,
+    -grid.best_score_ - 1.2,
+    "best of the 16-point grid",
+    ha="right",
+    color=BLUE,
+)
 ax.set_xlabel("Try")
 ax.set_ylabel("Best MAE so far (€)")
-ax.set_ylim(132, 152)  # zoom in: the first tries are far above, and the end is what matters
+# zoom in: the first tries are far above, and the end is what matters
+ax.set_ylim(132, 152)
 ax.set_yticks(range(135, 151, 5))
 ax.set_title("10 runs of each search (band: best and worst run)")
 ax.legend(loc="lower left")
@@ -617,8 +745,10 @@ plt.show()
 
 for n in [10, 20, 40]:
     wins = (optuna_runs[:, n - 1] < random_runs[:, n - 1]).sum()
-    print(f"After {n:2} tries: random {random_runs[:, n - 1].mean():.1f} €, "
-          f"Optuna {optuna_runs[:, n - 1].mean():.1f} €, Optuna better in {wins} of 10 runs")
+    print(
+        f"After {n:2} tries: random {random_runs[:, n - 1].mean():.1f} €, "
+        f"Optuna {optuna_runs[:, n - 1].mean():.1f} €, Optuna better in {wins} of 10 runs"
+    )
 
 # %% [markdown]
 # - Up to try 10 both are random search, and they end up level.
@@ -635,8 +765,13 @@ for n in [10, 20, 40]:
 # > always compare with the default hyper-parameters:
 
 # %%
-default = -cross_val_score(DecisionTreeRegressor(random_state=42), Xr, yr, cv=cv5,
-                           scoring="neg_mean_absolute_error").mean()  # fmt: skip
+default = -cross_val_score(
+    DecisionTreeRegressor(random_state=42),
+    Xr,
+    yr,
+    cv=cv5,
+    scoring="neg_mean_absolute_error",
+).mean()
 print(f"Default tree (no limits): MAE {default:.0f} €")
 print(f"Tuned (random search):    MAE {-random_search.best_score_:.0f} €")
 

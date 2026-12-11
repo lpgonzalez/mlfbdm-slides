@@ -69,20 +69,22 @@ def load(name):
 BLUE, ORANGE, GREEN, PINK = "#0072B2", "#E69F00", "#009E73", "#CC79A7"
 RED = "#B3470A"  # the accent colour of the slides, for what must stand out
 GREY = "#5A5F78"  # secondary text and reference lines
-plt.rcParams.update({
-    "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, GREEN, PINK]),
-    "axes.spines.top": False,  # no box around the plot: less ink, same data
-    "axes.spines.right": False,
-    "axes.edgecolor": "#DCDFEA",
-    "axes.labelcolor": GREY,
-    "axes.titlecolor": "#000E78",  # titles in UC3M blue, as in the slides
-    "axes.titleweight": "bold",
-    "axes.titlelocation": "left",
-    "xtick.color": GREY,
-    "ytick.color": GREY,
-    "legend.frameon": False,
-    "figure.dpi": 110,
-})
+plt.rcParams.update(
+    {
+        "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, GREEN, PINK]),
+        "axes.spines.top": False,  # no box around the plot: less ink, same data
+        "axes.spines.right": False,
+        "axes.edgecolor": "#DCDFEA",
+        "axes.labelcolor": GREY,
+        "axes.titlecolor": "#000E78",  # titles in UC3M blue, as in the slides
+        "axes.titleweight": "bold",
+        "axes.titlelocation": "left",
+        "xtick.color": GREY,
+        "ytick.color": GREY,
+        "legend.frameon": False,
+        "figure.dpi": 110,
+    }
+)
 
 
 def percent(ax, axis="y"):
@@ -112,23 +114,40 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 gym = load("churn")
 members, y = gym.drop(columns="churn"), gym["churn"]  # attributes, and the class
-NUMERIC = ["age", "tenure_months", "monthly_fee", "visits_per_week",
-           "days_since_last_visit", "complaints_3m"]  # fmt: skip
+NUMERIC = [
+    "age",
+    "tenure_months",
+    "monthly_fee",
+    "visits_per_week",
+    "days_since_last_visit",
+    "complaints_3m",
+]
 CATEGORICAL = ["contract", "payment", "signup_weekday"]
 cv = KFold(n_splits=5, shuffle=True, random_state=42)  # the folds of every topic
 
 
 def prep(numeric=NUMERIC, categorical=CATEGORICAL):
     """The preprocessing of topic 03.2, for the columns given."""
-    return ColumnTransformer([
-        ("num", Pipeline([("impute", SimpleImputer(strategy="median")),
-                          ("scale", StandardScaler())]), numeric),
-        ("cat", OneHotEncoder(handle_unknown="ignore"), categorical),
-    ])  # fmt: skip
+    return ColumnTransformer(
+        [
+            (
+                "num",
+                Pipeline(
+                    [
+                        ("impute", SimpleImputer(strategy="median")),
+                        ("scale", StandardScaler()),
+                    ]
+                ),
+                numeric,
+            ),
+            ("cat", OneHotEncoder(handle_unknown="ignore"), categorical),
+        ]
+    )
 
 
-baseline = cross_val_score(Pipeline([("prep", prep()), ("knn", KNeighborsClassifier(15))]),
-                           members, y, cv=cv).mean()  # fmt: skip
+baseline = cross_val_score(
+    Pipeline([("prep", prep()), ("knn", KNeighborsClassifier(15))]), members, y, cv=cv
+).mean()
 print(f"KNN with every column: {baseline:.1%}")
 
 # %% [markdown]
@@ -159,9 +178,13 @@ extra = [0, 2, 5, 10, 20, 50, 100]  # how many random columns we add
 curves = {"KNN (k = 5)": [], "Logistic regression": []}
 for m in extra:
     X_made_up = np.hstack([useful, rng.normal(0, 1, (2 * n, m))])  # useful + random
-    for name, model in [("KNN (k = 5)", KNeighborsClassifier(5)),
-                        ("Logistic regression", LogisticRegression(max_iter=1000))]:  # fmt: skip
-        score = cross_val_score(make_pipeline(StandardScaler(), model), X_made_up, labels, cv=5)
+    for name, model in [
+        ("KNN (k = 5)", KNeighborsClassifier(5)),
+        ("Logistic regression", LogisticRegression(max_iter=1000)),
+    ]:
+        score = cross_val_score(
+            make_pipeline(StandardScaler(), model), X_made_up, labels, cv=5
+        )
         curves[name].append(score.mean())
 
 fig, ax = plt.subplots(figsize=(7, 3.3))
@@ -200,7 +223,9 @@ for d in dimensions:
     points = np.random.default_rng(0).random((500, d))  # uniform in a cube of side 1
     distances = squareform(pdist(points))  # distance between every pair of points
     np.fill_diagonal(distances, np.nan)  # a point is not its own neighbour
-    ratios.append(np.nanmean(np.nanmin(distances, axis=1) / np.nanmax(distances, axis=1)))
+    ratios.append(
+        np.nanmean(np.nanmin(distances, axis=1) / np.nanmax(distances, axis=1))
+    )
 
 fig, ax = plt.subplots(figsize=(7, 3))
 ax.plot(dimensions, ratios, color=BLUE, marker="o")
@@ -241,8 +266,14 @@ fig, axes = plt.subplots(1, 2, figsize=(10, 3))
 for ax, column in zip(axes, ["days_since_last_visit", "age"]):
     for label, colour in [("no", BLUE), ("yes", ORANGE)]:
         values = members.loc[y == label, column].dropna()
-        ax.hist(values, bins=30, density=True, alpha=0.55, color=colour,
-                label=f"churn = {label}, mean {values.mean():.1f}")  # fmt: skip
+        ax.hist(
+            values,
+            bins=30,
+            density=True,
+            alpha=0.55,
+            color=colour,
+            label=f"churn = {label}, mean {values.mean():.1f}",
+        )
         ax.axvline(values.mean(), color=colour, lw=2)
     stays = members.loc[y == "no", column].dropna()
     cancels = members.loc[y == "yes", column].dropna()
@@ -278,13 +309,18 @@ plt.show()
 from sklearn.feature_selection import f_classif, mutual_info_classif
 
 encoder = prep().fit(members)
-encoded = pd.DataFrame(encoder.transform(members), columns=encoder.get_feature_names_out())
-encoded.columns = [c.split("__")[1] for c in encoded.columns]  # drop the "num__" / "cat__" prefix
+encoded = pd.DataFrame(
+    encoder.transform(members), columns=encoder.get_feature_names_out()
+)
+# drop the "num__" / "cat__" prefix
+encoded.columns = [c.split("__")[1] for c in encoded.columns]
 
 f_scores, _ = f_classif(encoded, y)  # the second result (p-values) is not needed
-mi_scores = mutual_info_classif(encoded, y, random_state=42)  # it estimates: fix the seed
-scores = pd.DataFrame({"F-score": f_scores, "Mutual information": mi_scores},
-                      index=encoded.columns).sort_values("F-score")  # fmt: skip
+# it estimates: fix the seed
+mi_scores = mutual_info_classif(encoded, y, random_state=42)
+scores = pd.DataFrame(
+    {"F-score": f_scores, "Mutual information": mi_scores}, index=encoded.columns
+).sort_values("F-score")
 
 fig, axes = plt.subplots(1, 2, figsize=(10, 5.2), sharey=True)
 for ax, column, colour in zip(axes, scores.columns, [BLUE, GREEN]):
@@ -345,14 +381,20 @@ print(f"Random columns scoring more than Monday: {(random_f > monday).sum()} of 
 from sklearn.feature_selection import SelectKBest
 from sklearn.model_selection import GridSearchCV
 
-selecting = Pipeline([
-    ("prep", prep()),
-    ("select", SelectKBest(score_func=f_classif)),  # k is chosen by the search
-    ("knn", KNeighborsClassifier(15)),
-])
-search = GridSearchCV(selecting, {"select__k": [3, 5, 8, 10, 13, 17]},
-                      cv=KFold(n_splits=3, shuffle=True, random_state=42))  # fmt: skip
-nested = cross_val_score(search, members, y, cv=cv)  # outer evaluation: the honest estimate
+selecting = Pipeline(
+    [
+        ("prep", prep()),
+        ("select", SelectKBest(score_func=f_classif)),  # k is chosen by the search
+        ("knn", KNeighborsClassifier(15)),
+    ]
+)
+search = GridSearchCV(
+    selecting,
+    {"select__k": [3, 5, 8, 10, 13, 17]},
+    cv=KFold(n_splits=3, shuffle=True, random_state=42),
+)
+# outer evaluation: the honest estimate
+nested = cross_val_score(search, members, y, cv=cv)
 search.fit(members, y)  # the final model: the same search, on all the data
 print(f"Nested estimate: {nested.mean():.1%}, chosen: {search.best_params_}")
 print(search.best_estimator_[:2].get_feature_names_out())  # the columns that survive
@@ -367,8 +409,14 @@ print(search.best_estimator_[:2].get_feature_names_out())  # the columns that su
 # %%
 tries = pd.DataFrame(search.cv_results_)
 fig, ax = plt.subplots(figsize=(7, 3))
-ax.errorbar(tries["param_select__k"].astype(int), tries["mean_test_score"],
-            yerr=tries["std_test_score"], color=BLUE, marker="o", capsize=4)  # fmt: skip
+ax.errorbar(
+    tries["param_select__k"].astype(int),
+    tries["mean_test_score"],
+    yerr=tries["std_test_score"],
+    color=BLUE,
+    marker="o",
+    capsize=4,
+)
 ax.set_xlabel("Columns kept (k)")
 ax.set_ylabel("Accuracy (inner CV)")
 ax.set_title("Few columns lose information; after 8, little changes")
@@ -383,24 +431,43 @@ plt.show()
 # lost among them, as in section 1.1. With a filter in the pipeline:
 
 # %%
-noise = pd.DataFrame(np.random.default_rng(42).standard_normal((len(members), 50)),
-                     columns=[f"noise_{i}" for i in range(50)])  # fmt: skip
+noise = pd.DataFrame(
+    np.random.default_rng(42).standard_normal((len(members), 50)),
+    columns=[f"noise_{i}" for i in range(50)],
+)
 noisy = pd.concat([members, noise], axis=1)
 noisy_numeric = NUMERIC + list(noise.columns)
 
-with_noise = cross_val_score(Pipeline([("prep", prep(noisy_numeric)), ("knn", KNeighborsClassifier(15))]),
-                             noisy, y, cv=cv).mean()  # fmt: skip
-filtered = cross_val_score(Pipeline([("prep", prep(noisy_numeric)),
-                                     ("select", SelectKBest(f_classif, k=10)),
-                                     ("knn", KNeighborsClassifier(15))]),
-                           noisy, y, cv=cv).mean()  # fmt: skip
+with_noise = cross_val_score(
+    Pipeline([("prep", prep(noisy_numeric)), ("knn", KNeighborsClassifier(15))]),
+    noisy,
+    y,
+    cv=cv,
+).mean()
+filtered = cross_val_score(
+    Pipeline(
+        [
+            ("prep", prep(noisy_numeric)),
+            ("select", SelectKBest(f_classif, k=10)),
+            ("knn", KNeighborsClassifier(15)),
+        ]
+    ),
+    noisy,
+    y,
+    cv=cv,
+).mean()
 
-results = {"All 17 columns": baseline, "Best k columns, tuned (nested)": nested.mean(),
-           "Adding 50 random columns": with_noise, "Same, keeping the best 10": filtered}  # fmt: skip
+results = {
+    "All 17 columns": baseline,
+    "Best k columns, tuned (nested)": nested.mean(),
+    "Adding 50 random columns": with_noise,
+    "Same, keeping the best 10": filtered,
+}
 fig, ax = plt.subplots(figsize=(7, 2.4))
 names = list(results)
-ax.scatter(list(results.values()), names, s=70, zorder=3,
-           color=[BLUE, BLUE, RED, GREEN])  # fmt: skip
+ax.scatter(
+    list(results.values()), names, s=70, zorder=3, color=[BLUE, BLUE, RED, GREEN]
+)
 for v, n_ in zip(results.values(), names):
     ax.text(v, n_, f"   {v:.1%}", va="center", color=GREY)
 ax.invert_yaxis()
@@ -422,16 +489,32 @@ plt.show()
 
 # %%
 both = GridSearchCV(
-    Pipeline([("prep", prep(noisy_numeric)), ("select", SelectKBest()),
-              ("knn", KNeighborsClassifier(15))]),
-    {"select__score_func": [f_classif, mutual_info_classif], "select__k": [5, 10, 15, 20]},
+    Pipeline(
+        [
+            ("prep", prep(noisy_numeric)),
+            ("select", SelectKBest()),
+            ("knn", KNeighborsClassifier(15)),
+        ]
+    ),
+    {
+        "select__score_func": [f_classif, mutual_info_classif],
+        "select__k": [5, 10, 15, 20],
+    },
     cv=KFold(n_splits=3, shuffle=True, random_state=42),
-)  # fmt: skip
+)
 both.fit(noisy, y)
 grid = pd.DataFrame(both.cv_results_)
 grid["score"] = grid["param_select__score_func"].map(lambda f: f.__name__)
-print(grid.pivot(index="score", columns="param_select__k", values="mean_test_score").round(3))
-print("Best:", both.best_params_["select__score_func"].__name__, both.best_params_["select__k"])
+print(
+    grid.pivot(
+        index="score", columns="param_select__k", values="mean_test_score"
+    ).round(3)
+)
+print(
+    "Best:",
+    both.best_params_["select__score_func"].__name__,
+    both.best_params_["select__k"],
+)
 
 # %% [markdown]
 # Both scores find the useful columns among the noise; the F-score is
@@ -450,8 +533,13 @@ print(fee.round(1))
 fig, ax = plt.subplots(figsize=(6, 2.4))
 for row, (contract, colour) in enumerate([("annual", BLUE), ("monthly", ORANGE)]):
     values = members.loc[members["contract"] == contract, "monthly_fee"]
-    ax.scatter(values, row + np.random.default_rng(row).uniform(-0.2, 0.2, len(values)),
-               s=6, color=colour, alpha=0.4)  # fmt: skip
+    ax.scatter(
+        values,
+        row + np.random.default_rng(row).uniform(-0.2, 0.2, len(values)),
+        s=6,
+        color=colour,
+        alpha=0.4,
+    )
 ax.set_yticks([0, 1], ["annual", "monthly"])
 ax.set_xlabel("Monthly fee (€)")
 ax.set_title("The fee almost tells the contract")
@@ -466,12 +554,18 @@ plt.show()
 # %%
 rng = np.random.default_rng(3)
 t = rng.normal(0, 1.6, (2, 300))
-class_a = np.c_[t[0] - 0.45 + rng.normal(0, 0.25, 300), t[0] + 0.45 + rng.normal(0, 0.25, 300)]
-class_b = np.c_[t[1] + 0.45 + rng.normal(0, 0.25, 300), t[1] - 0.45 + rng.normal(0, 0.25, 300)]
+class_a = np.c_[
+    t[0] - 0.45 + rng.normal(0, 0.25, 300), t[0] + 0.45 + rng.normal(0, 0.25, 300)
+]
+class_b = np.c_[
+    t[1] + 0.45 + rng.normal(0, 0.25, 300), t[1] - 0.45 + rng.normal(0, 0.25, 300)
+]
 X_pair = np.vstack([class_a, class_b])
 y_pair = np.repeat(["A", "B"], 300)
 
-fig, axes = plt.subplots(1, 3, figsize=(10, 3), gridspec_kw={"width_ratios": [1, 1, 1.1]})
+fig, axes = plt.subplots(
+    1, 3, figsize=(10, 3), gridspec_kw={"width_ratios": [1, 1, 1.1]}
+)
 bins = np.linspace(-5, 5, 26)
 for i, ax in enumerate(axes[:2]):
     ax.hist(class_a[:, i], bins, color=BLUE, alpha=0.6, label="class A")
@@ -487,9 +581,14 @@ axes[2].set_title("Together")
 plt.tight_layout()
 plt.show()
 
-alone = [cross_val_score(KNeighborsClassifier(15), X_pair[:, [i]], y_pair, cv=cv).mean() for i in range(2)]
+alone = [
+    cross_val_score(KNeighborsClassifier(15), X_pair[:, [i]], y_pair, cv=cv).mean()
+    for i in range(2)
+]
 together = cross_val_score(KNeighborsClassifier(15), X_pair, y_pair, cv=cv).mean()
-print(f"KNN with x1 alone {alone[0]:.0%}, x2 alone {alone[1]:.0%}, together {together:.0%}")
+print(
+    f"KNN with x1 alone {alone[0]:.0%}, x2 alone {alone[1]:.0%}, together {together:.0%}"
+)
 
 # %% [markdown]
 # Alone, each column is little better than a coin toss (50%); together,
@@ -526,9 +625,18 @@ while len(chosen) < len(candidates):
         if attribute in chosen:
             continue
         group = chosen + [attribute]  # the attributes chosen so far, plus this one
-        model = Pipeline([("prep", prep([c for c in group if c in NUMERIC],
-                                         [c for c in group if c in CATEGORICAL])),
-                          ("knn", KNeighborsClassifier(15))])  # fmt: skip
+        model = Pipeline(
+            [
+                (
+                    "prep",
+                    prep(
+                        [c for c in group if c in NUMERIC],
+                        [c for c in group if c in CATEGORICAL],
+                    ),
+                ),
+                ("knn", KNeighborsClassifier(15)),
+            ]
+        )
         score = cross_val_score(model, members, y, cv=cv).mean()
         if score > best_score:
             best_attribute, best_score = attribute, score
@@ -543,7 +651,9 @@ best_step = int(np.argmax(steps)) + 1
 ax.scatter([best_step], [max(steps)], s=120, color=RED, zorder=3)
 ax.axhline(baseline, color=GREY, ls="--", lw=1)
 ax.text(9, baseline - 0.004, "all 9 attributes", ha="right", va="top", color=GREY)
-ax.set_xticks(range(1, 10), [f"+{a}" for a in chosen], rotation=35, ha="right", fontsize=8)
+ax.set_xticks(
+    range(1, 10), [f"+{a}" for a in chosen], rotation=35, ha="right", fontsize=8
+)
 ax.set_ylabel("Accuracy (cross-validation)")
 ax.set_title("Forward selection, step by step")
 percent(ax)
@@ -569,13 +679,21 @@ plt.show()
 # %%
 from sklearn.feature_selection import SequentialFeatureSelector
 
-wrapper = Pipeline([
-    ("prep", prep()),
-    ("select", SequentialFeatureSelector(KNeighborsClassifier(15), n_features_to_select=5,
-                                         direction="forward",
-                                         cv=KFold(n_splits=3, shuffle=True, random_state=42))),
-    ("knn", KNeighborsClassifier(15)),
-])  # fmt: skip
+wrapper = Pipeline(
+    [
+        ("prep", prep()),
+        (
+            "select",
+            SequentialFeatureSelector(
+                KNeighborsClassifier(15),
+                n_features_to_select=5,
+                direction="forward",
+                cv=KFold(n_splits=3, shuffle=True, random_state=42),
+            ),
+        ),
+        ("knn", KNeighborsClassifier(15)),
+    ]
+)
 honest = cross_val_score(wrapper, members, y, cv=cv)  # one full search per fold
 wrapper.fit(members, y)
 print(f"Nested estimate with 5 columns: {honest.mean():.1%}")

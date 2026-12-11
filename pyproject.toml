@@ -1,12 +1,54 @@
 # SPDX-FileCopyrightText: 2026 Lisardo Prieto González
 # SPDX-License-Identifier: MIT
 #
-# Lint and format settings for the Python scripts (build.py, figures/src).
-# Not a package: there is nothing to install from here.
+# The Python side of the repository: what build.py, the figures, the
+# notebooks and the checks need, and how the code is checked. Not a package:
+# nothing is installed from here, uv only builds the environment.
+#
+#   uv run build.py all            uv installs Python and these versions first
+#   uv run --group dev build.py lint
+#
+# The same versions are in requirements.txt and requirements-dev.txt, for
+# whoever prefers pip. Pinned on purpose: another version can draw a
+# slightly different SVG, or give a different number on a slide.
+
+[project]
+name = "mlfbdm-slides"
+version = "0"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib==3.11.2",
+    "numpy==2.5.3",
+    "scikit-learn==1.9.1",
+    "scipy==1.18.1",
+    "pandas==3.0.5",
+    "statsmodels==0.15.0",
+    "optuna==5.1.0",
+    "imbalanced-learn==0.14.2",
+    "pyarrow==26.0.1",
+    "ipywidgets==8.1.9",
+    "jupytext==1.19.8",
+    "nbformat==5.11.1",
+    "nbclient==0.11.0",
+    "ipykernel==7.4.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff==0.16.9",
+    "black==26.10.1",
+    "codespell==2.4.3",
+    "reuse==6.3.0",
+    "pre-commit==4.7.0",
+    "pypdf==6.17.0",
+]
+
+[tool.uv]
+package = false  # a set of scripts, not something to install
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]
@@ -16,3 +58,18 @@ known-first-party = ["_common"]
 
 [tool.black]
 line-length = 100
+target-version = ["py312"]
+
+# The notebooks: imports go in the cell that uses them, a value alone on the
+# last line of a cell is how Jupyter shows it, and the exercises import what
+# the student will need. Their lines are formatted to 88 by black (see
+# .pre-commit-config.yaml), so line length is not checked here.
+[tool.ruff.lint.per-file-ignores]
+"notebooks/0*" = ["E402", "E501", "B007", "B018", "B905", "F401", "F811"]
+
+# Typo check of the English material (the Spanish READMEs and CHANGELOG are
+# left out). Ignored: variable names (te, fpr), a surname (Hart, of Cover and
+# Hart) and the edit distance example of 02.1 (sittin).
+[tool.codespell]
+skip = "*.ipynb,*.svg,*.csv,*.pdf,*.otf,*.ttf,*.png,*.jpg,*.bib,*.md,*.txt,build,fonts,.venv"
+ignore-words-list = "te,fpr,hart,sittin"

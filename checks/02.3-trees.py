@@ -4,13 +4,14 @@
 
 import numpy as np
 import pandas as pd
-from _common import COURSE, DATASETS, churn, cv, rents
 from sklearn.dummy import DummyClassifier, DummyRegressor
 from sklearn.model_selection import cross_val_score
 from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
+
+from _common import COURSE, DATASETS, churn, cv, rents
 
 
 def entropy(labels) -> float:
@@ -54,17 +55,24 @@ def compute() -> dict:
     out["tree_depth1"] = cross_val_score(tree(1), X, y, cv=cv()).mean()
     out["trivial"] = cross_val_score(DummyClassifier(), X, y, cv=cv()).mean()
     five = COURSE["churn"]["five"]
-    out["knn"] = cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(15)),
-                                 gym[five], y, cv=cv()).mean()  # fmt: skip
+    out["knn"] = cross_val_score(
+        make_pipeline(StandardScaler(), KNeighborsClassifier(15)), gym[five], y, cv=cv()
+    ).mean()
 
     flats = rents()
     num = COURSE["rents"]["numeric"] + ["lift"]
     Xr, yr = flats[num], flats[COURSE["rents"]["target"]]
     mae = "neg_mean_absolute_error"
-    out["tree_mae"] = -cross_val_score(DecisionTreeRegressor(max_depth=6, random_state=42), Xr, yr,
-                                       cv=cv(), scoring=mae).mean()  # fmt: skip
-    out["knn_mae"] = -cross_val_score(make_pipeline(StandardScaler(), KNeighborsRegressor(5)),
-                                      flats[COURSE["rents"]["numeric"]], yr, cv=cv(), scoring=mae).mean()  # fmt: skip
+    out["tree_mae"] = -cross_val_score(
+        DecisionTreeRegressor(max_depth=6, random_state=42), Xr, yr, cv=cv(), scoring=mae
+    ).mean()
+    out["knn_mae"] = -cross_val_score(
+        make_pipeline(StandardScaler(), KNeighborsRegressor(5)),
+        flats[COURSE["rents"]["numeric"]],
+        yr,
+        cv=cv(),
+        scoring=mae,
+    ).mean()
     out["mean_mae"] = -cross_val_score(DummyRegressor(), Xr, yr, cv=cv(), scoring=mae).mean()
     small = DecisionTreeRegressor(max_depth=2, random_state=42).fit(Xr, yr)
     leaves = [i for i in range(small.tree_.node_count) if small.tree_.children_left[i] == -1]

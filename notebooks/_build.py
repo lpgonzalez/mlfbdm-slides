@@ -67,8 +67,18 @@ def banner(name: str, topic: str, title: str, typst: list[str], fmt: str = BANNE
     """
     out = IMAGES / f"banner-{name}.{fmt}"
     size = ["--ppi", "144"] if fmt == "png" else []
-    cmd = [*typst, "--input", f"topic={topic}", "--input", f"title={title}",
-           "--format", fmt, *size, str(HERE / "banner.typ"), str(out)]  # fmt: skip
+    cmd = [
+        *typst,
+        "--input",
+        f"topic={topic}",
+        "--input",
+        f"title={title}",
+        "--format",
+        fmt,
+        *size,
+        str(HERE / "banner.typ"),
+        str(out),
+    ]
     subprocess.run(cmd, check=True)
     return out
 
@@ -79,8 +89,17 @@ def badges(typst: list[str]) -> None:
     # same everywhere, whatever fonts the computer of the student has.
     for label, (slug, colour) in CALLOUTS.items():
         out = IMAGES / f"badge-{slug}.svg"
-        cmd = [*typst, "--input", f"label={label.rstrip('.')}", "--input", f"fill={colour}",
-               "--format", "svg", str(HERE / "badge.typ"), str(out)]  # fmt: skip
+        cmd = [
+            *typst,
+            "--input",
+            f"label={label.rstrip('.')}",
+            "--input",
+            f"fill={colour}",
+            "--format",
+            "svg",
+            str(HERE / "badge.typ"),
+            str(out),
+        ]
         subprocess.run(cmd, check=True)
 
 
@@ -109,7 +128,8 @@ def callouts(source: str) -> str:
         if m:
             label, rest = m.group(1), m.group(2)
             slug = CALLOUTS[label][0]
-            badge = f'<img src="image:badge-{slug}.svg" alt="{html.escape(label.rstrip("."))}" height="20">'
+            alt = html.escape(label.rstrip("."))
+            badge = f'<img src="image:badge-{slug}.svg" alt="{alt}" height="20">'
             out.append(f"> {badge}<br>")  # the badge on its own line, inside the quote
             out.append(f"> {rest}")  # and the advice right below it
         else:
@@ -137,6 +157,36 @@ def embed(source: str) -> str:
     return re.sub(r"image:([\w.\-]+)", data_uri, source)
 
 
+def split_headings(cells: list) -> list:
+    """Give every heading its own markdown cell, and a rule before each section.
+
+    A heading in the middle of a cell sits right under the paragraph
+    before it, which makes the notebook hard to scan. Each "##" or "###"
+    starts a new cell, and each "##" (a numbered section) gets a horizontal
+    rule on top, so the sections stand apart.
+    """
+    out = []
+    for cell in cells:
+        if cell.cell_type != "markdown":
+            out.append(cell)
+            continue
+        parts, current, fenced = [], [], False
+        for line in cell.source.splitlines():
+            if line.startswith("```"):
+                fenced = not fenced  # a "#" inside a code block is not a heading
+            if not fenced and line.startswith(("## ", "### ")) and any(x.strip() for x in current):
+                parts.append(current)
+                current = []
+            current.append(line)
+        parts.append(current)
+        for part in parts:
+            text = "\n".join(part).strip("\n")
+            if text.startswith("## ") and out:  # not before the title of the notebook
+                text = "---\n\n" + text
+            out.append(nbformat.v4.new_markdown_cell(text))
+    return out
+
+
 def build(src: Path, typst: list[str], fmt: str = BANNER_FORMAT, out: Path | None = None) -> Path:
     """Build one notebook: notebooks/NAME.py becomes notebooks/NAME.ipynb.
 
@@ -152,6 +202,7 @@ def build(src: Path, typst: list[str], fmt: str = BANNER_FORMAT, out: Path | Non
     # The banner goes on top of the first cell, before the title.
     top = f'<img src="image:{img.name}" alt="{topic} {title}" width="100%">\n\n'
     nb.cells[0].source = top + nb.cells[0].source
+    nb.cells = split_headings(nb.cells)
     for number, cell in enumerate(nb.cells, start=1):
         # Fixed identifiers (cell-001, cell-002...): new random ones on every
         # build would show every cell as changed in git.
@@ -166,7 +217,10 @@ def build(src: Path, typst: list[str], fmt: str = BANNER_FORMAT, out: Path | Non
     # The name Colab shows on top of the notebook.
     nb.metadata["colab"] = {"name": f"{name}.ipynb", "provenance": []}
     out = out or src.with_suffix(".ipynb")
-    nbformat.write(nb, out)
+    # LF line endings on every system, so a notebook built on Windows is
+    # byte-identical to one built on Linux.
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
+        nbformat.write(nb, f)
     return out
 
 
@@ -180,5 +234,6 @@ def run(path: Path) -> None:
     from nbclient import NotebookClient
 
     nb = nbformat.read(path, as_version=4)
-    NotebookClient(nb, timeout=900, kernel_name="python3",
-                   resources={"metadata": {"path": str(HERE)}}).execute()  # fmt: skip
+    NotebookClient(
+        nb, timeout=900, kernel_name="python3", resources={"metadata": {"path": str(HERE)}}
+    ).execute()

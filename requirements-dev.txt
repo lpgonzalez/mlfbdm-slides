@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Lisardo Prieto González
+# SPDX-License-Identifier: MIT
+#
+# Tools to check the sources (python build.py lint, the git hooks and
+# releases), on top of requirements.txt. Pinned, so that everybody and every
+# machine check with the same rules.
+# Install with: python -m pip install -r requirements-dev.txt
+-r requirements.txt
+ruff==0.16.9
+black==26.10.1
+codespell==2.4.3
+reuse==6.3.0
+pre-commit==4.7.0
+pypdf==6.17.0

@@ -67,20 +67,22 @@ def load(name):
 BLUE, ORANGE, GREEN, PINK = "#0072B2", "#E69F00", "#009E73", "#CC79A7"
 RED = "#B3470A"  # the accent colour of the slides, for what must stand out
 GREY = "#5A5F78"  # secondary text and reference lines
-plt.rcParams.update({
-    "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, GREEN, PINK]),
-    "axes.spines.top": False,  # no box around the plot: less ink, same data
-    "axes.spines.right": False,
-    "axes.edgecolor": "#DCDFEA",
-    "axes.labelcolor": GREY,
-    "axes.titlecolor": "#000E78",  # titles in UC3M blue, as in the slides
-    "axes.titleweight": "bold",
-    "axes.titlelocation": "left",
-    "xtick.color": GREY,
-    "ytick.color": GREY,
-    "legend.frameon": False,
-    "figure.dpi": 110,
-})
+plt.rcParams.update(
+    {
+        "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, GREEN, PINK]),
+        "axes.spines.top": False,  # no box around the plot: less ink, same data
+        "axes.spines.right": False,
+        "axes.edgecolor": "#DCDFEA",
+        "axes.labelcolor": GREY,
+        "axes.titlecolor": "#000E78",  # titles in UC3M blue, as in the slides
+        "axes.titleweight": "bold",
+        "axes.titlelocation": "left",
+        "xtick.color": GREY,
+        "ytick.color": GREY,
+        "legend.frameon": False,
+        "figure.dpi": 110,
+    }
+)
 
 
 def percent(ax, axis="y"):
@@ -103,7 +105,13 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 gym = load("churn")
-cols = ["tenure_months", "monthly_fee", "visits_per_week", "days_since_last_visit", "complaints_3m"]
+cols = [
+    "tenure_months",
+    "monthly_fee",
+    "visits_per_week",
+    "days_since_last_visit",
+    "complaints_3m",
+]
 X, y = gym[cols], gym["churn"]  # attributes, and the class we want to predict
 
 
@@ -146,8 +154,13 @@ unseen = [cross_val_score(knn(k), X, y, cv=cv).mean() for k in ks]  # on new dat
 fig, ax = plt.subplots(figsize=(7, 3.4))
 ax.plot(ks, seen, color=ORANGE, marker="o", ms=3, label="On the training data (seen)")
 ax.plot(ks, unseen, color=BLUE, marker="s", ms=3, label="On new data (unseen)")
-ax.annotate("memorises: 100%", xy=(1, 1), xytext=(8, 0.97), color=GREY,
-            arrowprops={"arrowstyle": "->", "color": GREY})  # fmt: skip
+ax.annotate(
+    "memorises: 100%",
+    xy=(1, 1),
+    xytext=(8, 0.97),
+    color=GREY,
+    arrowprops={"arrowstyle": "->", "color": GREY},
+)
 ax.set_xlabel("k (number of neighbours)")
 ax.set_ylabel("Accuracy")
 ax.set_title("The training data flatter the model")
@@ -172,7 +185,8 @@ plt.show()
 from sklearn.model_selection import train_test_split
 
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y,
+    X,
+    y,
     test_size=1 / 3,  # a third for testing, the rest for training
     stratify=y,  # same share of cancellations in both parts (section 4)
     random_state=42,  # the same split every time we run the cell
@@ -192,7 +206,8 @@ print(f"Test accuracy: {accuracy:.3f} ({hits} of {len(y_test)} members right)")
 from sklearn.metrics import accuracy_score
 
 y_pred = model.predict(X_test)
-print(accuracy_score(y_test, y_pred), (y_pred == y_test).mean())  # the same number twice
+# the same number twice
+print(accuracy_score(y_test, y_pred), (y_pred == y_test).mean())
 
 # %% [markdown]
 # ### 2.1 How sure is that number?
@@ -202,7 +217,10 @@ print(accuracy_score(y_test, y_pred), (y_pred == y_test).mean())  # the same num
 # 95 times in 100.
 
 # %%
-from statsmodels.stats.proportion import proportion_confint, samplesize_confint_proportion
+from statsmodels.stats.proportion import (
+    proportion_confint,
+    samplesize_confint_proportion,
+)
 
 # Wilson's method behaves well even with few instances or accuracies near 100%.
 low, high = proportion_confint(hits, len(y_test), method="wilson")
@@ -218,15 +236,21 @@ print(f"Test size needed: {samplesize_confint_proportion(0.80, 0.03):.0f}")
 
 # %%
 sizes = np.arange(30, 3001, 10)  # possible sizes of the test set
-margin = [(lambda lo, hi: (hi - lo) / 2)(*proportion_confint(0.8 * n, n, method="wilson"))
-          for n in sizes]  # fmt: skip
+margin = [
+    (lambda lo, hi: (hi - lo) / 2)(*proportion_confint(0.8 * n, n, method="wilson"))
+    for n in sizes
+]
 
 fig, ax = plt.subplots(figsize=(7, 3.2))
 ax.plot(sizes, margin, color=BLUE)
 ax.scatter([len(y_test)], [(high - low) / 2], color=RED, zorder=3)  # our test set
-ax.annotate(f"our test set: {len(y_test)} members, about ±{(high - low) / 2:.0%}",
-            xy=(len(y_test), (high - low) / 2), xytext=(600, 0.09), color=RED,
-            arrowprops={"arrowstyle": "->", "color": RED})  # fmt: skip
+ax.annotate(
+    f"our test set: {len(y_test)} members, about ±{(high - low) / 2:.0%}",
+    xy=(len(y_test), (high - low) / 2),
+    xytext=(600, 0.09),
+    color=RED,
+    arrowprops={"arrowstyle": "->", "color": RED},
+)
 ax.set_xscale("log")  # each tick is about three times the previous one
 ax.set_xticks([30, 100, 300, 1000, 3000], ["30", "100", "300", "1000", "3000"])
 ax.set_xlabel("Members in the test set")
@@ -250,7 +274,8 @@ for seed in range(30):  # a different seed gives a different split
     Xa, Xb, ya, yb = train_test_split(X, y, test_size=1 / 3, random_state=seed)
     results.append(knn().fit(Xa, ya).score(Xb, yb))
 
-jitter = np.random.default_rng(0).uniform(-0.3, 0.3, len(results))  # spread the dots vertically
+# spread the dots vertically
+jitter = np.random.default_rng(0).uniform(-0.3, 0.3, len(results))
 fig, ax = plt.subplots(figsize=(7, 1.9))
 ax.scatter(results, jitter, s=30, color=BLUE, alpha=0.8)
 ax.axvline(np.mean(results), color=RED)
@@ -287,7 +312,9 @@ for fold, (_, test_idx) in enumerate(cv.split(X)):
     grid[fold, test_idx[test_idx < shown]] = 1  # 1 = in the test set this round
 
 fig, ax = plt.subplots(figsize=(7, 1.9))
-ax.imshow(grid, aspect="auto", cmap=ListedColormap([BLUE, ORANGE]), interpolation="none")
+ax.imshow(
+    grid, aspect="auto", cmap=ListedColormap([BLUE, ORANGE]), interpolation="none"
+)
 ax.set_yticks(range(5), [f"Round {i}" for i in range(1, 6)])
 ax.set_xlabel("Members (first 100)")
 ax.set_title("Blue: trains     Orange: tests")
@@ -306,7 +333,9 @@ for fold, (train_idx, test_idx) in enumerate(cv.split(X), start=1):
     model = knn().fit(X.iloc[train_idx], y.iloc[train_idx])  # a fresh model each time
     score = model.score(X.iloc[test_idx], y.iloc[test_idx])
     scores.append(score)
-    print(f"Fold {fold}: trained on {len(train_idx)}, tested on {len(test_idx)}: {score:.3f}")
+    print(
+        f"Fold {fold}: trained on {len(train_idx)}, tested on {len(test_idx)}: {score:.3f}"
+    )
 
 print(f"Mean: {np.mean(scores):.3f} +/- {np.std(scores):.3f}")
 
@@ -327,7 +356,9 @@ print(f"Mean: {scores.mean():.3f} +/- {scores.std():.3f}")
 
 # %%
 fig, ax = plt.subplots(figsize=(7, 2.6))
-ax.axhspan(scores.mean() - scores.std(), scores.mean() + scores.std(), color=BLUE, alpha=0.12)
+ax.axhspan(
+    scores.mean() - scores.std(), scores.mean() + scores.std(), color=BLUE, alpha=0.12
+)
 ax.axhline(scores.mean(), color=BLUE)
 ax.scatter(range(1, 6), scores, s=60, color=BLUE, zorder=3)
 for i, s in enumerate(scores, start=1):
@@ -375,7 +406,9 @@ folds = np.arange(1, 6)
 fig, ax = plt.subplots(figsize=(7, 2.8))
 ax.axhline((y == "yes").mean(), color="black", ls="--", lw=1)
 ax.plot(folds, shares["KFold"], "o", ms=9, color=GREY, label="KFold")
-ax.plot(folds, shares["StratifiedKFold"], "D", ms=8, color=GREEN, label="StratifiedKFold")
+ax.plot(
+    folds, shares["StratifiedKFold"], "D", ms=8, color=GREEN, label="StratifiedKFold"
+)
 ax.set_xticks(folds, [f"Fold {i}" for i in folds])
 ax.set_yticks([0.15, 0.20, 0.25, 0.30])  # dots, not bars: the axis may start above 0
 ax.set_ylabel("Cancellations in the fold")
@@ -489,7 +522,8 @@ Xr, yr = rents[num], rents["rent_eur"]
 metrics = ["neg_mean_absolute_error", "neg_root_mean_squared_error", "r2"]
 models = {
     "KNN, k = 5": make_pipeline(StandardScaler(), KNeighborsRegressor(n_neighbors=5)),
-    "always the mean": DummyRegressor(strategy="mean"),  # the trivial model of regression
+    # the trivial model of regression
+    "always the mean": DummyRegressor(strategy="mean"),
 }
 for name, model in models.items():
     out = cross_validate(model, Xr, yr, cv=cv, scoring=metrics)
@@ -558,8 +592,13 @@ from sklearn.model_selection import ShuffleSplit, learning_curve
 
 train_sizes = [20, 40, 60, 100, 150, 200, 300, 400, 500, 600, 750]
 # Each point: 30 random splits with 250 members for testing, then the mean.
-_, _, test_scores = learning_curve(knn(), X, y, train_sizes=train_sizes,
-                                   cv=ShuffleSplit(30, test_size=0.25, random_state=42))  # fmt: skip
+_, _, test_scores = learning_curve(
+    knn(),
+    X,
+    y,
+    train_sizes=train_sizes,
+    cv=ShuffleSplit(30, test_size=0.25, random_state=42),
+)
 mean, std = test_scores.mean(axis=1), test_scores.std(axis=1)
 
 fig, ax = plt.subplots(figsize=(7, 3.2))
@@ -613,7 +652,8 @@ scores_k1 = None  # TODO: cross_val_score of knn(k=1), with cv=skf
 # %%
 # Exercise 2
 for n in [3, 5, 10]:
-    splitter = None  # TODO: StratifiedKFold with n_splits=n, shuffle=True, random_state=42
+    # TODO: StratifiedKFold with n_splits=n, shuffle=True, random_state=42
+    splitter = None
     # TODO: compute the scores with cross_val_score and print mean and std
 
 

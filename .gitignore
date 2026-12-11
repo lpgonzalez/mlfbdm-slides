@@ -19,3 +19,9 @@ notebooks/*.joblib
 notebooks/app.py
 notebooks/churn_fields.json
 notebooks/streamlit.log
+
+# Files that some figure scripts and tools leave behind.
+catboost_info/
+
+# The environment uv creates (uv run, uv sync).
+.venv/

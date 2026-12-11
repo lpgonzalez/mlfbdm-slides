@@ -34,7 +34,7 @@ SEGMENTS = [
 
 
 def draw(n, spec):
-    (mean, sd) = spec
+    mean, sd = spec
     return r.normal(mean, sd, n)
 
 

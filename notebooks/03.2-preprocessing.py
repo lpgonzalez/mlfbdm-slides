@@ -64,20 +64,22 @@ def load(name):
 BLUE, ORANGE, GREEN, PINK = "#0072B2", "#E69F00", "#009E73", "#CC79A7"
 RED = "#B3470A"  # the accent colour of the slides, for what must stand out
 GREY = "#5A5F78"  # secondary text and reference lines
-plt.rcParams.update({
-    "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, GREEN, PINK]),
-    "axes.spines.top": False,  # no box around the plot: less ink, same data
-    "axes.spines.right": False,
-    "axes.edgecolor": "#DCDFEA",
-    "axes.labelcolor": GREY,
-    "axes.titlecolor": "#000E78",  # titles in UC3M blue, as in the slides
-    "axes.titleweight": "bold",
-    "axes.titlelocation": "left",
-    "xtick.color": GREY,
-    "ytick.color": GREY,
-    "legend.frameon": False,
-    "figure.dpi": 110,
-})
+plt.rcParams.update(
+    {
+        "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, GREEN, PINK]),
+        "axes.spines.top": False,  # no box around the plot: less ink, same data
+        "axes.spines.right": False,
+        "axes.edgecolor": "#DCDFEA",
+        "axes.labelcolor": GREY,
+        "axes.titlecolor": "#000E78",  # titles in UC3M blue, as in the slides
+        "axes.titleweight": "bold",
+        "axes.titlelocation": "left",
+        "xtick.color": GREY,
+        "ytick.color": GREY,
+        "legend.frameon": False,
+        "figure.dpi": 110,
+    }
+)
 
 
 def percent(ax, axis="y"):
@@ -154,7 +156,9 @@ print(gym.isna().sum()[gym.isna().sum() > 0])  # only the columns that have some
 # %%
 days = gym["days_since_last_visit"]
 q1, median, q3 = days.quantile([0.25, 0.5, 0.75])  # quartiles
-print(f"From {days.min()} to {days.max()} days; median {median:.0f}, Q1 {q1:.0f}, Q3 {q3:.0f}")
+print(
+    f"From {days.min()} to {days.max()} days; median {median:.0f}, Q1 {q1:.0f}, Q3 {q3:.0f}"
+)
 
 fig, ax = plt.subplots(figsize=(7, 2.6))
 ax.hist(days, bins=50, color=BLUE)
@@ -179,15 +183,18 @@ from sklearn.preprocessing import MinMaxScaler, RobustScaler, StandardScaler
 
 scaled = {
     "Min-max": (days - days.min()) / (days.max() - days.min()),
-    "Standardisation": (days - days.mean()) / days.std(ddof=0),  # ddof=0: as scikit-learn
+    # ddof=0: as scikit-learn
+    "Standardisation": (days - days.mean()) / days.std(ddof=0),
     "Robust": (days - median) / (q3 - q1),
 }
 sklearn_scalers = [MinMaxScaler(), StandardScaler(), RobustScaler()]
 for (name, values), scaler in zip(scaled.items(), sklearn_scalers):
     by_sklearn = scaler.fit_transform(gym[["days_since_last_visit"]])[:, 0]
     same = np.allclose(values, by_sklearn)  # True if both give the same numbers
-    print(f"{name:16} {values.min():6.2f} to {values.max():5.2f}, "
-          f"negatives {(values < 0).mean():4.0%}, same as scikit-learn: {same}")  # fmt: skip
+    print(
+        f"{name:16} {values.min():6.2f} to {values.max():5.2f}, "
+        f"negatives {(values < 0).mean():4.0%}, same as scikit-learn: {same}"
+    )
 
 # %% [markdown]
 # The same members after each scaler. The orange box is the middle half:
@@ -199,10 +206,20 @@ fig, ax = plt.subplots(figsize=(7, 2.8))
 for row, (name, values) in enumerate(scaled.items()):
     level = 2 - row  # min-max on top
     low, high = values.quantile([0.25, 0.75])
-    ax.add_patch(plt.Rectangle((low, level - 0.3), high - low, 0.6, color=ORANGE, alpha=0.35, lw=0))
+    ax.add_patch(
+        plt.Rectangle(
+            (low, level - 0.3), high - low, 0.6, color=ORANGE, alpha=0.35, lw=0
+        )
+    )
     ax.scatter(values, level + jitter, s=5, color=BLUE, alpha=0.35, lw=0)
-    ax.text(high + 0.25, level + 0.32, f"middle half: {low:.2f} to {high:.2f}", color=GREY,
-            va="center", fontsize=8)  # fmt: skip
+    ax.text(
+        high + 0.25,
+        level + 0.32,
+        f"middle half: {low:.2f} to {high:.2f}",
+        color=GREY,
+        va="center",
+        fontsize=8,
+    )
 ax.set_yticks([2, 1, 0], list(scaled))
 ax.axvline(0, color=GREY, lw=0.6, ls=":")
 ax.set_xlabel("Days since the last visit, after scaling")
@@ -216,13 +233,25 @@ plt.show()
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 
-five = ["tenure_months", "monthly_fee", "visits_per_week", "days_since_last_visit", "complaints_3m"]
+five = [
+    "tenure_months",
+    "monthly_fee",
+    "visits_per_week",
+    "days_since_last_visit",
+    "complaints_3m",
+]
 scaler_results = {
-    name: cross_val_score(make_pipeline(scaler, KNeighborsClassifier(15)), gym[five], y,
-                          cv=cv).mean()  # fmt: skip
+    name: cross_val_score(
+        make_pipeline(scaler, KNeighborsClassifier(15)), gym[five], y, cv=cv
+    ).mean()
     for name, scaler in zip(scaled, sklearn_scalers)
 }
-ax = dots(scaler_results, "KNN, k = 15, with each scaler", highlight="Min-max", xlim=(0.78, 0.84))
+ax = dots(
+    scaler_results,
+    "KNN, k = 15, with each scaler",
+    highlight="Min-max",
+    xlim=(0.78, 0.84),
+)
 ax.set_xlabel("Accuracy (cross-validation)")
 plt.show()
 
@@ -266,8 +295,9 @@ print(f"Cancel rate with age:    {(y[~no_age] == 'yes').mean():.0%}")
 complete = gym.dropna(subset=["age"])  # only the members with an age
 knn = make_pipeline(StandardScaler(), KNeighborsClassifier(15))
 deleting = {
-    "Delete the rows (948 members)": cross_val_score(knn, complete[six], complete["churn"],
-                                                     cv=cv).mean(),  # fmt: skip
+    "Delete the rows (948 members)": cross_val_score(
+        knn, complete[six], complete["churn"], cv=cv
+    ).mean(),
     "Delete the column (no age)": cross_val_score(knn, gym[five], y, cv=cv).mean(),
 }
 for name, score in deleting.items():
@@ -285,7 +315,8 @@ for name, score in deleting.items():
 # goes **inside** the pipeline, before scaling:
 
 # %%
-from sklearn.experimental import enable_iterative_imputer  # noqa: F401  (still experimental)
+# enable_iterative_imputer: IterativeImputer is still experimental
+from sklearn.experimental import enable_iterative_imputer  # noqa: F401
 from sklearn.impute import IterativeImputer, SimpleImputer
 
 imputers = {
@@ -295,8 +326,12 @@ imputers = {
     "A model (multivariate)": IterativeImputer(random_state=42),
 }
 imputation = {
-    name: cross_val_score(make_pipeline(imputer, StandardScaler(), KNeighborsClassifier(15)),
-                          gym[six], y, cv=cv).mean()  # fmt: skip
+    name: cross_val_score(
+        make_pipeline(imputer, StandardScaler(), KNeighborsClassifier(15)),
+        gym[six],
+        y,
+        cv=cv,
+    ).mean()
     for name, imputer in imputers.items()
 }
 imputation["(Deleting the column)"] = deleting["Delete the column (no age)"]
@@ -327,7 +362,8 @@ with_gaps.loc[hidden, "size_m2"] = np.nan
 print(f"Sizes hidden: {hidden.sum()} of {len(rents)} flats")
 
 true_size = rents["size_m2"]
-by_median = SimpleImputer(strategy="median").fit_transform(with_gaps)[:, 0]  # column 0: size
+# column 0: size
+by_median = SimpleImputer(strategy="median").fit_transform(with_gaps)[:, 0]
 by_model = IterativeImputer(random_state=42).fit_transform(with_gaps)[:, 0]
 for name, filled in [("Median", by_median), ("Helper model", by_model)]:
     error = np.abs(filled[hidden] - true_size[hidden]).mean()  # only the hidden ones
@@ -340,12 +376,24 @@ for name, filled in [("Median", by_median), ("Helper model", by_model)]:
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
-for ax, (name, filled, colour) in zip(axes, [("Median", by_median, GREY),
-                                             ("Helper model", by_model, GREEN)]):  # fmt: skip
-    ax.scatter(rents.loc[hidden, "rooms"], true_size[hidden], s=14, color=BLUE, alpha=0.6,
-               label="true size")  # fmt: skip
-    ax.scatter(rents.loc[hidden, "rooms"] + 0.15, filled[hidden], s=14, color=colour,
-               label="filled in")  # shifted right, not to hide the true ones  # fmt: skip
+for ax, (name, filled, colour) in zip(
+    axes, [("Median", by_median, GREY), ("Helper model", by_model, GREEN)]
+):
+    ax.scatter(
+        rents.loc[hidden, "rooms"],
+        true_size[hidden],
+        s=14,
+        color=BLUE,
+        alpha=0.6,
+        label="true size",
+    )
+    ax.scatter(
+        rents.loc[hidden, "rooms"] + 0.15,
+        filled[hidden],
+        s=14,
+        color=colour,
+        label="filled in",
+    )  # shifted right, not to hide the true ones
     ax.set_xlabel("Rooms")
     ax.set_title(name)
     ax.legend(loc="upper left")
@@ -363,17 +411,35 @@ from sklearn.neighbors import KNeighborsRegressor
 
 mae = "neg_mean_absolute_error"
 rent_mae = {
-    "Median": -cross_val_score(make_pipeline(SimpleImputer(strategy="median"), StandardScaler(),
-                                             KNeighborsRegressor(10)),
-                               with_gaps, yr, cv=cv, scoring=mae).mean(),  # fmt: skip
-    "Helper model": -cross_val_score(make_pipeline(IterativeImputer(random_state=42),
-                                                   StandardScaler(), KNeighborsRegressor(10)),
-                                     with_gaps, yr, cv=cv, scoring=mae).mean(),  # fmt: skip
-    "No gaps (true sizes)": -cross_val_score(make_pipeline(StandardScaler(),
-                                                           KNeighborsRegressor(10)),
-                                             rents[num], yr, cv=cv, scoring=mae).mean(),  # fmt: skip
+    "Median": -cross_val_score(
+        make_pipeline(
+            SimpleImputer(strategy="median"), StandardScaler(), KNeighborsRegressor(10)
+        ),
+        with_gaps,
+        yr,
+        cv=cv,
+        scoring=mae,
+    ).mean(),
+    "Helper model": -cross_val_score(
+        make_pipeline(
+            IterativeImputer(random_state=42), StandardScaler(), KNeighborsRegressor(10)
+        ),
+        with_gaps,
+        yr,
+        cv=cv,
+        scoring=mae,
+    ).mean(),
+    "No gaps (true sizes)": -cross_val_score(
+        make_pipeline(StandardScaler(), KNeighborsRegressor(10)),
+        rents[num],
+        yr,
+        cv=cv,
+        scoring=mae,
+    ).mean(),
 }
-ax = dots(rent_mae, "Rent MAE, KNN k = 10 (lower is better)", fmt="{:.0f} €", colour=GREEN)
+ax = dots(
+    rent_mae, "Rent MAE, KNN k = 10 (lower is better)", fmt="{:.0f} €", colour=GREEN
+)
 plt.show()
 
 # %% [markdown]
@@ -390,15 +456,19 @@ plt.show()
 two_gaps = with_gaps.copy()
 hidden_rooms = rng.random(len(rents)) < 0.2  # another 20%, chosen independently
 two_gaps.loc[hidden_rooms, "rooms"] = np.nan
-print(f"Rooms hidden: {hidden_rooms.sum()}; flats missing both: {(hidden & hidden_rooms).sum()}")
+print(
+    f"Rooms hidden: {hidden_rooms.sum()}; flats missing both: {(hidden & hidden_rooms).sum()}"
+)
 
 rounds = IterativeImputer(random_state=42).fit(two_gaps)
 by_rounds = rounds.transform(two_gaps)[:, 0]
 by_median2 = SimpleImputer(strategy="median").fit_transform(two_gaps)[:, 0]
 print(f"Converged in {rounds.n_iter_} rounds (at most 10 by default)\n")
 
-for name, group in [("only size missing", hidden & ~hidden_rooms),
-                    ("size and rooms missing", hidden & hidden_rooms)]:  # fmt: skip
+for name, group in [
+    ("only size missing", hidden & ~hidden_rooms),
+    ("size and rooms missing", hidden & hidden_rooms),
+]:
     median_error = np.abs(by_median2[group] - true_size[group]).mean()
     rounds_error = np.abs(by_rounds[group] - true_size[group]).mean()
     print(f"{name:23} median {median_error:4.1f} m²   rounds {rounds_error:4.1f} m²")
@@ -417,7 +487,8 @@ for name, group in [("only size missing", hidden & ~hidden_rooms),
 # ### 4.1 Integer encoding
 
 # %%
-codes, order = pd.factorize(gym["signup_weekday"])  # a number per category, in order of appearance
+# a number per category, in order of appearance
+codes, order = pd.factorize(gym["signup_weekday"])
 print(dict(zip(order, range(len(order)))))
 
 # %% [markdown]
@@ -433,7 +504,9 @@ from sklearn.preprocessing import OneHotEncoder
 
 encoder = OneHotEncoder(sparse_output=False)  # sparse_output=False: a normal table
 onehot = encoder.fit_transform(gym[["contract"]])
-pd.DataFrame(onehot, columns=encoder.get_feature_names_out(), index=gym["customer_id"]).head(3)
+pd.DataFrame(
+    onehot, columns=encoder.get_feature_names_out(), index=gym["customer_id"]
+).head(3)
 
 # %% [markdown]
 # Right for categories with no order. The problem: an attribute with 200
@@ -449,7 +522,8 @@ from sklearn.preprocessing import OrdinalEncoder
 
 sizes = pd.DataFrame({"size": ["M", "S", "L", "M"]})
 print(OrdinalEncoder().fit_transform(sizes).ravel())  # alphabetical: L 0, M 1, S 2
-print(OrdinalEncoder(categories=[["S", "M", "L"]]).fit_transform(sizes).ravel())  # S 0, M 1, L 2
+# S 0, M 1, L 2
+print(OrdinalEncoder(categories=[["S", "M", "L"]]).fit_transform(sizes).ravel())
 
 # %% [markdown]
 # ### 4.4 Cyclical attributes: sine and cosine
@@ -461,7 +535,8 @@ print(OrdinalEncoder(categories=[["S", "M", "L"]]).fit_transform(sizes).ravel())
 
 # %%
 week = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-day_number = gym["signup_weekday"].map({d: i for i, d in enumerate(week)})  # Monday 0 ... Sunday 6
+# Monday 0 ... Sunday 6
+day_number = gym["signup_weekday"].map({d: i for i, d in enumerate(week)})
 gym["weekday_sin"] = np.sin(2 * np.pi * day_number / 7)  # 7: the period, a week
 gym["weekday_cos"] = np.cos(2 * np.pi * day_number / 7)
 
@@ -472,7 +547,8 @@ ax.plot(np.sin(circle), np.cos(circle), color="#DCDFEA")
 ax.scatter(np.sin(angle), np.cos(angle), s=60, color=BLUE, zorder=3)
 for a, d in zip(angle, week):
     ax.text(1.22 * np.sin(a), 1.22 * np.cos(a), d, ha="center", va="center")
-ax.plot(np.sin(angle[[6, 0]]), np.cos(angle[[6, 0]]), color=RED, lw=2)  # Sunday to Monday
+# Sunday to Monday
+ax.plot(np.sin(angle[[6, 0]]), np.cos(angle[[6, 0]]), color=RED, lw=2)
 ax.set_aspect("equal")
 ax.set_xlim(-1.5, 1.5)
 ax.set_ylim(-1.5, 1.5)
@@ -533,7 +609,8 @@ from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import TargetEncoder
 
 no_distance = ["size_m2", "rooms", "floor", "year_built", "lift"]
-appearance = {d: i for i, d in enumerate(pd.unique(rents["district"]))}  # order of appearance
+# order of appearance
+appearance = {d: i for i, d in enumerate(pd.unique(rents["district"]))}
 rents["district_code"] = rents["district"].map(appearance)
 
 
@@ -558,21 +635,31 @@ encodings = {
     "Integer, alphabetical": OrdinalEncoder(),
     "Integer, order of appearance": "code",
     "One-hot (5 columns)": OneHotEncoder(),
-    "Target encoding": TargetEncoder(target_type="continuous", cv=KFold(5, shuffle=True, random_state=42)),
+    "Target encoding": TargetEncoder(
+        target_type="continuous", cv=KFold(5, shuffle=True, random_state=42)
+    ),
     "Frequency": FrequencyEncoder(),
 }
 encoding_mae = {}
 for name, encoder in encodings.items():
-    steps = [("num", "passthrough", no_distance)]  # passthrough: the columns as they are
+    # passthrough: the columns as they are
+    steps = [("num", "passthrough", no_distance)]
     if encoder == "code":
         steps.append(("district", "passthrough", ["district_code"]))
     elif encoder is not None:
         steps.append(("district", encoder, ["district"]))
-    model = make_pipeline(ColumnTransformer(steps), StandardScaler(), KNeighborsRegressor(10))
+    model = make_pipeline(
+        ColumnTransformer(steps), StandardScaler(), KNeighborsRegressor(10)
+    )
     encoding_mae[name] = -cross_val_score(model, rents, yr, cv=cv, scoring=mae).mean()
 
-ax = dots(encoding_mae, "District encodings, rent MAE (lower is better)", fmt="{:.0f} €",
-          colour=GREEN, highlight="Left out")  # fmt: skip
+ax = dots(
+    encoding_mae,
+    "District encodings, rent MAE (lower is better)",
+    fmt="{:.0f} €",
+    colour=GREEN,
+    highlight="Left out",
+)
 plt.show()
 
 # %% [markdown]
@@ -611,13 +698,29 @@ selected = SelectKBest(f_classif, k=10).fit_transform(noise, y_small)
 leaky = cross_val_score(KNeighborsClassifier(5), selected, y_small, cv=skf)
 
 # Right: the selection is a step of the pipeline, redone inside each fold.
-honest = cross_val_score(make_pipeline(SelectKBest(f_classif, k=10), KNeighborsClassifier(5)),
-                         noise, y_small, cv=skf)  # fmt: skip
+honest = cross_val_score(
+    make_pipeline(SelectKBest(f_classif, k=10), KNeighborsClassifier(5)),
+    noise,
+    y_small,
+    cv=skf,
+)
 
 fig, ax = plt.subplots(figsize=(7, 2.8))
 folds = np.arange(1, 6)
-ax.bar(folds - 0.2, leaky, width=0.38, color=RED, label=f"Selecting with all the data: {leaky.mean():.0%}")
-ax.bar(folds + 0.2, honest, width=0.38, color=BLUE, label=f"Selecting inside each fold: {honest.mean():.0%}")
+ax.bar(
+    folds - 0.2,
+    leaky,
+    width=0.38,
+    color=RED,
+    label=f"Selecting with all the data: {leaky.mean():.0%}",
+)
+ax.bar(
+    folds + 0.2,
+    honest,
+    width=0.38,
+    color=BLUE,
+    label=f"Selecting inside each fold: {honest.mean():.0%}",
+)
 ax.hlines(0.5, 0.4, 5.6, color=GREY, ls="--", lw=1)  # stops before the label
 ax.text(5.75, 0.5, "a coin\ntoss", va="center", color=GREY)  # to the right of the bars
 ax.set_xticks(folds, [f"Fold {i}" for i in folds])
@@ -637,8 +740,12 @@ plt.show()
 
 # %%
 scaled_all = StandardScaler().fit_transform(gym[five])  # wrong: sees all the members
-print(f"Scaling before splitting:  {cross_val_score(KNeighborsClassifier(15), scaled_all, y, cv=cv).mean():.1%}")
-print(f"Scaling inside the folds: {cross_val_score(knn, gym[five], y, cv=cv).mean():.1%}")
+print(
+    f"Scaling before splitting:  {cross_val_score(KNeighborsClassifier(15), scaled_all, y, cv=cv).mean():.1%}"
+)
+print(
+    f"Scaling inside the folds: {cross_val_score(knn, gym[five], y, cv=cv).mean():.1%}"
+)
 
 # %% [markdown]
 # No visible gain from leaking here: the scaler sees the test attributes,
@@ -666,7 +773,9 @@ print(imputer.transform(new_members).ravel())  # the gap gets the TRAINING media
 # ### 6.1 A first pipeline
 
 # %%
-first = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), KNeighborsClassifier(15))
+first = make_pipeline(
+    SimpleImputer(strategy="median"), StandardScaler(), KNeighborsClassifier(15)
+)
 print(f"{cross_val_score(first, gym[six], y, cv=cv).mean():.3f}")
 
 # %% [markdown]
@@ -683,16 +792,26 @@ print(f"{cross_val_score(first, gym[six], y, cv=cv).mean():.3f}")
 # %%
 from sklearn.pipeline import Pipeline
 
-numeric_cols = ["age", "tenure_months", "monthly_fee", "visits_per_week",
-                "days_since_last_visit", "complaints_3m"]  # fmt: skip
+numeric_cols = [
+    "age",
+    "tenure_months",
+    "monthly_fee",
+    "visits_per_week",
+    "days_since_last_visit",
+    "complaints_3m",
+]
 categorical_cols = ["contract", "payment", "signup_weekday"]
 
-numeric = Pipeline([("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())])
-prep = ColumnTransformer([
-    ("num", numeric, numeric_cols),
-    # handle_unknown="ignore": a category never seen in training becomes all zeros.
-    ("cat", OneHotEncoder(handle_unknown="ignore"), categorical_cols),
-])
+numeric = Pipeline(
+    [("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())]
+)
+prep = ColumnTransformer(
+    [
+        ("num", numeric, numeric_cols),
+        # handle_unknown="ignore": a category never seen in training becomes all zeros.
+        ("cat", OneHotEncoder(handle_unknown="ignore"), categorical_cols),
+    ]
+)
 model = Pipeline([("prep", prep), ("knn", KNeighborsClassifier(15))])
 # The table as it comes, without the class (and without the columns of 4.4).
 members = gym.drop(columns=["churn", "weekday_sin", "weekday_cos"])
@@ -726,7 +845,8 @@ print(len(prep.get_feature_names_out()), list(prep.get_feature_names_out()))
 from sklearn.model_selection import GridSearchCV
 
 grid = {
-    "prep__num__scale": [StandardScaler(), RobustScaler()],  # a whole step as a hyper-parameter
+    # a whole step as a hyper-parameter
+    "prep__num__scale": [StandardScaler(), RobustScaler()],
     "knn__n_neighbors": [5, 15, 31, 61],
 }
 search = GridSearchCV(model, grid, cv=KFold(n_splits=3, shuffle=True, random_state=42))
@@ -750,17 +870,29 @@ import joblib
 artifact = {
     "model": search.best_estimator_,  # the whole pipeline, trained with all the members
     "accuracy": float(outer.mean()),  # the nested estimate, to show to users
-    "versions": {"scikit-learn": version("scikit-learn")},  # to load it with the same version
+    # to load it with the same version
+    "versions": {"scikit-learn": version("scikit-learn")},
 }
 joblib.dump(artifact, "churn_model.joblib")  # a file next to this notebook
 
 # Another day, another program:
 loaded = joblib.load("churn_model.joblib")
-new = pd.DataFrame([{
-    "customer_id": "C1001", "age": None, "tenure_months": 3, "contract": "monthly",
-    "monthly_fee": 52.0, "payment": "card", "visits_per_week": 0.5,
-    "days_since_last_visit": 25, "complaints_3m": 2, "signup_weekday": "Mon",
-}])  # fmt: skip
+new = pd.DataFrame(
+    [
+        {
+            "customer_id": "C1001",
+            "age": None,
+            "tenure_months": 3,
+            "contract": "monthly",
+            "monthly_fee": 52.0,
+            "payment": "card",
+            "visits_per_week": 0.5,
+            "days_since_last_visit": 25,
+            "complaints_3m": 2,
+            "signup_weekday": "Mon",
+        }
+    ]
+)
 print(loaded["versions"], f"{loaded['accuracy']:.3f}")
 print(loaded["model"].predict(new), loaded["model"].predict_proba(new).round(2))
 
@@ -798,30 +930,57 @@ X_all, y_all = gym.drop(columns="churn"), gym["churn"]
 # 2. Explore: types, gaps, categories, the class (sections 1 and 3, topic 02.1).
 
 # 3. Pipeline: preprocessing + model, in one object.
-pipeline = Pipeline([
-    ("prep", ColumnTransformer([
-        ("num", Pipeline([("impute", SimpleImputer(strategy="median")),
-                          ("scale", StandardScaler())]), numeric_cols),
-        ("cat", OneHotEncoder(handle_unknown="ignore"), categorical_cols),
-    ])),
-    ("knn", KNeighborsClassifier()),
-])  # fmt: skip
+pipeline = Pipeline(
+    [
+        (
+            "prep",
+            ColumnTransformer(
+                [
+                    (
+                        "num",
+                        Pipeline(
+                            [
+                                ("impute", SimpleImputer(strategy="median")),
+                                ("scale", StandardScaler()),
+                            ]
+                        ),
+                        numeric_cols,
+                    ),
+                    ("cat", OneHotEncoder(handle_unknown="ignore"), categorical_cols),
+                ]
+            ),
+        ),
+        ("knn", KNeighborsClassifier()),
+    ]
+)
 
 # 4. Hyper-parameter search: tunes every step of the pipeline (inner evaluation).
-search = GridSearchCV(pipeline,
-                      {"prep__num__scale": [StandardScaler(), RobustScaler()],
-                       "knn__n_neighbors": [5, 15, 31, 61]},
-                      cv=KFold(n_splits=3, shuffle=True, random_state=42))  # fmt: skip
+search = GridSearchCV(
+    pipeline,
+    {
+        "prep__num__scale": [StandardScaler(), RobustScaler()],
+        "knn__n_neighbors": [5, 15, 31, 61],
+    },
+    cv=KFold(n_splits=3, shuffle=True, random_state=42),
+)
 
 # 5. Outer evaluation: estimates how the whole method will do.
-expected = cross_val_score(search, X_all, y_all, cv=KFold(n_splits=5, shuffle=True, random_state=42))
+expected = cross_val_score(
+    search, X_all, y_all, cv=KFold(n_splits=5, shuffle=True, random_state=42)
+)
 
 # 6. Final model: the same search, once more, on all the data.
 search.fit(X_all, y_all)
 
 # 7. Model file: the whole pipeline, plus what the app needs to show.
-joblib.dump({"model": search.best_estimator_, "accuracy": float(expected.mean()),
-             "versions": {"scikit-learn": version("scikit-learn")}}, "churn_model.joblib")  # fmt: skip
+joblib.dump(
+    {
+        "model": search.best_estimator_,
+        "accuracy": float(expected.mean()),
+        "versions": {"scikit-learn": version("scikit-learn")},
+    },
+    "churn_model.joblib",
+)
 print(f"Expected accuracy {expected.mean():.3f}, chosen {search.best_params_}")
 
 # %% [markdown]
@@ -837,7 +996,8 @@ print(f"Expected accuracy {expected.mean():.3f}, chosen {search.best_params_}")
 # %%
 # Exercise 1
 noise_50 = np.random.default_rng(42).standard_normal((100, 50))
-leaky_50 = None  # TODO: SelectKBest(f_classif, k=10).fit_transform(...), then cross_val_score
+# TODO: SelectKBest(f_classif, k=10).fit_transform(...), then cross_val_score
+leaky_50 = None
 honest_50 = None  # TODO: the pipeline version, as in section 5.1
 # TODO: print both means
 
@@ -854,7 +1014,8 @@ honest_50 = None  # TODO: the pipeline version, as in section 5.1
 with_distance = no_distance + ["distance_centre_km"]
 for name, steps in [
     ("no district", [("num", "passthrough", with_distance)]),
-    ("one-hot district", None),  # TODO: the same, plus ("district", OneHotEncoder(), ["district"])
+    # TODO: the same, plus ("district", OneHotEncoder(), ["district"])
+    ("one-hot district", None),
 ]:
     pass  # TODO: build the pipeline as in 4.6 and print its MAE
 
@@ -873,7 +1034,8 @@ for name, steps in [
 # Exercise 3
 from sklearn.impute import KNNImputer
 
-by_neighbours = None  # TODO: KNNImputer(n_neighbors=5).fit_transform(with_gaps[["size_m2", "rooms"]])[:, 0]
+# TODO: KNNImputer(n_neighbors=5).fit_transform(with_gaps[["size_m2", "rooms"]])[:, 0]
+by_neighbours = None
 # TODO: print(np.abs(by_neighbours[hidden] - true_size[hidden]).mean())
 
 

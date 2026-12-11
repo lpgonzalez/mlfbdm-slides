@@ -67,12 +67,21 @@ def noise(rows: int) -> pd.DataFrame:
     return pd.DataFrame(values, columns=[f"noise_{i}" for i in range(spec["columns"])])
 
 
-def prep(numeric: list[str] | None = None, categorical: list[str] | None = None) -> ColumnTransformer:
+def prep(
+    numeric: list[str] | None = None, categorical: list[str] | None = None
+) -> ColumnTransformer:
     """The preprocessing of 03.2: impute and scale, one-hot encode."""
     numeric = COURSE["churn"]["numeric"] if numeric is None else numeric
     categorical = COURSE["churn"]["categorical"] if categorical is None else categorical
-    return ColumnTransformer([
-        ("num", Pipeline([("impute", SimpleImputer(strategy="median")),
-                          ("scale", StandardScaler())]), numeric),
-        ("cat", OneHotEncoder(handle_unknown="ignore"), categorical),
-    ])  # fmt: skip
+    return ColumnTransformer(
+        [
+            (
+                "num",
+                Pipeline(
+                    [("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())]
+                ),
+                numeric,
+            ),
+            ("cat", OneHotEncoder(handle_unknown="ignore"), categorical),
+        ]
+    )

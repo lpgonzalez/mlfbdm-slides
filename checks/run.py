@@ -64,7 +64,9 @@ def check(name: str) -> int:
             print(f"  CHANGED   {number}: {name}.json says {item['shown']}, the code gives {got}")
             failed += 1
         elif item.get("in_deck", item["shown"]) not in deck:
-            print(f"  NOT FOUND {number}: '{item.get('in_deck', item['shown'])}' is not in the deck")
+            print(
+                f"  NOT FOUND {number}: '{item.get('in_deck', item['shown'])}' is not in the deck"
+            )
             failed += 1
     extra = set(values) - {item["id"] for item in expected["numbers"]}
     for number in sorted(extra):

@@ -6,8 +6,8 @@ import warnings
 from pathlib import Path
 
 import numpy as np
-from matplotlib.patches import Patch
 import pandas as pd
+from matplotlib.patches import Patch
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
@@ -25,10 +25,19 @@ INK = "#1B1E33"
 
 gym = pd.read_csv(DATA / "churn" / "churn.csv")
 y = (gym["churn"] == "yes").astype(int)
-num = ["age", "tenure_months", "monthly_fee", "visits_per_week", "days_since_last_visit", "complaints_3m"]
+num = [
+    "age",
+    "tenure_months",
+    "monthly_fee",
+    "visits_per_week",
+    "days_since_last_visit",
+    "complaints_3m",
+]
 cat = ["contract", "payment", "signup_weekday"]
 numeric = Pipeline([("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())])
-prep = ColumnTransformer([("num", numeric, num), ("cat", OneHotEncoder(handle_unknown="ignore"), cat)])
+prep = ColumnTransformer(
+    [("num", numeric, num), ("cat", OneHotEncoder(handle_unknown="ignore"), cat)]
+)
 cv = StratifiedKFold(5, shuffle=True, random_state=42)
 
 
@@ -68,7 +77,9 @@ ax.plot([0, 1], [0, 1], color=MUTED, ls=":", lw=1.2, label="Trivial model (AUC 0
 for t, mk in [(0.5, "o"), (0.2, "s")]:
     tpr, fpr = (p_lr[y == 1] >= t).mean(), (p_lr[y == 0] >= t).mean()
     ax.scatter(fpr, tpr, color=INK, marker=mk, zorder=3, s=30)
-    ax.annotate(f"threshold {t}", (fpr, tpr), xytext=(8, -12), textcoords="offset points", fontsize=9)
+    ax.annotate(
+        f"threshold {t}", (fpr, tpr), xytext=(8, -12), textcoords="offset points", fontsize=9
+    )
 ax.set_xlabel("False positive rate (1 - TNR)")
 ax.set_ylabel("True positive rate (TPR)")
 ax.set_xlim(0, 1)
@@ -88,20 +99,45 @@ rows = [
     ("SMOTE", stays, cancels, stays - cancels),
 ]
 fig, ax = plt.subplots(figsize=(6.0, 2.6))
-for i, (name, s, l, synth) in enumerate(rows):
+for i, (name, s, lo, synth) in enumerate(rows):
     yy = len(rows) - 1 - i
     ax.barh(yy + 0.18, s, height=0.34, color=MUTED, alpha=0.45)
-    ax.barh(yy - 0.18, l, height=0.34, color=C[1], alpha=0.75)
+    ax.barh(yy - 0.18, lo, height=0.34, color=C[1], alpha=0.75)
     if synth:
-        ax.barh(yy - 0.18, synth, left=l, height=0.34, color=C[1], alpha=0.3, hatch="///", edgecolor=C[1])
+        ax.barh(
+            yy - 0.18,
+            synth,
+            left=lo,
+            height=0.34,
+            color=C[1],
+            alpha=0.3,
+            hatch="///",
+            edgecolor=C[1],
+        )
     ax.text(s + 10, yy + 0.18, str(s), va="center", fontsize=9)
     copies = " (copies)" if name == "Oversampling" else ""
-    label = f"{l} + {synth} synthetic" if synth else f"{l if name != 'Oversampling' else stays}{copies}"
-    ax.text((l + synth if synth else (stays if name == "Oversampling" else l)) + 10, yy - 0.18, label, va="center", fontsize=9)
+    label = (
+        f"{lo} + {synth} synthetic"
+        if synth
+        else f"{lo if name != 'Oversampling' else stays}{copies}"
+    )
+    ax.text(
+        (lo + synth if synth else (stays if name == "Oversampling" else lo)) + 10,
+        yy - 0.18,
+        label,
+        va="center",
+        fontsize=9,
+    )
 ax.set_yticks(range(len(rows)), [r[0] for r in reversed(rows)])
 ax.set_xlim(0, 1200)
 ax.set_xlabel("Members in the training data")
-ax.legend(handles=[Patch(color=MUTED, alpha=0.45, label="Stays"), Patch(color=C[1], alpha=0.75, label="Cancels")],
-          loc="upper right", fontsize=8)
+ax.legend(
+    handles=[
+        Patch(color=MUTED, alpha=0.45, label="Stays"),
+        Patch(color=C[1], alpha=0.75, label="Cancels"),
+    ],
+    loc="upper right",
+    fontsize=8,
+)
 ds_title(ax, "Overfit Gym", "rare version")
 save(fig, "imb_resampling")

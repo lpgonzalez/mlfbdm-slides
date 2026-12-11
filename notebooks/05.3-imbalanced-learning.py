@@ -84,20 +84,22 @@ def load(name):
 BLUE, ORANGE, GREEN, PINK = "#0072B2", "#E69F00", "#009E73", "#CC79A7"
 RED = "#B3470A"  # the accent colour of the slides, for what must stand out
 GREY = "#5A5F78"  # secondary text and reference lines
-plt.rcParams.update({
-    "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, GREEN, PINK]),
-    "axes.spines.top": False,  # no box around the plot: less ink, same data
-    "axes.spines.right": False,
-    "axes.edgecolor": "#DCDFEA",
-    "axes.labelcolor": GREY,
-    "axes.titlecolor": "#000E78",  # titles in UC3M blue, as in the slides
-    "axes.titleweight": "bold",
-    "axes.titlelocation": "left",
-    "xtick.color": GREY,
-    "ytick.color": GREY,
-    "legend.frameon": False,
-    "figure.dpi": 110,
-})
+plt.rcParams.update(
+    {
+        "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, GREEN, PINK]),
+        "axes.spines.top": False,  # no box around the plot: less ink, same data
+        "axes.spines.right": False,
+        "axes.edgecolor": "#DCDFEA",
+        "axes.labelcolor": GREY,
+        "axes.titlecolor": "#000E78",  # titles in UC3M blue, as in the slides
+        "axes.titleweight": "bold",
+        "axes.titlelocation": "left",
+        "xtick.color": GREY,
+        "ytick.color": GREY,
+        "legend.frameon": False,
+        "figure.dpi": 110,
+    }
+)
 
 
 def percent(ax, axis="y"):
@@ -121,18 +123,34 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-NUMERIC = ["age", "tenure_months", "monthly_fee", "visits_per_week",
-           "days_since_last_visit", "complaints_3m"]  # fmt: skip
+NUMERIC = [
+    "age",
+    "tenure_months",
+    "monthly_fee",
+    "visits_per_week",
+    "days_since_last_visit",
+    "complaints_3m",
+]
 CATEGORICAL = ["contract", "payment", "signup_weekday"]
 
 
 def prep():
     """The preprocessing of topic 03.2: impute and scale, one-hot encode."""
-    return ColumnTransformer([
-        ("num", Pipeline([("impute", SimpleImputer(strategy="median")),
-                          ("scale", StandardScaler())]), NUMERIC),
-        ("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL),
-    ])  # fmt: skip
+    return ColumnTransformer(
+        [
+            (
+                "num",
+                Pipeline(
+                    [
+                        ("impute", SimpleImputer(strategy="median")),
+                        ("scale", StandardScaler()),
+                    ]
+                ),
+                NUMERIC,
+            ),
+            ("cat", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL),
+        ]
+    )
 
 
 # %% [markdown]
@@ -175,8 +193,9 @@ from sklearn.dummy import DummyClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 
-X_tr, X_te, y_tr, y_te = train_test_split(rare.drop(columns="churn"), y_rare, test_size=0.3,
-                                          stratify=y_rare, random_state=42)  # fmt: skip
+X_tr, X_te, y_tr, y_te = train_test_split(
+    rare.drop(columns="churn"), y_rare, test_size=0.3, stratify=y_rare, random_state=42
+)
 trivial = DummyClassifier(strategy="most_frequent").fit(X_tr, y_tr)
 knn = Pipeline([("prep", prep()), ("knn", KNeighborsClassifier(15))]).fit(X_tr, y_tr)
 
@@ -209,9 +228,13 @@ from sklearn.model_selection import KFold, StratifiedKFold
 
 X_rare = rare.drop(columns="churn")
 fold_counts = {}
-for name, splitter in [("KFold", KFold(5, shuffle=True, random_state=42)),
-                       ("StratifiedKFold", StratifiedKFold(5, shuffle=True, random_state=42))]:  # fmt: skip
-    fold_counts[name] = [(y_rare.iloc[test] == "yes").sum() for _, test in splitter.split(X_rare, y_rare)]
+for name, splitter in [
+    ("KFold", KFold(5, shuffle=True, random_state=42)),
+    ("StratifiedKFold", StratifiedKFold(5, shuffle=True, random_state=42)),
+]:
+    fold_counts[name] = [
+        (y_rare.iloc[test] == "yes").sum() for _, test in splitter.split(X_rare, y_rare)
+    ]
 pd.DataFrame(fold_counts, index=[f"Fold {i}" for i in range(1, 6)]).T
 
 # %% [markdown]
@@ -227,12 +250,20 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import RepeatedStratifiedKFold, cross_val_score
 
 repeated = RepeatedStratifiedKFold(n_splits=5, n_repeats=5, random_state=42)
-weighted_lr = Pipeline([("prep", prep()),
-                        ("lr", LogisticRegression(max_iter=1000, class_weight="balanced"))])  # fmt: skip
-fold_scores = cross_val_score(weighted_lr, X_rare, y_rare, cv=repeated, scoring="balanced_accuracy")
+weighted_lr = Pipeline(
+    [
+        ("prep", prep()),
+        ("lr", LogisticRegression(max_iter=1000, class_weight="balanced")),
+    ]
+)
+fold_scores = cross_val_score(
+    weighted_lr, X_rare, y_rare, cv=repeated, scoring="balanced_accuracy"
+)
 
 fig, ax = plt.subplots(figsize=(7, 1.9))
-ax.scatter(fold_scores, np.random.default_rng(0).uniform(-0.3, 0.3, 25), s=30, color=BLUE)
+ax.scatter(
+    fold_scores, np.random.default_rng(0).uniform(-0.3, 0.3, 25), s=30, color=BLUE
+)
 ax.axvline(fold_scores.mean(), color=RED)
 ax.text(fold_scores.mean(), 0.42, f" mean {fold_scores.mean():.3f}", color=RED)
 ax.set_ylim(-0.5, 0.8)
@@ -240,7 +271,9 @@ ax.set_yticks([])
 ax.spines["left"].set_visible(False)
 ax.set_xlabel("Balanced accuracy of each of the 25 test folds")
 plt.show()
-print(f"From {fold_scores.min():.2f} to {fold_scores.max():.2f}; standard deviation {fold_scores.std():.2f}")
+print(
+    f"From {fold_scores.min():.2f} to {fold_scores.max():.2f}; standard deviation {fold_scores.std():.2f}"
+)
 
 # %% [markdown]
 # One fold alone could say 0.60 or 0.86 for the same model. The mean of
@@ -262,8 +295,12 @@ print(f"From {fold_scores.min():.2f} to {fold_scores.max():.2f}; standard deviat
 from sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix
 
 members = gym.drop(columns="churn")
-G_tr, G_te, g_tr, g_te = train_test_split(members, y, test_size=0.3, stratify=y, random_state=42)
-knn_gym = Pipeline([("prep", prep()), ("knn", KNeighborsClassifier(15))]).fit(G_tr, g_tr)
+G_tr, G_te, g_tr, g_te = train_test_split(
+    members, y, test_size=0.3, stratify=y, random_state=42
+)
+knn_gym = Pipeline([("prep", prep()), ("knn", KNeighborsClassifier(15))]).fit(
+    G_tr, g_tr
+)
 pred = knn_gym.predict(G_te)
 
 # labels=["yes", "no"]: the positive class first. Without it, scikit-learn
@@ -273,8 +310,9 @@ matrix = confusion_matrix(g_te, pred, labels=["yes", "no"])
 print(matrix)
 
 fig, ax = plt.subplots(figsize=(4, 3.4))
-ConfusionMatrixDisplay(matrix, display_labels=["cancels", "stays"]).plot(ax=ax, cmap="Blues",
-                                                                         colorbar=False)  # fmt: skip
+ConfusionMatrixDisplay(matrix, display_labels=["cancels", "stays"]).plot(
+    ax=ax, cmap="Blues", colorbar=False
+)
 ax.set_xlabel("Predicted")
 ax.set_ylabel("Real")
 ax.set_title(f"KNN on 300 test members ({(pred == g_te).mean():.0%} accuracy)")
@@ -314,8 +352,10 @@ print(f"Precision:         {tp}/{tp + fp} = {precision:.2f}")
 # %%
 from sklearn.metrics import balanced_accuracy_score, classification_report
 
-print(f"Balanced accuracy by hand: {(recall + specificity) / 2:.3f}, "
-      f"with scikit-learn: {balanced_accuracy_score(g_te, pred):.3f}")  # fmt: skip
+print(
+    f"Balanced accuracy by hand: {(recall + specificity) / 2:.3f}, "
+    f"with scikit-learn: {balanced_accuracy_score(g_te, pred):.3f}"
+)
 print(f"F1 by hand: {2 * precision * recall / (precision + recall):.2f}\n")
 print(classification_report(g_te, pred))
 
@@ -343,9 +383,13 @@ print(classification_report(g_te, pred))
 from sklearn.metrics import make_scorer, recall_score
 
 recall_yes = make_scorer(recall_score, pos_label="yes")  # "yes" is the positive class
-knn_cv = cross_val_score(Pipeline([("prep", prep()), ("knn", KNeighborsClassifier(15))]),
-                         members, y, cv=StratifiedKFold(5, shuffle=True, random_state=42),
-                         scoring=recall_yes)  # fmt: skip
+knn_cv = cross_val_score(
+    Pipeline([("prep", prep()), ("knn", KNeighborsClassifier(15))]),
+    members,
+    y,
+    cv=StratifiedKFold(5, shuffle=True, random_state=42),
+    scoring=recall_yes,
+)
 print(f"KNN recall, 5-fold cross-validation: {knn_cv.mean():.2f}")
 
 # %% [markdown]
@@ -359,15 +403,19 @@ print(f"KNN recall, 5-fold cross-validation: {knn_cv.mean():.2f}")
 # **0.5 or more**: that is the threshold. Three real members of the test:
 
 # %%
-proba = knn_gym.predict_proba(G_te)[:, list(knn_gym.classes_).index("yes")]  # column of "yes"
+# column of "yes"
+proba = knn_gym.predict_proba(G_te)[:, list(knn_gym.classes_).index("yes")]
 three = G_te["customer_id"].isin(["C0176", "C0419", "C0607"]).to_numpy()
-pd.DataFrame({
-    "member": G_te["customer_id"][three],
-    "neighbours who cancelled": (proba[three] * 15).round().astype(int).astype(str) + " of 15",
-    "probability": proba[three].round(2),
-    "at 0.5 says": np.where(proba[three] >= 0.5, "cancels", "stays"),
-    "really": g_te[three].map({"yes": "cancelled", "no": "stayed"}),
-})  # fmt: skip
+pd.DataFrame(
+    {
+        "member": G_te["customer_id"][three],
+        "neighbours who cancelled": (proba[three] * 15).round().astype(int).astype(str)
+        + " of 15",
+        "probability": proba[three].round(2),
+        "at 0.5 says": np.where(proba[three] >= 0.5, "cancels", "stays"),
+        "really": g_te[three].map({"yes": "cancelled", "no": "stayed"}),
+    }
+)
 
 # %% [markdown]
 # C0419 had 6 of 15 neighbours who cancelled (0.40): below 0.5, so
@@ -379,7 +427,9 @@ fig, axes = plt.subplots(1, 2, figsize=(8, 3.2))
 for ax, threshold in zip(axes, [0.5, 0.3]):
     decided = np.where(proba >= threshold, "yes", "no")  # our own threshold
     m = confusion_matrix(g_te, decided, labels=["yes", "no"])
-    ConfusionMatrixDisplay(m, display_labels=["cancels", "stays"]).plot(ax=ax, cmap="Blues", colorbar=False)
+    ConfusionMatrixDisplay(m, display_labels=["cancels", "stays"]).plot(
+        ax=ax, cmap="Blues", colorbar=False
+    )
     tpr, tnr = m[0, 0] / m[0].sum(), m[1, 1] / m[1].sum()
     ax.set_title(f"Threshold {threshold}: TPR {tpr:.2f}, TNR {tnr:.2f}", fontsize=10)
     ax.set_xlabel("Predicted")
@@ -405,8 +455,13 @@ y01 = (y == "yes").astype(int)  # 1 = cancels: simpler for curves and scores
 skf = StratifiedKFold(5, shuffle=True, random_state=42)
 lr = Pipeline([("prep", prep()), ("lr", LogisticRegression(max_iter=1000))])
 p_lr = cross_val_predict(lr, members, y01, cv=skf, method="predict_proba")[:, 1]
-p_knn = cross_val_predict(Pipeline([("prep", prep()), ("knn", KNeighborsClassifier(15))]),
-                          members, y01, cv=skf, method="predict_proba")[:, 1]  # fmt: skip
+p_knn = cross_val_predict(
+    Pipeline([("prep", prep()), ("knn", KNeighborsClassifier(15))]),
+    members,
+    y01,
+    cv=skf,
+    method="predict_proba",
+)[:, 1]
 
 bins = np.linspace(0, 1, 26)
 fig, ax = plt.subplots(figsize=(7, 3))
@@ -447,7 +502,9 @@ plt.show()
 
 for t in [0.5, 0.2]:
     tpr, tnr = (p_lr[y01 == 1] >= t).mean(), (p_lr[y01 == 0] < t).mean()
-    print(f"Threshold {t}: TPR {tpr:.2f}, TNR {tnr:.2f}, balanced accuracy {(tpr + tnr) / 2:.3f}")
+    print(
+        f"Threshold {t}: TPR {tpr:.2f}, TNR {tnr:.2f}, balanced accuracy {(tpr + tnr) / 2:.3f}"
+    )
 
 # %% [markdown]
 # ### 3.3 The ROC curve: every threshold at once
@@ -461,14 +518,21 @@ for t in [0.5, 0.2]:
 from sklearn.metrics import roc_auc_score, roc_curve
 
 fig, ax = plt.subplots(figsize=(4.8, 4.2))
-for p, name, colour in [(p_lr, "Logistic regression", BLUE), (p_knn, "KNN, k = 15", GREEN)]:
+for p, name, colour in [
+    (p_lr, "Logistic regression", BLUE),
+    (p_knn, "KNN, k = 15", GREEN),
+]:
     fpr, tpr, _ = roc_curve(y01, p)
-    ax.plot(fpr, tpr, color=colour, lw=2, label=f"{name} (AUC {roc_auc_score(y01, p):.2f})")
+    ax.plot(
+        fpr, tpr, color=colour, lw=2, label=f"{name} (AUC {roc_auc_score(y01, p):.2f})"
+    )
 ax.plot([0, 1], [0, 1], color=GREY, ls=":", label="Trivial model (AUC 0.50)")
 for t, marker in [(0.5, "o"), (0.2, "s")]:
     point = ((p_lr[y01 == 0] >= t).mean(), (p_lr[y01 == 1] >= t).mean())
     ax.scatter(*point, color="black", marker=marker, zorder=3)
-    ax.annotate(f"threshold {t}", point, xytext=(8, -12), textcoords="offset points", fontsize=8)
+    ax.annotate(
+        f"threshold {t}", point, xytext=(8, -12), textcoords="offset points", fontsize=8
+    )
 ax.set_xlabel("False positive rate (1 - TNR)")
 ax.set_ylabel("True positive rate (TPR)")
 ax.set_aspect("equal")
@@ -484,7 +548,9 @@ plt.show()
 # %%
 cancel_scores, stay_scores = p_lr[y01 == 1], p_lr[y01 == 0]
 pairs = cancel_scores[:, None] > stay_scores[None, :]  # 229 x 771 comparisons
-print(f"Share of pairs ranked right: {pairs.mean():.3f}   AUC: {roc_auc_score(y01, p_lr):.3f}")
+print(
+    f"Share of pairs ranked right: {pairs.mean():.3f}   AUC: {roc_auc_score(y01, p_lr):.3f}"
+)
 
 # %% [markdown]
 # The same number. The AUC judges the **ranking**, whatever the threshold.
@@ -499,10 +565,17 @@ print(f"Share of pairs ranked right: {pairs.mean():.3f}   AUC: {roc_auc_score(y0
 from sklearn.model_selection import cross_validate
 
 y_rare01 = (y_rare == "yes").astype(int)
-out = cross_validate(weighted_lr, X_rare, y_rare01, cv=repeated,
-                     scoring=["roc_auc", "recall", "precision", "average_precision"])  # fmt: skip
-print(f"AUC {out['test_roc_auc'].mean():.2f}   recall {out['test_recall'].mean():.2f}   "
-      f"precision {out['test_precision'].mean():.2f}")  # fmt: skip
+out = cross_validate(
+    weighted_lr,
+    X_rare,
+    y_rare01,
+    cv=repeated,
+    scoring=["roc_auc", "recall", "precision", "average_precision"],
+)
+print(
+    f"AUC {out['test_roc_auc'].mean():.2f}   recall {out['test_recall'].mean():.2f}   "
+    f"precision {out['test_precision'].mean():.2f}"
+)
 
 # %% [markdown]
 # A good AUC and a good recall, but a precision of about 0.17: of every 6
@@ -515,8 +588,13 @@ print(f"AUC {out['test_roc_auc'].mean():.2f}   recall {out['test_recall'].mean()
 # %%
 from sklearn.metrics import precision_recall_curve
 
-p_rare = cross_val_predict(weighted_lr, X_rare, y_rare01, cv=StratifiedKFold(5, shuffle=True, random_state=42),
-                           method="predict_proba")[:, 1]  # fmt: skip
+p_rare = cross_val_predict(
+    weighted_lr,
+    X_rare,
+    y_rare01,
+    cv=StratifiedKFold(5, shuffle=True, random_state=42),
+    method="predict_proba",
+)[:, 1]
 prec, rec, _ = precision_recall_curve(y_rare01, p_rare)
 fig, ax = plt.subplots(figsize=(5, 3.2))
 ax.plot(rec, prec, color=BLUE, lw=2)
@@ -524,7 +602,9 @@ ax.axhline(y_rare01.mean(), color=GREY, ls=":")
 ax.text(0.02, y_rare01.mean() + 0.03, "trivial model", color=GREY)
 ax.set_xlabel("Recall (cancellations found)")
 ax.set_ylabel("Precision (flagged who cancel)")
-ax.set_title(f"Rare version: average precision {out['test_average_precision'].mean():.2f}")
+ax.set_title(
+    f"Rare version: average precision {out['test_average_precision'].mean():.2f}"
+)
 plt.show()
 
 # %% [markdown]
@@ -541,10 +621,14 @@ plt.show()
 from sklearn.model_selection import TunedThresholdClassifierCV
 
 lr.fit(G_tr, g_tr)  # logistic regression, threshold 0.5
-tuned = TunedThresholdClassifierCV(lr, scoring="balanced_accuracy", cv=5).fit(G_tr, g_tr)
+tuned = TunedThresholdClassifierCV(lr, scoring="balanced_accuracy", cv=5).fit(
+    G_tr, g_tr
+)
 print(f"Chosen threshold: {tuned.best_threshold_:.2f}")
-print(f"Test balanced accuracy: {balanced_accuracy_score(g_te, lr.predict(G_te)):.3f} at 0.5, "
-      f"{balanced_accuracy_score(g_te, tuned.predict(G_te)):.3f} tuned")  # fmt: skip
+print(
+    f"Test balanced accuracy: {balanced_accuracy_score(g_te, lr.predict(G_te)):.3f} at 0.5, "
+    f"{balanced_accuracy_score(g_te, tuned.predict(G_te)):.3f} tuned"
+)
 
 # %% [markdown]
 # From 0.5 to 0.21, and balanced accuracy from 0.739 to 0.824, without
@@ -581,9 +665,13 @@ from sklearn.utils.class_weight import compute_class_weight
 for name, labels in [("Overfit Gym", y), ("Rare version", y_rare)]:
     n, n_cancel, n_stay = len(labels), (labels == "yes").sum(), (labels == "no").sum()
     by_hand = n / (2 * n_stay), n / (2 * n_cancel)
-    by_sklearn = compute_class_weight("balanced", classes=np.array(["no", "yes"]), y=labels)
-    print(f"{name:13} stays {by_hand[0]:.2f}, cancels {by_hand[1]:.2f}   "
-          f"(scikit-learn: {by_sklearn.round(2)})")  # fmt: skip
+    by_sklearn = compute_class_weight(
+        "balanced", classes=np.array(["no", "yes"]), y=labels
+    )
+    print(
+        f"{name:13} stays {by_hand[0]:.2f}, cancels {by_hand[1]:.2f}   "
+        f"(scikit-learn: {by_sklearn.round(2)})"
+    )
 
 # %% [markdown]
 # In the rare version a cancellation counts like 19 stays. In code, one
@@ -612,9 +700,23 @@ for row, (name, sampler) in enumerate(samplers.items()):
     labels = y_rare if sampler is None else sampler.fit_resample(encoded, y_rare)[1]
     stays, cancels = (labels == "no").sum(), (labels == "yes").sum()
     ax.barh(row, stays, color=BLUE, height=0.6)
-    ax.barh(row, cancels, left=stays, color=ORANGE, height=0.6,
-            hatch="//" if name == "SMOTE" else None, edgecolor="white")  # hatched: synthetic  # fmt: skip
-    ax.text(stays + cancels + 15, row, f"{stays} stay, {cancels} cancel", va="center", color=GREY)
+    ax.barh(
+        row,
+        cancels,
+        left=stays,
+        color=ORANGE,
+        height=0.6,
+        # hatched: synthetic
+        hatch="//" if name == "SMOTE" else None,
+        edgecolor="white",
+    )
+    ax.text(
+        stays + cancels + 15,
+        row,
+        f"{stays} stay, {cancels} cancel",
+        va="center",
+        color=GREY,
+    )
 ax.set_yticks(range(4), list(samplers))
 ax.invert_yaxis()
 ax.set_xlim(0, 2200)
@@ -633,13 +735,27 @@ plt.show()
 two = ["days_since_last_visit", "visits_per_week"]
 pair = StandardScaler().fit_transform(rare[two].to_numpy())
 new_X, new_y = SMOTE(random_state=42).fit_resample(pair, y_rare.to_numpy())
-synthetic = new_X[len(pair):]  # SMOTE appends the new points at the end
+synthetic = new_X[len(pair) :]  # SMOTE appends the new points at the end
 
 fig, ax = plt.subplots(figsize=(6, 4))
-ax.scatter(*pair[y_rare.to_numpy() == "no"].T, s=8, color=BLUE, alpha=0.25, label="stays")
-ax.scatter(*synthetic.T, s=10, color=ORANGE, alpha=0.35, marker="x", label="synthetic cancellation")
-ax.scatter(*pair[y_rare.to_numpy() == "yes"].T, s=40, color=RED, edgecolor="white",
-           label="real cancellation (40)")  # fmt: skip
+ax.scatter(
+    *pair[y_rare.to_numpy() == "no"].T, s=8, color=BLUE, alpha=0.25, label="stays"
+)
+ax.scatter(
+    *synthetic.T,
+    s=10,
+    color=ORANGE,
+    alpha=0.35,
+    marker="x",
+    label="synthetic cancellation",
+)
+ax.scatter(
+    *pair[y_rare.to_numpy() == "yes"].T,
+    s=40,
+    color=RED,
+    edgecolor="white",
+    label="real cancellation (40)",
+)
 ax.set_xlabel("Days since last visit (scaled)")
 ax.set_ylabel("Visits per week (scaled)")
 ax.legend(loc="upper right", fontsize=8)
@@ -659,7 +775,7 @@ plt.show()
 names = prep().fit(X_rare).get_feature_names_out()
 onehot = np.array([n.startswith("cat__") for n in names])  # the one-hot columns
 smote_X, smote_y = SMOTE(random_state=42).fit_resample(encoded, y_rare)
-created = smote_X[len(encoded):][:, onehot]  # the synthetic rows, one-hot columns only
+created = smote_X[len(encoded) :][:, onehot]  # the synthetic rows, one-hot columns only
 impossible = ~np.isin(created, [0, 1]).all(axis=1)  # some value that is not 0 or 1
 print(f"Synthetic cancellations with an impossible value: {impossible.mean():.0%}")
 
@@ -677,19 +793,39 @@ from imblearn.pipeline import Pipeline as ImbPipeline
 # SMOTENC works on the raw columns: first fill the gaps of age, and keep
 # the categories as text. Columns 0 to 5 are then numeric, 6 to 8
 # categorical (the identifier is left out).
-raw = ColumnTransformer([("num", SimpleImputer(strategy="median"), NUMERIC),
-                         ("cat", "passthrough", CATEGORICAL)])  # fmt: skip
-smotenc_knn = ImbPipeline([
-    ("raw", raw),
-    ("smote", SMOTENC(categorical_features=[6, 7, 8], random_state=42)),
-    ("prep", ColumnTransformer([("num", StandardScaler(), list(range(6))),
-                                ("cat", OneHotEncoder(handle_unknown="ignore"), [6, 7, 8])])),
-    ("knn", KNeighborsClassifier(15)),
-])  # fmt: skip
-smote_knn = ImbPipeline([("prep", prep()), ("smote", SMOTE(random_state=42)),
-                         ("knn", KNeighborsClassifier(15))])  # fmt: skip
+raw = ColumnTransformer(
+    [
+        ("num", SimpleImputer(strategy="median"), NUMERIC),
+        ("cat", "passthrough", CATEGORICAL),
+    ]
+)
+smotenc_knn = ImbPipeline(
+    [
+        ("raw", raw),
+        ("smote", SMOTENC(categorical_features=[6, 7, 8], random_state=42)),
+        (
+            "prep",
+            ColumnTransformer(
+                [
+                    ("num", StandardScaler(), list(range(6))),
+                    ("cat", OneHotEncoder(handle_unknown="ignore"), [6, 7, 8]),
+                ]
+            ),
+        ),
+        ("knn", KNeighborsClassifier(15)),
+    ]
+)
+smote_knn = ImbPipeline(
+    [
+        ("prep", prep()),
+        ("smote", SMOTE(random_state=42)),
+        ("knn", KNeighborsClassifier(15)),
+    ]
+)
 for name, model in [("SMOTE", smote_knn), ("SMOTENC", smotenc_knn)]:
-    score = cross_val_score(model, X_rare, y_rare, cv=repeated, scoring="balanced_accuracy").mean()
+    score = cross_val_score(
+        model, X_rare, y_rare, cv=repeated, scoring="balanced_accuracy"
+    ).mean()
     print(f"KNN with {name:8} balanced accuracy {score:.3f}")
 
 # %% [markdown]
@@ -708,12 +844,24 @@ for name, model in [("SMOTE", smote_knn), ("SMOTENC", smotenc_knn)]:
 
 # %%
 X_enc = prep().fit_transform(X_rare)  # (preprocessing outside, only for this demo)
-X_over, y_over = RandomOverSampler(random_state=42).fit_resample(X_enc, y_rare)  # wrong: before splitting
-leaky = cross_val_score(KNeighborsClassifier(15), X_over, y_over, cv=repeated,
-                        scoring="balanced_accuracy").mean()  # fmt: skip
-right = cross_val_score(ImbPipeline([("prep", prep()), ("over", RandomOverSampler(random_state=42)),
-                                     ("knn", KNeighborsClassifier(15))]),
-                        X_rare, y_rare, cv=repeated, scoring="balanced_accuracy").mean()  # fmt: skip
+# wrong: before splitting
+X_over, y_over = RandomOverSampler(random_state=42).fit_resample(X_enc, y_rare)
+leaky = cross_val_score(
+    KNeighborsClassifier(15), X_over, y_over, cv=repeated, scoring="balanced_accuracy"
+).mean()
+right = cross_val_score(
+    ImbPipeline(
+        [
+            ("prep", prep()),
+            ("over", RandomOverSampler(random_state=42)),
+            ("knn", KNeighborsClassifier(15)),
+        ]
+    ),
+    X_rare,
+    y_rare,
+    cv=repeated,
+    scoring="balanced_accuracy",
+).mean()
 print(f"Oversampling before splitting: {leaky:.3f}")
 print(f"Oversampling inside the pipeline: {right:.3f}")
 
@@ -742,38 +890,68 @@ def build(model, strategy):
     if strategy == "Class weights":
         if not hasattr(model, "class_weight"):
             return None  # KNN has no class weights
-        return ImbPipeline([("prep", prep()), ("m", model.set_params(class_weight="balanced"))])
+        return ImbPipeline(
+            [("prep", prep()), ("m", model.set_params(class_weight="balanced"))]
+        )
     if strategy == "Threshold (tuned)":
-        return TunedThresholdClassifierCV(ImbPipeline([("prep", prep()), ("m", model)]),
-                                          scoring="balanced_accuracy", cv=5)  # fmt: skip
-    sampler = {"Undersampling": RandomUnderSampler(random_state=42),
-               "Oversampling": RandomOverSampler(random_state=42),
-               "SMOTE": SMOTE(random_state=42)}.get(strategy)  # fmt: skip
-    steps = [("prep", prep())] + ([("resample", sampler)] if sampler else []) + [("m", model)]
+        return TunedThresholdClassifierCV(
+            ImbPipeline([("prep", prep()), ("m", model)]),
+            scoring="balanced_accuracy",
+            cv=5,
+        )
+    sampler = {
+        "Undersampling": RandomUnderSampler(random_state=42),
+        "Oversampling": RandomOverSampler(random_state=42),
+        "SMOTE": SMOTE(random_state=42),
+    }.get(strategy)
+    steps = (
+        [("prep", prep())]
+        + ([("resample", sampler)] if sampler else [])
+        + [("m", model)]
+    )
     return ImbPipeline(steps)
 
 
 from sklearn.base import clone  # noqa: E402
 
-models = {"Logistic regression": LogisticRegression(max_iter=1000),
-          "KNN, k = 15": KNeighborsClassifier(15),
-          "Random forest": RandomForestClassifier(200, random_state=42)}  # fmt: skip
-strategies = ["Nothing", "Class weights", "Undersampling", "Oversampling", "SMOTE", "Threshold (tuned)"]
+models = {
+    "Logistic regression": LogisticRegression(max_iter=1000),
+    "KNN, k = 15": KNeighborsClassifier(15),
+    "Random forest": RandomForestClassifier(200, random_state=42),
+}
+strategies = [
+    "Nothing",
+    "Class weights",
+    "Undersampling",
+    "Oversampling",
+    "SMOTE",
+    "Threshold (tuned)",
+]
 table = pd.DataFrame(index=strategies, columns=list(models), dtype=float)
 for model_name, model in models.items():
     for strategy in strategies:
         pipeline = build(clone(model), strategy)  # clone: a fresh, untrained copy
         if pipeline is not None:
             table.loc[strategy, model_name] = cross_val_score(
-                pipeline, X_rare, y_rare01, cv=repeated, scoring="balanced_accuracy").mean()
+                pipeline, X_rare, y_rare01, cv=repeated, scoring="balanced_accuracy"
+            ).mean()
 
 fig, ax = plt.subplots(figsize=(6.5, 3.6))
-ax.imshow(table.to_numpy(dtype=float), cmap="Blues", vmin=0.45, vmax=0.85, aspect="auto")
+ax.imshow(
+    table.to_numpy(dtype=float), cmap="Blues", vmin=0.45, vmax=0.85, aspect="auto"
+)
 for i in range(len(strategies)):
     for j in range(len(models)):
         value = table.iloc[i, j]
         text = "no option" if np.isnan(value) else f"{value:.3f}"
-        ax.text(j, i, text, ha="center", va="center", color="white" if value > 0.7 else "black")
+        ax.text(
+            j,
+            i,
+            text,
+            ha="center",
+            va="center",
+            color="white" if value > 0.7 else "black",
+        )
 ax.set_xticks(range(3), list(models))
 ax.set_yticks(range(len(strategies)), strategies)
 ax.set_title("Balanced accuracy on the rare version")
@@ -796,10 +974,21 @@ table.round(3)
 
 # %%
 auc_by_strategy = {
-    strategy: cross_val_score(build(LogisticRegression(max_iter=1000), strategy), X_rare, y_rare01,
-                              cv=repeated, scoring="roc_auc").mean()
-    for strategy in ["Nothing", "Class weights", "Undersampling", "Oversampling", "SMOTE"]
-}  # fmt: skip
+    strategy: cross_val_score(
+        build(LogisticRegression(max_iter=1000), strategy),
+        X_rare,
+        y_rare01,
+        cv=repeated,
+        scoring="roc_auc",
+    ).mean()
+    for strategy in [
+        "Nothing",
+        "Class weights",
+        "Undersampling",
+        "Oversampling",
+        "SMOTE",
+    ]
+}
 for strategy, auc in auc_by_strategy.items():
     print(f"{strategy:15} AUC {auc:.3f}")
 
@@ -828,17 +1017,33 @@ for strategy, auc in auc_by_strategy.items():
 # %%
 from sklearn.model_selection import GridSearchCV
 
-recipe = ImbPipeline([("prep", prep()), ("resample", "passthrough"),
-                      ("lr", LogisticRegression(max_iter=1000))])  # fmt: skip
+recipe = ImbPipeline(
+    [
+        ("prep", prep()),
+        ("resample", "passthrough"),
+        ("lr", LogisticRegression(max_iter=1000)),
+    ]
+)
 search = GridSearchCV(
     recipe,
-    {"resample": ["passthrough", RandomUnderSampler(random_state=42), SMOTE(random_state=42)],
-     "lr__class_weight": [None, "balanced"]},
+    {
+        "resample": [
+            "passthrough",
+            RandomUnderSampler(random_state=42),
+            SMOTE(random_state=42),
+        ],
+        "lr__class_weight": [None, "balanced"],
+    },
     scoring="balanced_accuracy",  # 1. the measure, chosen first
     cv=StratifiedKFold(5, shuffle=True, random_state=42),
-)  # fmt: skip
-outer = cross_val_score(search, X_rare, y_rare01, cv=StratifiedKFold(5, shuffle=True, random_state=1),
-                        scoring="balanced_accuracy")  # 2. nested, stratified  # fmt: skip
+)
+outer = cross_val_score(
+    search,
+    X_rare,
+    y_rare01,
+    cv=StratifiedKFold(5, shuffle=True, random_state=1),
+    scoring="balanced_accuracy",
+)  # 2. nested, stratified
 search.fit(X_rare, y_rare01)  # the final model
 print(f"Expected balanced accuracy {outer.mean():.3f}; chosen {search.best_params_}")
 
@@ -855,7 +1060,8 @@ print(f"Expected balanced accuracy {outer.mean():.3f}; chosen {search.best_param
 
 # %%
 # Exercise 1
-forest = None  # TODO: RandomForestClassifier(200, min_samples_leaf=10, class_weight="balanced", random_state=42)
+# TODO: RandomForestClassifier(200, min_samples_leaf=10, class_weight="balanced", random_state=42)
+forest = None
 # TODO: cross_val_score of ImbPipeline([("prep", prep()), ("m", forest)]) on X_rare, y_rare01,
 #       cv=repeated, scoring="balanced_accuracy"; compare with min_samples_leaf=1
 

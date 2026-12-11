@@ -69,20 +69,22 @@ def load(name):
 BLUE, ORANGE, GREEN, PINK = "#0072B2", "#E69F00", "#009E73", "#CC79A7"
 RED = "#B3470A"  # the accent colour of the slides, for what must stand out
 GREY = "#5A5F78"  # secondary text and reference lines
-plt.rcParams.update({
-    "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, GREEN, PINK]),
-    "axes.spines.top": False,  # no box around the plot: less ink, same data
-    "axes.spines.right": False,
-    "axes.edgecolor": "#DCDFEA",
-    "axes.labelcolor": GREY,
-    "axes.titlecolor": "#000E78",  # titles in UC3M blue, as in the slides
-    "axes.titleweight": "bold",
-    "axes.titlelocation": "left",
-    "xtick.color": GREY,
-    "ytick.color": GREY,
-    "legend.frameon": False,
-    "figure.dpi": 110,
-})
+plt.rcParams.update(
+    {
+        "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, GREEN, PINK]),
+        "axes.spines.top": False,  # no box around the plot: less ink, same data
+        "axes.spines.right": False,
+        "axes.edgecolor": "#DCDFEA",
+        "axes.labelcolor": GREY,
+        "axes.titlecolor": "#000E78",  # titles in UC3M blue, as in the slides
+        "axes.titleweight": "bold",
+        "axes.titlelocation": "left",
+        "xtick.color": GREY,
+        "ytick.color": GREY,
+        "legend.frameon": False,
+        "figure.dpi": 110,
+    }
+)
 
 
 def percent(ax, axis="y"):
@@ -131,8 +133,11 @@ flowers.sample(5, random_state=42)  # five flowers at random
 # %%
 fig, ax = plt.subplots(figsize=(5, 3.5))
 for species, group in flowers.groupby("species"):  # one colour per species
-    ax.scatter(group["petal length (cm)"], group["petal width (cm)"], s=18, label=species)
-ax.scatter(4.9, 1.6, s=150, marker="*", color="black", label="new flower")  # the one to classify
+    ax.scatter(
+        group["petal length (cm)"], group["petal width (cm)"], s=18, label=species
+    )
+# the one to classify
+ax.scatter(4.9, 1.6, s=150, marker="*", color="black", label="new flower")
 ax.set_xlabel("Petal length (cm)")
 ax.set_ylabel("Petal width (cm)")
 ax.legend()
@@ -145,7 +150,8 @@ plt.show()
 # %%
 from sklearn.neighbors import KNeighborsClassifier
 
-X_iris = flowers[["petal length (cm)", "petal width (cm)"]]  # attributes (what we measure)
+# attributes (what we measure)
+X_iris = flowers[["petal length (cm)", "petal width (cm)"]]
 y_iris = flowers["species"]  # class (what we want to predict)
 
 knn = KNeighborsClassifier(n_neighbors=5)  # 1. choose the model
@@ -204,7 +210,11 @@ gym.dtypes  # the type of each column: numbers (int64, float64) or text (object)
 # %%
 numeric = gym.select_dtypes("number").columns.tolist()
 # Text columns, except the identifier (no information) and the class itself.
-categorical = [c for c in gym.select_dtypes(exclude="number").columns if c not in ("customer_id", "churn")]
+categorical = [
+    c
+    for c in gym.select_dtypes(exclude="number").columns
+    if c not in ("customer_id", "churn")
+]
 print("Numeric:    ", numeric)
 print("Categorical:", categorical)
 
@@ -247,8 +257,14 @@ missing[missing > 0]  # only the columns that have some
 fig, axes = plt.subplots(2, 3, figsize=(11, 5.5))
 for ax, col in zip(axes.flat, numeric):  # one small plot per numeric attribute
     for label, colour in [("no", BLUE), ("yes", ORANGE)]:  # stays, then cancels
-        ax.hist(gym.loc[gym["churn"] == label, col].dropna(), bins=20, alpha=0.6,
-                color=colour, label=f"churn = {label}", density=True)  # fmt: skip
+        ax.hist(
+            gym.loc[gym["churn"] == label, col].dropna(),
+            bins=20,
+            alpha=0.6,
+            color=colour,
+            label=f"churn = {label}",
+            density=True,
+        )
         # density=True: same total area for both classes, though "yes" has fewer members
     ax.set_title(col)
 axes.flat[0].legend()
@@ -304,7 +320,13 @@ plt.show()
 # and `y` the target.
 
 # %%
-cols = ["tenure_months", "monthly_fee", "visits_per_week", "days_since_last_visit", "complaints_3m"]
+cols = [
+    "tenure_months",
+    "monthly_fee",
+    "visits_per_week",
+    "days_since_last_visit",
+    "complaints_3m",
+]
 X = gym[cols]  # attributes
 y = gym["churn"]  # class
 
@@ -389,13 +411,21 @@ print(f'Always "stays": {baseline:.3f}')
 
 # %%
 ks = [1, 3, 5, 9, 15, 25, 51, 101, 201]  # odd, so the vote cannot tie
-scores = [cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k)),
-                          X, y, cv=cv).mean() for k in ks]  # fmt: skip
+scores = [
+    cross_val_score(
+        make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k)),
+        X,
+        y,
+        cv=cv,
+    ).mean()
+    for k in ks
+]
 
 fig, ax = plt.subplots(figsize=(6, 3.2))
 ax.plot(ks, scores, "o-", color=BLUE, label="KNN, accuracy for each k")
-ax.axhline(baseline, ls="--", color=GREY,
-           label=f'reference: always "stays" ({baseline:.1%})')  # fmt: skip
+ax.axhline(
+    baseline, ls="--", color=GREY, label=f'reference: always "stays" ({baseline:.1%})'
+)
 ax.set_xscale("log")  # k goes from 1 to 201: a log scale spreads the small values
 ax.set_xticks(ks, [str(k) for k in ks])
 ax.minorticks_off()
@@ -428,7 +458,9 @@ plt.show()
 # Default KNN, then Manhattan distance, then votes weighted by distance.
 for params in [{}, {"metric": "manhattan"}, {"weights": "distance"}]:
     # **params passes the dictionary as arguments: metric="manhattan", and so on.
-    model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=15, **params))
+    model = make_pipeline(
+        StandardScaler(), KNeighborsClassifier(n_neighbors=15, **params)
+    )
     print(f"{str(params):25} {cross_val_score(model, X, y, cv=cv).mean():.3f}")
 
 # %% [markdown]
@@ -458,8 +490,9 @@ num = ["size_m2", "distance_centre_km", "rooms", "floor", "year_built"]
 # KNeighborsRegressor predicts the mean rent of the 5 nearest flats.
 reg = make_pipeline(StandardScaler(), KNeighborsRegressor(n_neighbors=5))
 # scikit-learn gives errors with a minus sign (it always maximises): we flip it.
-mae = -cross_val_score(reg, rents[num], rents["rent_eur"], cv=cv,
-                       scoring="neg_mean_absolute_error").mean()  # fmt: skip
+mae = -cross_val_score(
+    reg, rents[num], rents["rent_eur"], cv=cv, scoring="neg_mean_absolute_error"
+).mean()
 print(f"Mean absolute error: {mae:.0f} €")
 
 # %% [markdown]
@@ -481,8 +514,9 @@ print(f"Mean absolute error: {mae:.0f} €")
 # %%
 # Exercise 1
 reg_raw = KNeighborsRegressor(n_neighbors=5)  # no scaler this time
-mae_raw = -cross_val_score(reg_raw, rents[num], rents["rent_eur"], cv=cv,
-                           scoring="neg_mean_absolute_error").mean()  # fmt: skip
+mae_raw = -cross_val_score(
+    reg_raw, rents[num], rents["rent_eur"], cv=cv, scoring="neg_mean_absolute_error"
+).mean()
 print(f"Without scaling: {mae_raw:.0f} €   (scaled: {mae:.0f} €)")
 
 # TODO: print the description of the attributes, rents[num].describe(),
@@ -500,7 +534,8 @@ print(f"Without scaling: {mae_raw:.0f} €   (scaled: {mae:.0f} €)")
 ks = [1, 2, 3, 5, 8, 13, 21, 34]
 errors = []
 for k in ks:
-    model = None  # TODO: a pipeline with StandardScaler and KNeighborsRegressor(n_neighbors=k)
+    # TODO: a pipeline with StandardScaler and KNeighborsRegressor(n_neighbors=k)
+    model = None
     # TODO: compute the error with cross_val_score, as in section 9,
     # and add it to the list with errors.append(...)
 

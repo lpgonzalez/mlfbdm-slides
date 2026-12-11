@@ -383,8 +383,8 @@ random_state=42)` does both.]
 )
 #let members = ("A", "A", "A", "B", "B", "B", "C", "C", "C", "D", "D", "D")
 
-Suppose #ds[Overfit Gym] kept one record per member and *month*, so each
-member (A, B, C, D) has several rows. In orange, the test partition:
+If #ds[Overfit Gym] kept one row per member and *month*, each member (A to
+D) has several rows. In orange, the test partition:
 
 #grid(columns: (auto, 1fr), column-gutter: 1em, row-gutter: 0.3em, align: horizon,
   small[*KFold*, iteration 1], records(members, (1, 4, 7, 10)),
@@ -408,9 +408,8 @@ member (A, B, C, D) has several rows. In orange, the test partition:
   ],
 )
 
-#tnote[In scikit-learn: `cross_val_score(model, X, y, cv=GroupKFold(5),
-groups=member_id)`. The same applies to several purchases of one customer,
-or several visits of one patient.]
+#tnote[`cv=GroupKFold(5), groups=member_id`. The same with the purchases
+of one customer, or the visits of one patient.]
 
 == When the rows are not independent: time
 

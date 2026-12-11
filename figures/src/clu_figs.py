@@ -58,10 +58,12 @@ def frame(name, cents, lab=None, moved=None, title=""):
         for k in range(4):
             ax.scatter(*two[lab == k].T, s=8, color=C[k], alpha=0.55)
     cu = sc.inverse_transform(cents)
-    ax.scatter(*cu.T, s=170, marker="X", color=[C[k] for k in range(4)], edgecolor=INK, lw=1.2, zorder=3)
+    ax.scatter(
+        *cu.T, s=170, marker="X", color=[C[k] for k in range(4)], edgecolor=INK, lw=1.2, zorder=3
+    )
     if moved is not None:
         mu = sc.inverse_transform(moved)
-        for a, b in zip(cu, mu):
+        for a, b in zip(cu, mu, strict=True):
             ax.annotate("", b, a, arrowprops=dict(arrowstyle="->", color=INK, lw=1.4), zorder=4)
     ax.set_xlabel("Arrival hour")
     ax.set_ylabel("Session (minutes)")
@@ -99,14 +101,29 @@ save(fig, "clu_choose_k")
 # 3. The clusters seen through PCA (two components): the app, with real
 # segments, and the churn data, where k-means only slices one cloud.
 churn = pd.read_csv(DATA / "churn" / "churn.csv")
-num = ["age", "tenure_months", "monthly_fee", "visits_per_week", "days_since_last_visit", "complaints_3m"]
+num = [
+    "age",
+    "tenure_months",
+    "monthly_fee",
+    "visits_per_week",
+    "days_since_last_visit",
+    "complaints_3m",
+]
 Zc = StandardScaler().fit_transform(churn[num].fillna(churn[num].median()))
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.0))
 pca = PCA(2).fit(Z)
 P = pca.transform(Z)
 for k in range(4):
     a1.scatter(*P[km.labels_ == k].T, s=7, color=COLS[k], alpha=0.6, label=NAMES[k])
-a1.scatter(*pca.transform(km.cluster_centers_).T, s=120, marker="X", color=COLS, edgecolor=INK, lw=1.2, zorder=3)
+a1.scatter(
+    *pca.transform(km.cluster_centers_).T,
+    s=120,
+    marker="X",
+    color=COLS,
+    edgecolor=INK,
+    lw=1.2,
+    zorder=3,
+)
 ev = pca.explained_variance_ratio_
 a1.set_xlabel(f"PC1 ({ev[0]:.0%}): more visits, fewer weekends")
 a1.set_ylabel(f"PC2 ({ev[1]:.0%}): later, more classes")
@@ -143,8 +160,15 @@ for name, lab, title in [
 L = linkage(Z, method="ward")
 cut = (L[-4, 2] + L[-3, 2]) / 2
 fig, ax = plt.subplots(figsize=(6.4, 3.0))
-dendrogram(L, truncate_mode="lastp", p=30, color_threshold=cut, above_threshold_color=MUTED,
-           no_labels=True, ax=ax)  # fmt: skip
+dendrogram(
+    L,
+    truncate_mode="lastp",
+    p=30,
+    color_threshold=cut,
+    above_threshold_color=MUTED,
+    no_labels=True,
+    ax=ax,
+)
 ax.axhline(cut, color=C[5], ls="--", lw=1.4)
 ax.text(ax.get_xlim()[1] * 0.99, cut * 1.04, "cut: 4 clusters", ha="right", fontsize=9, color=C[5])
 ax.set_ylabel("Distance when merged")
@@ -153,20 +177,36 @@ ds_title(ax, "Overfit Gym", "Ward linkage")
 save(fig, "clu_dendrogram")
 
 # 6. DBSCAN's three kinds of point, on a few made-up points.
-pts = np.array([[0, 0], [0.5, 0.3], [-0.4, 0.4], [0.2, -0.5], [-0.3, -0.35], [0.9, 0.9], [2.4, 0.6]])
+pts = np.array(
+    [[0, 0], [0.5, 0.3], [-0.4, 0.4], [0.2, -0.5], [-0.3, -0.35], [0.9, 0.9], [2.4, 0.6]]
+)
 eps = 0.75
 fig, ax = plt.subplots(figsize=(4.4, 2.8))
-for p, kind in zip(pts, ["core"] * 5 + ["border", "noise"]):
+for p, kind in zip(pts, ["core"] * 5 + ["border", "noise"], strict=True):
     if kind == "core" and (p == pts[0]).all() or kind == "border":
-        ax.add_patch(Circle(p, eps, fill=False, ls="--", color=C[0] if kind == "core" else C[1], lw=1.2))
+        ax.add_patch(
+            Circle(p, eps, fill=False, ls="--", color=C[0] if kind == "core" else C[1], lw=1.2)
+        )
 col = {"core": C[0], "border": C[1], "noise": MUTED}
-for p, kind in zip(pts, ["core"] * 5 + ["border", "noise"]):
+for p, kind in zip(pts, ["core"] * 5 + ["border", "noise"], strict=True):
     ax.scatter(*p, s=60, color=col[kind], marker="x" if kind == "noise" else "o", zorder=3)
-ax.annotate("core: at least min_samples\nneighbours within eps", pts[0], (-1.9, 1.15), fontsize=8,
-            arrowprops=dict(arrowstyle="-", color=MUTED))  # fmt: skip
-ax.annotate("border: near a core point,\nbut few neighbours", pts[5], (1.2, 1.55), fontsize=8,
-            arrowprops=dict(arrowstyle="-", color=MUTED))  # fmt: skip
-ax.annotate("noise: alone", pts[6], (2.0, -0.5), fontsize=8, arrowprops=dict(arrowstyle="-", color=MUTED))
+ax.annotate(
+    "core: at least min_samples\nneighbours within eps",
+    pts[0],
+    (-1.9, 1.15),
+    fontsize=8,
+    arrowprops=dict(arrowstyle="-", color=MUTED),
+)
+ax.annotate(
+    "border: near a core point,\nbut few neighbours",
+    pts[5],
+    (1.2, 1.55),
+    fontsize=8,
+    arrowprops=dict(arrowstyle="-", color=MUTED),
+)
+ax.annotate(
+    "noise: alone", pts[6], (2.0, -0.5), fontsize=8, arrowprops=dict(arrowstyle="-", color=MUTED)
+)
 ax.set_xlim(-2.0, 3.2)
 ax.set_ylim(-1.0, 2.0)
 ax.set_aspect("equal")

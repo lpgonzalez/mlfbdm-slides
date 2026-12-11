@@ -60,11 +60,22 @@ Los ejemplos de todas las sesiones usan los mismos conjuntos de datos
 
 1. **Typst 0.15 o superior.** En Windows: `winget install --id Typst.Typst`.
    Se puede comprobar con `typst --version`.
-2. **Python 3.10 o superior**, solo para regenerar los datos y las figuras
-   o preparar una versión, con las librerías de `requirements.txt`:
-   `python -m pip install -r requirements.txt`. Las versiones están fijadas
-   a propósito, porque otra versión puede escribir un SVG algo distinto para
-   el mismo dibujo.
+2. **uv** (recomendado), que instala Python y las librerías por su cuenta:
+   `winget install --id astral-sh.uv` en Windows, o
+   `curl -LsSf https://astral.sh/uv/install.sh | sh` en Linux y WSL.
+   Después, cada orden se lanza con `uv run` (por ejemplo,
+   `uv run build.py all`): la primera vez, uv descarga la versión de Python
+   de `.python-version` y las librerías de `pyproject.toml`, con las
+   versiones exactas de `uv.lock`, en un entorno propio (`.venv/`). Las
+   herramientas de revisión van en un grupo aparte:
+   `uv run --group dev build.py lint`.
+
+   Sin uv vale cualquier Python 3.12 o superior con pip:
+   `python -m pip install -r requirements.txt` (y `requirements-dev.txt`
+   para revisar el código). Las versiones están fijadas a propósito, porque
+   otra versión puede dibujar un SVG algo distinto o dar otra cifra en una
+   transparencia. Todo funciona igual en Windows y en Linux (también en
+   WSL).
 3. **Fuentes**: no hace falta instalar ninguna. Están en `fonts/` y la
    compilación usa únicamente esas (`--ignore-system-fonts`), de modo que el
    PDF sale idéntico en cualquier ordenador.
@@ -82,16 +93,92 @@ de un paquete nunca cambiará los PDF por sorpresa.
 
 ## Uso
 
+### Generarlo todo
+
+Desde esta carpeta (`slides/`), en PowerShell o en una terminal de Linux:
+
 ```
+winget install --id astral-sh.uv     # una sola vez; luego, abrir otra terminal
+uv run build.py all                  # datos, figuras, presentaciones y cuadernos
+```
+
+En Linux y WSL, uv se instala con
+`curl -LsSf https://astral.sh/uv/install.sh | sh`; lo demás es igual.
+
+La primera vez, uv descarga Python 3.13 (fijado en `.python-version`) y las
+librerías con las versiones exactas de `uv.lock`. Lo guarda todo en un
+entorno propio, `.venv/`, que git ignora. Tarda un par de minutos; las
+siguientes veces arranca enseguida.
+
+### Dónde queda cada cosa
+
+- `build/NOMBRE/`: las presentaciones, `NOMBRE.pdf` para clase y
+  `NOMBRE-handout.pdf` para los alumnos.
+- `notebooks/NOMBRE.ipynb`: los cuadernos, junto a su `.py`.
+- `datasets/*/*.csv` y `figures/out/*.svg`: los datos y las figuras.
+
+### Variantes
+
+```
+uv run build.py deck 02.1-knn                               # una sola presentación
+uv run build.py notebooks 05.3-imbalanced-learning --run    # un cuaderno, y lo ejecuta
+uv run --group dev build.py lint                            # revisa el código
+uv run build.py numbers                                     # recalcula las cifras (unos 3 minutos)
+uv run build.py clean                                       # borra lo generado que git ignora
+```
+
+- `--run` ejecuta el cuaderno de principio a fin, para comprobar que
+  funciona; sin él, solo se genera el `.ipynb`.
+- `--group dev` añade las herramientas de revisión (ruff, black, codespell
+  y reuse), que no hacen falta para generar el material.
+
+### Limpiar
+
+`uv run build.py clean` borra `build/`, las cachés de Python y lo que
+escriben los cuadernos al ejecutarse (el modelo `.joblib`, la app de
+ejemplo y su registro). No toca nada que esté en git, ni el entorno
+`.venv/`; para borrar también el entorno, basta con borrar esa carpeta.
+
+Los datos, las figuras y los `.ipynb` sí están en git, y una compilación
+los reescribe. Si salen distintos del último commit, `clean` lo avisa y
+da la orden para volver a la versión guardada:
+
+```
+git restore datasets/*/*.csv figures/out notebooks/*.ipynb
+```
+
+Trampa conocida: las figuras regeneradas en Windows salen con posiciones
+que se mueven alguna décima de punto respecto a las de Linux, porque cada
+sistema mide el texto con su propia versión de FreeType (la librería que
+dibuja las fuentes). A la vista son iguales. Solo hay que hacer commit de
+las figuras cuando ha cambiado su script; si no, mejor restaurarlas.
+
+### Sin uv
+
+```
+python -m pip install -r requirements.txt       # y requirements-dev.txt para lint
+python build.py all
+```
+
+Las versiones son las mismas que en `pyproject.toml`.
+
+### Todas las órdenes
+
+```
+python build.py all                        # datos, figuras, presentaciones y cuadernos
 python build.py deck 00-template-catalog   # versión de clase y versión handout
 python build.py watch 00-template-catalog  # recompila al guardar
 python build.py datasets                   # regenera los conjuntos de datos
 python build.py figures                    # regenera las figuras
-python build.py all                        # datos, figuras y todas las presentaciones
 python build.py check                      # revisa caracteres no deseados
+python build.py lint                       # revisa código, erratas y licencias
+python build.py notebooks [NOMBRE] [--run] # genera los cuadernos (y los ejecuta)
 python build.py numbers                    # recalcula las cifras de las transparencias
+python build.py clean                      # borra lo generado que git ignora
 python build.py release 0.2.0              # prepara una versión (ver Versiones)
 ```
+
+Con uv, cada orden empieza por `uv run` en lugar de `python`.
 
 Cada presentación genera dos PDF en `build/NOMBRE/`:
 
@@ -106,6 +193,18 @@ rayas largas, semirrayas, flechas ni puntos suspensivos de un solo
 carácter. Son caracteres que no se escriben directamente con el teclado y
 suelen llegar al copiar y pegar texto de otras fuentes; en las fórmulas se
 escriben con la sintaxis de Typst (`$->$`, `$<=$`).
+
+La orden `lint` reúne las comprobaciones del código, y solo avisa: no
+cambia ningún fichero.
+
+- *ruff*: errores y estilo del código Python.
+- *black*: el formato, a 100 columnas en los scripts y a 88 en los
+  cuadernos, que se leen en una celda estrecha. Si falla, `black FICHERO`
+  lo arregla (`black -l 88 FICHERO` en un cuaderno).
+- *codespell*: erratas en el material en inglés (presentaciones,
+  plantilla, scripts y cuadernos).
+- *reuse*: que cada fichero declare su autoría y su licencia.
+- Los caracteres no deseados, como `check`.
 
 La orden `numbers` recalcula las cifras de las transparencias que salen de
 los datos del curso (tasas de acierto, errores, tablas de resultados) y
@@ -167,6 +266,10 @@ contenido de MLFBDM.
     diapositivas.
   - `uc3m.mplstyle`: estilo de Matplotlib coherente con el tema.
 - `notebooks/`: los cuadernos de apoyo, uno por tema (ver su README).
+- `pyproject.toml`, `uv.lock` y `.python-version`: las librerías de Python
+  y sus versiones exactas, para uv; también la configuración de ruff, black
+  y codespell. `requirements.txt` y `requirements-dev.txt` repiten las
+  versiones para pip.
 - `checks/`: la comprobación de las cifras de las transparencias:
   `course.json` con la configuración común, y un JSON y un script por
   presentación (ver su README).
@@ -348,16 +451,20 @@ tipografía corporativa. El proceso es:
 1. Anotar los cambios en `CHANGELOG.md`, en un apartado con el número de la
    nueva versión, y hacer *commit*.
 2. `python build.py release 0.2.0`. Comprueba que no haya cambios sin
-   guardar en git y que Futura esté instalada, y después compila todo y deja
-   los PDF y las notas de la versión en `build/release/v0.2.0/`.
+   guardar en git y que Futura esté instalada. Después lo revisa todo
+   (`lint` y `numbers`), compila las presentaciones y genera y ejecuta los
+   cuadernos; si algo falla, se detiene. Deja los PDF, los cuadernos y las
+   notas de la versión en `build/release/v0.2.0/`. Tarda unos minutos.
 3. Revisar los PDF y, si todo está bien, repetir la orden con `--publish`.
    Crea la etiqueta `v0.2.0`, la sube a GitHub y publica la *release*. Para
    esto hace falta [GitHub CLI](https://cli.github.com) (`winget install
    GitHub.cli` en Windows) con la sesión iniciada (`gh auth login`).
 
-Los PDF de cada *release* se llaman siempre igual, sin el número de
-versión, para que el enlace a la última versión no cambie nunca:
-`https://github.com/lpgonzalez/mlfbdm-slides/releases/latest/download/00-template-catalog.pdf`.
+Cada *release* lleva los PDF de todas las presentaciones (de clase y
+handout) y los cuadernos (`.ipynb`); el catálogo de la plantilla no se
+publica. Los ficheros se llaman siempre igual, sin el número de versión,
+para que el enlace a la última versión no cambie nunca:
+`https://github.com/lpgonzalez/mlfbdm-slides/releases/latest/download/02.1-knn-handout.pdf`.
 
 ## Licencia
 

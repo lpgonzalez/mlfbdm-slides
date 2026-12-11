@@ -124,20 +124,42 @@ if MODEL_PATH.exists():
     print("Loaded the model of notebook 03.2.")
 else:
     print("No churn_model.joblib here: training it again, as in notebook 03.2...")
-    numeric_cols = ["age", "tenure_months", "monthly_fee", "visits_per_week",
-                    "days_since_last_visit", "complaints_3m"]  # fmt: skip
+    numeric_cols = [
+        "age",
+        "tenure_months",
+        "monthly_fee",
+        "visits_per_week",
+        "days_since_last_visit",
+        "complaints_3m",
+    ]
     categorical_cols = ["contract", "payment", "signup_weekday"]
-    prep = ColumnTransformer([
-        ("num", Pipeline([("impute", SimpleImputer(strategy="median")),
-                          ("scale", StandardScaler())]), numeric_cols),  # fmt: skip
-        ("cat", OneHotEncoder(handle_unknown="ignore"), categorical_cols),
-    ])
+    prep = ColumnTransformer(
+        [
+            (
+                "num",
+                Pipeline(
+                    [
+                        ("impute", SimpleImputer(strategy="median")),
+                        ("scale", StandardScaler()),
+                    ]
+                ),
+                numeric_cols,
+            ),
+            ("cat", OneHotEncoder(handle_unknown="ignore"), categorical_cols),
+        ]
+    )
     model = Pipeline([("prep", prep), ("knn", KNeighborsClassifier(15))])
-    grid = {"prep__num__scale": [StandardScaler(), RobustScaler()],
-            "knn__n_neighbors": [5, 15, 31, 61]}  # fmt: skip
-    search = GridSearchCV(model, grid, cv=KFold(n_splits=3, shuffle=True, random_state=42))
+    grid = {
+        "prep__num__scale": [StandardScaler(), RobustScaler()],
+        "knn__n_neighbors": [5, 15, 31, 61],
+    }
+    search = GridSearchCV(
+        model, grid, cv=KFold(n_splits=3, shuffle=True, random_state=42)
+    )
     members, y = gym.drop(columns="churn"), gym["churn"]
-    outer = cross_val_score(search, members, y, cv=KFold(n_splits=5, shuffle=True, random_state=42))
+    outer = cross_val_score(
+        search, members, y, cv=KFold(n_splits=5, shuffle=True, random_state=42)
+    )
     search.fit(members, y)
     artifact = {
         "model": search.best_estimator_,
@@ -182,7 +204,8 @@ artifact["model"]
 import json
 
 encoder = artifact["model"].named_steps["prep"].named_transformers_["cat"]
-categorical = dict(zip(encoder.feature_names_in_, encoder.categories_))  # what fit learned
+# what fit learned
+categorical = dict(zip(encoder.feature_names_in_, encoder.categories_))
 
 numeric_info = {
     # column: (label for the user, step of the control)
@@ -204,7 +227,8 @@ for column, (label, step) in numeric_info.items():
         "step": float(step),  # Streamlit wants every value of a slider of the same type
     }
 for column, categories in categorical.items():
-    fields["categorical"][column] = [str(c) for c in categories]  # plain strings, for JSON
+    # plain strings, for JSON
+    fields["categorical"][column] = [str(c) for c in categories]
 
 Path("churn_fields.json").write_text(json.dumps(fields, indent=2))
 print(Path("churn_fields.json").read_text()[:600], "...")
@@ -218,6 +242,7 @@ print(Path("churn_fields.json").read_text()[:600], "...")
 # unknown we pass `None`: the imputer inside the pipeline fills it in with
 # the training median, exactly as in notebook 03.2.
 
+
 # %%
 def churn_probability(model, member):
     """Probability that one member cancels. `member` is a dictionary."""
@@ -227,10 +252,16 @@ def churn_probability(model, member):
 
 
 example = {
-    "age": None, "tenure_months": 3, "contract": "monthly", "monthly_fee": 52.0,
-    "payment": "card", "visits_per_week": 0.5, "days_since_last_visit": 25,
-    "complaints_3m": 2, "signup_weekday": "Mon",
-}  # fmt: skip
+    "age": None,
+    "tenure_months": 3,
+    "contract": "monthly",
+    "monthly_fee": 52.0,
+    "payment": "card",
+    "visits_per_week": 0.5,
+    "days_since_last_visit": 25,
+    "complaints_3m": 2,
+    "signup_weekday": "Mon",
+}
 print(f"Probability of cancelling: {churn_probability(artifact['model'], example):.0%}")
 
 # %% [markdown]
@@ -302,8 +333,9 @@ for i, (column, spec) in enumerate(fields["numeric"].items()):
         if column == "age" and st.checkbox("Age unknown"):
             member[column] = None  # the pipeline fills it in
             continue
-        member[column] = st.slider(spec["label"], spec["min"], spec["max"], spec["default"],
-                                   spec["step"])  # fmt: skip
+        member[column] = st.slider(
+            spec["label"], spec["min"], spec["max"], spec["default"], spec["step"]
+        )
 for column, categories in fields["categorical"].items():
     member[column] = st.selectbox(column.replace("_", " ").capitalize(), categories)
 
@@ -366,11 +398,20 @@ ngrok.set_auth_token(getpass("Paste your ngrok authtoken: "))
 # Start Streamlit in the background. Its messages go to streamlit.log.
 log_file = open("streamlit.log", "w")
 process = subprocess.Popen(
-    ["streamlit", "run", "app.py", "--server.port", "8501", "--server.headless", "true",
-     "--browser.gatherUsageStats", "false"],
+    [
+        "streamlit",
+        "run",
+        "app.py",
+        "--server.port",
+        "8501",
+        "--server.headless",
+        "true",
+        "--browser.gatherUsageStats",
+        "false",
+    ],
     stdout=log_file,
     stderr=subprocess.STDOUT,
-)  # fmt: skip
+)
 
 # Wait until the app answers on port 8501 (30 seconds at most).
 for _ in range(30):
@@ -451,10 +492,14 @@ def predict_for_gradio(*values):
     return {"cancels": p, "stays": 1 - p}  # gr.Label expects {answer: probability}
 
 
-inputs = [gr.Slider(s["min"], s["max"], value=s["default"], step=s["step"], label=s["label"])
-          for s in fields["numeric"].values()]  # fmt: skip
-inputs += [gr.Dropdown(categories, value=categories[0], label=column.replace("_", " "))
-           for column, categories in fields["categorical"].items()]  # fmt: skip
+inputs = [
+    gr.Slider(s["min"], s["max"], value=s["default"], step=s["step"], label=s["label"])
+    for s in fields["numeric"].values()
+]
+inputs += [
+    gr.Dropdown(categories, value=categories[0], label=column.replace("_", " "))
+    for column, categories in fields["categorical"].items()
+]
 
 demo = gr.Interface(
     fn=predict_for_gradio,
@@ -502,17 +547,27 @@ def show_prediction(**member):
 
 
 controls = {
-    column: FloatSlider(min=s["min"], max=s["max"], value=s["default"], step=s["step"],
-                        description=s["label"], style={"description_width": "180px"},
-                        continuous_update=False)  # recompute when the slider is released
+    column: FloatSlider(
+        min=s["min"],
+        max=s["max"],
+        value=s["default"],
+        step=s["step"],
+        description=s["label"],
+        style={"description_width": "180px"},
+        # recompute when the slider is released
+        continuous_update=False,
+    )
     for column, s in fields["numeric"].items()
-}  # fmt: skip
+}
 controls |= {
-    column: Dropdown(options=categories, description=column.replace("_", " "),
-                     style={"description_width": "180px"})
+    column: Dropdown(
+        options=categories,
+        description=column.replace("_", " "),
+        style={"description_width": "180px"},
+    )
     for column, categories in fields["categorical"].items()
-}  # fmt: skip
-interact(show_prediction, **controls);
+}
+interact(show_prediction, **controls)
 
 # %% [markdown]
 # Once again, `show_prediction` only calls `churn_probability`. This is
