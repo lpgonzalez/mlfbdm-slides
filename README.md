@@ -512,7 +512,7 @@ Si usas o adaptas este material, cita a los dos autores. El fichero
 "Cite this repository". Por ejemplo:
 
 > Prieto González, L. y Aler Mur, R. *Machine Learning for Business
-> Decision Making: slides, notebooks and template*. Universidad Carlos III
+> Decision Making: course materials and template*. Universidad Carlos III
 > de Madrid. https://github.com/lpgonzalez/mlfbdm-slides
 
 La plantilla y el código (licencia MIT) se pueden usar con cualquier fin,

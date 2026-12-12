@@ -11,9 +11,17 @@ Aquí se recogen los cambios relevantes de cada versión. El formato sigue
 están pendientes de validación; la 1.0.0 será la primera versión validada.
 
 Cada versión publicada incluye los PDF de todas las presentaciones, en
-versión de clase y en handout.
+versión de clase y en handout, y desde la 1.0.0 también los cuadernos.
 
 ## [Sin publicar]
+
+## [1.0.0] - 2026-12-12
+
+Primera versión validada y primera pública: las trece presentaciones del
+curso rehechas con los datos de Overfit Gym y Gradient Falls, ocho
+cuadernos de apoyo para Colab y la plantilla de Typst. Cada release lleva
+los PDF (de clase y handout) y los cuadernos; los datos se cargan desde el
+propio repositorio.
 
 ### Añadido
 
@@ -279,5 +287,6 @@ Primera versión completa de la plantilla, pendiente de validación.
 - Metadatos del PDF: título, autor, descripción y palabras clave.
 - Licencias MIT (código) y CC BY-NC-SA 4.0 (contenido), conforme a REUSE 3.3.
 
-[Sin publicar]: https://github.com/lpgonzalez/mlfbdm-slides/compare/v0.1.0...HEAD
+[Sin publicar]: https://github.com/lpgonzalez/mlfbdm-slides/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/lpgonzalez/mlfbdm-slides/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/lpgonzalez/mlfbdm-slides/releases/tag/v0.1.0
