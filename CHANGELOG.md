@@ -255,9 +255,16 @@ propio repositorio.
 - Los marcadores del PDF perdían los nombres de los datasets ("A dataset:
   the members of", sin "Overfit Gym"). `#ds` sigue cambiando de color
   según el fondo, pero ahora deja su texto en el marcador.
-- Las figuras salían ligeramente distintas en cada sistema operativo,
-  porque matplotlib leía la configuración de cada máquina. Ahora parten de
-  los valores de fábrica y fijan cómo se mide el texto.
+- Las figuras salían ligeramente distintas en cada sistema operativo.
+  Ahora parten de los valores de fábrica de matplotlib, fijan cómo se mide
+  el texto, redondean las coordenadas a centésimas de punto y conservan el
+  fichero si la figura solo se ha movido un error de redondeo.
+- Tres figuras dependían de detalles del cálculo de cada sistema y ahora
+  siguen una regla fija: los empates de la KNN de alquileres (02.1), el
+  signo de los componentes de la PCA de los pisos (05.2, la flecha de PC2
+  apunta ahora hacia "más habitaciones") y los vectores soporte de la SVR
+  (04.1), que ahora se toman del modelo y son 10, contando los del borde
+  del tubo.
 - pypdf pasa a las dependencias normales, porque el retoque de los PDF lo
   usa en cada compilación. reuse se instala con `charset-normalizer`, que
   necesita en Windows para leer los ficheros.

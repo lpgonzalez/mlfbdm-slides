@@ -13,7 +13,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from _common import MUTED, C, ds_title, plt, save
+from _common import MUTED, C, ds_title, plt, save, stable_signs
 
 warnings.filterwarnings("ignore")
 ACCENT = "#B3470A"  # accent in the theme
@@ -25,6 +25,7 @@ rng = np.random.default_rng(42)
 rents = pd.read_csv(DATA / "rents" / "rents.csv")
 Z = StandardScaler().fit_transform(rents[["size_m2", "rooms"]])
 pca = PCA().fit(Z)
+pca.components_ = stable_signs(pca.components_)
 jit = rng.normal(0, 0.04, Z.shape)
 fig, ax = plt.subplots(figsize=(4.6, 3.4))
 ax.scatter(*(Z + jit).T, s=6, color=C[0], alpha=0.4)

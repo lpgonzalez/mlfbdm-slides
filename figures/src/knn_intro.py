@@ -5,7 +5,6 @@
 from pathlib import Path
 
 import numpy as np
-from sklearn.neighbors import KNeighborsRegressor
 
 from _common import MUTED, C, plt, save
 
@@ -88,10 +87,16 @@ X = flats["size_m2"][kp].reshape(-1, 1)
 yr = flats["rent_eur"][kp]
 grid = np.linspace(X.min(), X.max(), 500).reshape(-1, 1)
 fig, axes = plt.subplots(1, 2, figsize=(8.4, 2.5), sharey=True)
+# What KNeighborsRegressor predicts, written out so that ties are broken
+# always the same way. Sizes are whole square metres, so many flats are at
+# the same distance from a point of the grid, and which of them enter the k
+# nearest depends on the system. A stable sort keeps them in the order of
+# the table.
+dist = np.abs(grid - X.ravel())
 for ax, k in zip(axes, (1, 15), strict=True):
-    model = KNeighborsRegressor(n_neighbors=k).fit(X, yr)
+    nearest = np.argsort(dist, axis=1, kind="stable")[:, :k]
     ax.scatter(X, yr, s=10, color=C[2], alpha=0.6)
-    ax.plot(grid, model.predict(grid), color=ACCENT, lw=1.6)
+    ax.plot(grid, yr[nearest].mean(axis=1), color=ACCENT, lw=1.6)
     ax.set_title(f"k = {k}")
     ax.set_xlabel("Size (m²)")
 axes[0].set_ylabel("Monthly rent (€)")

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="412.935236pt" height="176.907273pt" viewBox="0 0 412.935236 176.907273" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="412.94pt" height="176.91pt" viewBox="0 0 412.94 176.91" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -20,293 +20,293 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 176.907273 
-L 412.935236 176.907273 
-L 412.935236 0 
+   <path d="M 0 176.91 
+L 412.94 176.91 
+L 412.94 0 
 L 0 0 
-L 0 176.907273 
+L 0 176.91 
 z
 " style="fill: none"/>
   </g>
   <g id="axes_1">
    <g id="line2d_1">
-    <path d="M 7.2 81.821899 
-L 227.6832 81.821899 
-" clip-path="url(#p9bacc47b9d)" style="fill: none; stroke: #5a5f78; stroke-width: 0.8; stroke-linecap: square"/>
+    <path d="M 7.2 81.82 
+L 227.68 81.82 
+" clip-path="url(#p2)" style="fill: none; stroke: #5a5f78; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="PathCollection_1">
     <defs>
-     <path id="ma5e371807b" d="M 0 3.535534 
-C 0.937635 3.535534 1.836992 3.163008 2.5 2.5 
-C 3.163008 1.836992 3.535534 0.937635 3.535534 0 
-C 3.535534 -0.937635 3.163008 -1.836992 2.5 -2.5 
-C 1.836992 -3.163008 0.937635 -3.535534 0 -3.535534 
-C -0.937635 -3.535534 -1.836992 -3.163008 -2.5 -2.5 
-C -3.163008 -1.836992 -3.535534 -0.937635 -3.535534 0 
-C -3.535534 0.937635 -3.163008 1.836992 -2.5 2.5 
-C -1.836992 3.163008 -0.937635 3.535534 0 3.535534 
+     <path id="m1" d="M 0 3.54 
+C 0.94 3.54 1.84 3.16 2.5 2.5 
+C 3.16 1.84 3.54 0.94 3.54 0 
+C 3.54 -0.94 3.16 -1.84 2.5 -2.5 
+C 1.84 -3.16 0.94 -3.54 0 -3.54 
+C -0.94 -3.54 -1.84 -3.16 -2.5 -2.5 
+C -3.16 -1.84 -3.54 -0.94 -3.54 0 
+C -3.54 0.94 -3.16 1.84 -2.5 2.5 
+C -1.84 3.16 -0.94 3.54 0 3.54 
 z
 " style="stroke: #0072b2"/>
     </defs>
-    <g clip-path="url(#p9bacc47b9d)">
-     <use xlink:href="#ma5e371807b" x="25.5736" y="81.821899" style="fill: #0072b2; stroke: #0072b2"/>
-     <use xlink:href="#ma5e371807b" x="56.196267" y="81.821899" style="fill: #0072b2; stroke: #0072b2"/>
-     <use xlink:href="#ma5e371807b" x="86.818933" y="81.821899" style="fill: #0072b2; stroke: #0072b2"/>
-     <use xlink:href="#ma5e371807b" x="117.4416" y="81.821899" style="fill: #0072b2; stroke: #0072b2"/>
-     <use xlink:href="#ma5e371807b" x="148.064267" y="81.821899" style="fill: #0072b2; stroke: #0072b2"/>
-     <use xlink:href="#ma5e371807b" x="178.686933" y="81.821899" style="fill: #0072b2; stroke: #0072b2"/>
-     <use xlink:href="#ma5e371807b" x="209.3096" y="81.821899" style="fill: #0072b2; stroke: #0072b2"/>
+    <g clip-path="url(#p2)">
+     <use xlink:href="#m1" x="25.57" y="81.82" style="fill: #0072b2; stroke: #0072b2"/>
+     <use xlink:href="#m1" x="56.2" y="81.82" style="fill: #0072b2; stroke: #0072b2"/>
+     <use xlink:href="#m1" x="86.82" y="81.82" style="fill: #0072b2; stroke: #0072b2"/>
+     <use xlink:href="#m1" x="117.44" y="81.82" style="fill: #0072b2; stroke: #0072b2"/>
+     <use xlink:href="#m1" x="148.06" y="81.82" style="fill: #0072b2; stroke: #0072b2"/>
+     <use xlink:href="#m1" x="178.69" y="81.82" style="fill: #0072b2; stroke: #0072b2"/>
+     <use xlink:href="#m1" x="209.31" y="81.82" style="fill: #0072b2; stroke: #0072b2"/>
     </g>
    </g>
    <g id="text_1">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(17.401178 108.408469)">Mon</text>
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(23.336959 120.342469)">0</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(17.4 108.41)">Mon</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(23.34 120.34)">0</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(49.311267 108.408469)">Tue</text>
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(53.959626 120.342469)">1</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(49.31 108.41)">Tue</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(53.96 120.34)">1</text>
    </g>
    <g id="text_3">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(78.552996 108.408469)">Wed</text>
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(84.582293 120.342469)">2</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(78.55 108.41)">Wed</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(84.58 120.34)">2</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(110.133319 108.408469)">Thu</text>
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(115.204959 120.342469)">3</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(110.13 108.41)">Thu</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(115.2 120.34)">3</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(143.262626 108.408469)">Fri</text>
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(145.827626 120.342469)">4</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(143.26 108.41)">Fri</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(145.83 120.34)">4</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(172.557793 108.408469)">Sat</text>
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(176.450293 120.342469)">5</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(172.56 108.41)">Sat</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(176.45 120.34)">5</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(201.996397 108.408469)">Sun</text>
-    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(207.072959 120.342469)">6</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(202 108.41)">Sun</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'" transform="translate(207.07 120.34)">6</text>
    </g>
    <g id="patch_2">
-    <path d="M 205.63359 55.442044 
-Q 117.441818 55.442044 29.250047 55.442044 
+    <path d="M 205.63 55.44 
+Q 117.44 55.44 29.25 55.44 
 " style="fill: none; stroke: #b3470a; stroke-width: 1.5; stroke-linecap: round"/>
-    <path d="M 200.83359 53.042044 
-L 205.63359 55.442044 
-L 200.83359 57.842044 
+    <path d="M 200.83 53.04 
+L 205.63 55.44 
+L 200.83 57.84 
 " style="fill: none; stroke: #b3470a; stroke-width: 1.5; stroke-linecap: round"/>
-    <path d="M 34.050047 57.842044 
-L 29.250047 55.442044 
-L 34.050047 53.042044 
+    <path d="M 34.05 57.84 
+L 29.25 55.44 
+L 34.05 53.04 
 " style="fill: none; stroke: #b3470a; stroke-width: 1.5; stroke-linecap: round"/>
    </g>
    <g id="text_8">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #b3470a" x="117.4416" y="46.64876" transform="rotate(-0 117.4416 46.64876)">Sun to Mon: 6</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #b3470a" x="117.44" y="46.65" transform="rotate(-0 117.44 46.65)">Sun to Mon: 6</text>
    </g>
    <g id="patch_3">
-    <path d="M 52.519322 73.028614 
-Q 40.886015 73.028614 29.252708 73.028614 
+    <path d="M 52.52 73.03 
+Q 40.89 73.03 29.25 73.03 
 " style="fill: none; stroke: #009e73; stroke-width: 1.5; stroke-linecap: round"/>
-    <path d="M 47.719322 70.628614 
-L 52.519322 73.028614 
-L 47.719322 75.428614 
+    <path d="M 47.72 70.63 
+L 52.52 73.03 
+L 47.72 75.43 
 " style="fill: none; stroke: #009e73; stroke-width: 1.5; stroke-linecap: round"/>
-    <path d="M 34.052708 75.428614 
-L 29.252708 73.028614 
-L 34.052708 70.628614 
+    <path d="M 34.05 75.43 
+L 29.25 73.03 
+L 34.05 70.63 
 " style="fill: none; stroke: #009e73; stroke-width: 1.5; stroke-linecap: round"/>
    </g>
    <g id="text_9">
-    <text style="font-weight: 600; font-size: 10px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #000e78" x="117.4416" y="17.2" transform="rotate(-0 117.4416 17.2)">One number: 0 to 6</text>
+    <text style="font-weight: 600; font-size: 10px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #000e78" x="117.44" y="17.2" transform="rotate(-0 117.44 17.2)">One number: 0 to 6</text>
    </g>
   </g>
   <g id="axes_2">
    <g id="patch_4">
-    <path d="M 273.835964 155.099273 
-L 405.735236 155.099273 
-L 405.735236 23.2 
-L 273.835964 23.2 
-L 273.835964 155.099273 
+    <path d="M 273.84 155.1 
+L 405.74 155.1 
+L 405.74 23.2 
+L 273.84 23.2 
+L 273.84 155.1 
 z
 " style="fill: none"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="text_10">
-     <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #5a5f78" x="339.7856" y="167.099273" transform="rotate(-0 339.7856 167.099273)">sine</text>
+     <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #5a5f78" x="339.79" y="167.1" transform="rotate(-0 339.79 167.1)">sine</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="text_11">
-     <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #5a5f78" x="267.227964" y="89.149636" transform="rotate(-90 267.227964 89.149636)">cosine</text>
+     <text style="font-size: 8px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #5a5f78" x="267.23" y="89.15" transform="rotate(-90 267.23 89.15)">cosine</text>
     </g>
    </g>
    <g id="line2d_2">
-    <path d="M 339.7856 43.667129 
-L 342.655802 43.757782 
-L 345.514563 44.02938 
-L 348.350487 44.480842 
-L 351.152268 45.110366 
-L 353.908739 45.915443 
-L 356.60891 46.892865 
-L 359.242019 48.038734 
-L 361.797569 49.348484 
-L 364.265373 50.816893 
-L 366.635593 52.438107 
-L 368.898781 54.205664 
-L 371.045916 56.112518 
-L 373.068438 58.151068 
-L 374.958284 60.313187 
-L 376.707922 62.590257 
-L 378.310377 64.9732 
-L 379.759261 67.452518 
-L 381.048798 70.018327 
-L 382.173848 72.660398 
-L 383.129926 75.368201 
-L 383.91322 78.13094 
-L 384.520609 80.937604 
-L 384.949671 83.777002 
-L 385.198696 86.637818 
-L 385.266691 89.508646 
-L 385.153385 92.378044 
-L 384.85923 95.234572 
-L 384.385397 98.066844 
-L 383.733778 100.863569 
-L 382.906967 103.613599 
-L 381.908263 106.305971 
-L 380.741645 108.929953 
-L 379.411764 111.475085 
-L 377.923922 113.931221 
-L 376.284049 116.288571 
-L 374.498682 118.537736 
-L 372.57494 120.669753 
-L 370.520489 122.67612 
-L 368.34352 124.548842 
-L 366.05271 126.280452 
-L 363.657193 127.864047 
-L 361.166516 129.293315 
-L 358.590608 130.562559 
-L 355.939738 131.666719 
-L 353.224473 132.601394 
-L 350.455637 133.362856 
-L 347.644267 133.948072 
-L 344.80157 134.354709 
-L 341.938878 134.581144 
-L 339.067602 134.626477 
-L 336.199188 134.490525 
-L 333.345071 134.173831 
-L 330.516628 133.677658 
-L 327.725134 133.003982 
-L 324.981716 132.155491 
-L 322.29731 131.135565 
-L 319.682619 129.948272 
-L 317.148063 128.598343 
-L 314.703747 127.09116 
-L 312.359415 125.432731 
-L 310.124412 123.629666 
-L 308.007647 121.689155 
-L 306.017559 119.618931 
-L 304.162079 117.427247 
-L 302.448606 115.122841 
-L 300.883968 112.714898 
-L 299.474404 110.213017 
-L 298.225532 107.627171 
-L 297.142331 104.967669 
-L 296.229119 102.245111 
-L 295.489535 99.47035 
-L 294.926528 96.654448 
-L 294.542343 93.80863 
-L 294.338511 90.94424 
-L 294.315844 88.072695 
-L 294.474433 85.205444 
-L 294.813645 82.353916 
-L 295.332129 79.529477 
-L 296.027818 76.743387 
-L 296.897938 74.006752 
-L 297.93902 71.330481 
-L 299.146916 68.725243 
-L 300.516809 66.201422 
-L 302.043239 63.769079 
-L 303.720121 61.43791 
-L 305.540771 59.217209 
-L 307.497931 57.115827 
-L 309.583798 55.142142 
-L 311.790059 53.30402 
-L 314.107919 51.608789 
-L 316.528137 50.063207 
-L 319.041066 48.673435 
-L 321.63669 47.445014 
-L 324.30466 46.382838 
-L 327.034341 45.491144 
-L 329.814853 44.773486 
-L 332.635111 44.232724 
-L 335.483873 43.871014 
-L 338.349783 43.689798 
-L 339.7856 43.667129 
-L 339.7856 43.667129 
-" clip-path="url(#p5b6786e705)" style="fill: none; stroke: #dcdfea; stroke-linecap: square"/>
+    <path d="M 339.79 43.67 
+L 342.66 43.76 
+L 345.51 44.03 
+L 348.35 44.48 
+L 351.15 45.11 
+L 353.91 45.92 
+L 356.61 46.89 
+L 359.24 48.04 
+L 361.8 49.35 
+L 364.27 50.82 
+L 366.64 52.44 
+L 368.9 54.21 
+L 371.05 56.11 
+L 373.07 58.15 
+L 374.96 60.31 
+L 376.71 62.59 
+L 378.31 64.97 
+L 379.76 67.45 
+L 381.05 70.02 
+L 382.17 72.66 
+L 383.13 75.37 
+L 383.91 78.13 
+L 384.52 80.94 
+L 384.95 83.78 
+L 385.2 86.64 
+L 385.27 89.51 
+L 385.15 92.38 
+L 384.86 95.23 
+L 384.39 98.07 
+L 383.73 100.86 
+L 382.91 103.61 
+L 381.91 106.31 
+L 380.74 108.93 
+L 379.41 111.48 
+L 377.92 113.93 
+L 376.28 116.29 
+L 374.5 118.54 
+L 372.57 120.67 
+L 370.52 122.68 
+L 368.34 124.55 
+L 366.05 126.28 
+L 363.66 127.86 
+L 361.17 129.29 
+L 358.59 130.56 
+L 355.94 131.67 
+L 353.22 132.6 
+L 350.46 133.36 
+L 347.64 133.95 
+L 344.8 134.35 
+L 341.94 134.58 
+L 339.07 134.63 
+L 336.2 134.49 
+L 333.35 134.17 
+L 330.52 133.68 
+L 327.73 133 
+L 324.98 132.16 
+L 322.3 131.14 
+L 319.68 129.95 
+L 317.15 128.6 
+L 314.7 127.09 
+L 312.36 125.43 
+L 310.12 123.63 
+L 308.01 121.69 
+L 306.02 119.62 
+L 304.16 117.43 
+L 302.45 115.12 
+L 300.88 112.71 
+L 299.47 110.21 
+L 298.23 107.63 
+L 297.14 104.97 
+L 296.23 102.25 
+L 295.49 99.47 
+L 294.93 96.65 
+L 294.54 93.81 
+L 294.34 90.94 
+L 294.32 88.07 
+L 294.47 85.21 
+L 294.81 82.35 
+L 295.33 79.53 
+L 296.03 76.74 
+L 296.9 74.01 
+L 297.94 71.33 
+L 299.15 68.73 
+L 300.52 66.2 
+L 302.04 63.77 
+L 303.72 61.44 
+L 305.54 59.22 
+L 307.5 57.12 
+L 309.58 55.14 
+L 311.79 53.3 
+L 314.11 51.61 
+L 316.53 50.06 
+L 319.04 48.67 
+L 321.64 47.45 
+L 324.3 46.38 
+L 327.03 45.49 
+L 329.81 44.77 
+L 332.64 44.23 
+L 335.48 43.87 
+L 338.35 43.69 
+L 339.79 43.67 
+L 339.79 43.67 
+" clip-path="url(#p3)" style="fill: none; stroke: #dcdfea; stroke-linecap: square"/>
    </g>
    <g id="line2d_3">
-    <path d="M 304.225943 60.791757 
-L 339.7856 43.667129 
-" clip-path="url(#p5b6786e705)" style="fill: none; stroke: #b3470a; stroke-width: 1.8; stroke-linecap: square"/>
+    <path d="M 304.23 60.79 
+L 339.79 43.67 
+" clip-path="url(#p3)" style="fill: none; stroke: #b3470a; stroke-width: 1.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_4">
-    <path d="M 339.7856 43.667129 
-L 375.345257 60.791757 
-" clip-path="url(#p5b6786e705)" style="fill: none; stroke: #009e73; stroke-width: 1.8; stroke-linecap: square"/>
+    <path d="M 339.79 43.67 
+L 375.35 60.79 
+" clip-path="url(#p3)" style="fill: none; stroke: #009e73; stroke-width: 1.8; stroke-linecap: square"/>
    </g>
    <g id="patch_5">
-    <path d="M 273.835964 155.099273 
-L 273.835964 23.2 
+    <path d="M 273.84 155.1 
+L 273.84 23.2 
 " style="fill: none; stroke: #dcdfea; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_6">
-    <path d="M 273.835964 155.099273 
-L 405.735236 155.099273 
+    <path d="M 273.84 155.1 
+L 405.74 155.1 
 " style="fill: none; stroke: #dcdfea; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="PathCollection_2">
-    <g clip-path="url(#p5b6786e705)">
-     <use xlink:href="#ma5e371807b" x="339.7856" y="43.667129" style="fill: #0072b2; stroke: #0072b2"/>
-     <use xlink:href="#ma5e371807b" x="375.345257" y="60.791757" style="fill: #0072b2; stroke: #0072b2"/>
-     <use xlink:href="#ma5e371807b" x="384.127766" y="99.270446" style="fill: #0072b2; stroke: #0072b2"/>
-     <use xlink:href="#ma5e371807b" x="359.519721" y="130.12796" style="fill: #0072b2; stroke: #0072b2"/>
-     <use xlink:href="#ma5e371807b" x="320.051479" y="130.12796" style="fill: #0072b2; stroke: #0072b2"/>
-     <use xlink:href="#ma5e371807b" x="295.443434" y="99.270446" style="fill: #0072b2; stroke: #0072b2"/>
-     <use xlink:href="#ma5e371807b" x="304.225943" y="60.791757" style="fill: #0072b2; stroke: #0072b2"/>
+    <g clip-path="url(#p3)">
+     <use xlink:href="#m1" x="339.79" y="43.67" style="fill: #0072b2; stroke: #0072b2"/>
+     <use xlink:href="#m1" x="375.35" y="60.79" style="fill: #0072b2; stroke: #0072b2"/>
+     <use xlink:href="#m1" x="384.13" y="99.27" style="fill: #0072b2; stroke: #0072b2"/>
+     <use xlink:href="#m1" x="359.52" y="130.13" style="fill: #0072b2; stroke: #0072b2"/>
+     <use xlink:href="#m1" x="320.05" y="130.13" style="fill: #0072b2; stroke: #0072b2"/>
+     <use xlink:href="#m1" x="295.44" y="99.27" style="fill: #0072b2; stroke: #0072b2"/>
+     <use xlink:href="#m1" x="304.23" y="60.79" style="fill: #0072b2; stroke: #0072b2"/>
     </g>
    </g>
    <g id="text_12">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="339.7856" y="36.693977" transform="rotate(-0 339.7856 36.693977)">Mon</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="339.79" y="36.69" transform="rotate(-0 339.79 36.69)">Mon</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="383.168381" y="57.586023" transform="rotate(-0 383.168381 57.586023)">Tue</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="383.17" y="57.59" transform="rotate(-0 383.17 57.59)">Tue</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="393.883043" y="104.530025" transform="rotate(-0 393.883043 104.530025)">Wed</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="393.88" y="104.53" transform="rotate(-0 393.88 104.53)">Wed</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="363.861227" y="142.176191" transform="rotate(-0 363.861227 142.176191)">Thu</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="363.86" y="142.18" transform="rotate(-0 363.86 142.18)">Thu</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="315.709973" y="142.176191" transform="rotate(-0 315.709973 142.176191)">Fri</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="315.71" y="142.18" transform="rotate(-0 315.71 142.18)">Fri</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="285.688157" y="104.530025" transform="rotate(-0 285.688157 104.530025)">Sat</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="285.69" y="104.53" transform="rotate(-0 285.69 104.53)">Sat</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="296.402819" y="57.586023" transform="rotate(-0 296.402819 57.586023)">Sun</text>
+    <text style="font-size: 9px; font-family: 'Source Sans 3'; text-anchor: middle" x="296.4" y="57.59" transform="rotate(-0 296.4 57.59)">Sun</text>
    </g>
    <g id="text_19">
-    <text style="font-weight: 600; font-size: 10px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #000e78" x="339.7856" y="17.2" transform="rotate(-0 339.7856 17.2)">Two numbers: a circle</text>
+    <text style="font-weight: 600; font-size: 10px; font-family: 'Source Sans 3'; text-anchor: middle; fill: #000e78" x="339.79" y="17.2" transform="rotate(-0 339.79 17.2)">Two numbers: a circle</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p9bacc47b9d">
-   <rect x="7.2" y="23.2" width="220.4832" height="131.899273"/>
+  <clipPath id="p2">
+   <rect x="7.2" y="23.2" width="220.48" height="131.9"/>
   </clipPath>
-  <clipPath id="p5b6786e705">
-   <rect x="273.835964" y="23.2" width="131.899273" height="131.899273"/>
+  <clipPath id="p3">
+   <rect x="273.84" y="23.2" width="131.9" height="131.9"/>
   </clipPath>
  </defs>
 </svg>

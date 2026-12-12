@@ -148,7 +148,10 @@ eps = 0.3
 m = SVR(C=10, epsilon=eps, gamma=0.5).fit(xr.reshape(-1, 1), yr)
 xs = np.linspace(0, 6, 300)
 ps = m.predict(xs.reshape(-1, 1))
-out = np.abs(yr - m.predict(xr.reshape(-1, 1))) > eps - 1e-6
+# The support vectors, as the model gives them: points outside the tube or
+# on its edge. Guessing them from the distance to the tube would leave the
+# points right on the edge to the last decimal, which changes by system.
+out = np.isin(np.arange(xr.size), m.support_)
 fig, ax = plt.subplots(figsize=(5.2, 2.8))
 ax.fill_between(xs, ps - eps, ps + eps, color=C[0], alpha=0.12, lw=0)
 ax.plot(xs, ps, color=C[0], lw=2)

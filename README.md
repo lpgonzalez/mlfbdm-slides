@@ -147,10 +147,20 @@ da la orden para volver a la versión guardada:
 git restore datasets/*/*.csv figures/out notebooks/*.ipynb
 ```
 
-Las figuras salen idénticas en Windows, macOS y Linux: los scripts no leen
-la configuración de matplotlib de cada máquina (el `matplotlibrc`) y fijan
-en `figures/uc3m.mplstyle` cómo se mide el texto. Así que, si cambia una
-figura sin que haya cambiado su script, es que algo va mal.
+Las figuras salen idénticas en Windows, macOS y Linux:
+
+- Los scripts no leen la configuración de matplotlib de cada máquina (el
+  `matplotlibrc`) y fijan en `figures/uc3m.mplstyle` cómo se mide el texto.
+- Cada sistema calcula con sus propias librerías matemáticas, y el mismo
+  cálculo puede variar en el sexto decimal. Por eso las coordenadas se
+  redondean a centésimas de punto, y una figura que solo se ha movido
+  menos de 0,05 puntos conserva su fichero.
+- Donde el resultado podía cambiar de verdad (empates entre vecinos de
+  KNN, el signo de un componente de PCA, qué puntos son vectores soporte),
+  el script lo decide con una regla fija.
+
+Así que, si cambia una figura sin que haya cambiado su script, es que algo
+va mal.
 
 ### Sin uv
 
