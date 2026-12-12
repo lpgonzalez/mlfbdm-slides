@@ -300,31 +300,32 @@ and remove one at a time while the score does not get worse.]
 
 == Forward selection on #ds[Overfit Gym]
 
-KNN ($k = 15$), 5-fold CV, on the 9 original attributes. Each step adds the
-attribute that gives the best accuracy with those already chosen:
+A wrapper works with any model: here, a logistic regression with 5-fold
+CV, on the 9 original attributes. Each step adds the attribute that gives
+the best accuracy with those already chosen:
 
 #grid(columns: (1fr, 1fr), gutter: 1.6em, align: horizon,
   data-table(
     ([Step], [Adds], [Accuracy]),
     (
-      ([1], [`days_since_last_visit`], [79.6%]),
-      ([2], [`complaints_3m`], [81.1%]),
-      ([3], [`contract`], [81.1%]),
-      ([4], [`tenure_months`], [*83.5%*]),
-      ([5], [`visits_per_week`], [83.4%]),
+      ([1], [`days_since_last_visit`], [80.0%]),
+      ([2], [`complaints_3m`], [81.4%]),
+      ([3], [`monthly_fee`], [82.0%]),
       ([...], [...], [...]),
-      ([9], [`monthly_fee`], [82.7%]),
+      ([6], [`contract`], [*83.8%*]),
+      ([7], [`signup_weekday`], [83.8%]),
+      ([...], [...], [...]),
+      ([9], [`age`], [83.4%]),
     ),
-    highlight-rows: (3,),
+    highlight-rows: (4,),
   ),
   [
-    - "Stop when it does not improve" would stop at step 3 (a tie) and miss
-      the 83.5% of step 4. *Greedy* search can stall
-    - Safer: go on to the end and keep the best step. But that best step
-      was chosen with the same cross-validation, so it is *optimistic*
-      (topic 03.1): nest it
-    - `monthly_fee` comes *last*: once `contract` is in, it adds nothing
-      (redundant)
+    - "Stop when it does not improve" stops at step 7 (a tie): 6 of the 9
+      attributes give 83.8%, more than all 9 (83.4%)
+    - `contract` adds only 0.3 points: once `monthly_fee` is in, it is
+      almost *redundant*
+    - But that best step was chosen with the same cross-validation, so it
+      is *optimistic* (topic 03.1): nest it
   ],
 )
 

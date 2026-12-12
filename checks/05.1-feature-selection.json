@@ -93,39 +93,39 @@
     },
     {
       "id": "forward_1",
-      "shown": "[`days_since_last_visit`], [79.6%]",
+      "shown": "[`days_since_last_visit`], [80.0%]",
       "format": "[`{0[0]}`], [{0[1]:.1%}]",
-      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), KNN k = 15 with the 5-fold cv: step 1."
+      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), logistic regression (max_iter=1000) with the 5-fold cv: step 1."
     },
     {
       "id": "forward_2",
-      "shown": "[`complaints_3m`], [81.1%]",
+      "shown": "[`complaints_3m`], [81.4%]",
       "format": "[`{0[0]}`], [{0[1]:.1%}]",
-      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), KNN k = 15 with the 5-fold cv: step 2."
+      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), logistic regression (max_iter=1000) with the 5-fold cv: step 2."
     },
     {
       "id": "forward_3",
-      "shown": "[`contract`], [81.1%]",
+      "shown": "[`monthly_fee`], [82.0%]",
       "format": "[`{0[0]}`], [{0[1]:.1%}]",
-      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), KNN k = 15 with the 5-fold cv: step 3."
+      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), logistic regression (max_iter=1000) with the 5-fold cv: step 3."
     },
     {
-      "id": "forward_4",
-      "shown": "[`tenure_months`], [*83.5%*]",
+      "id": "forward_6",
+      "shown": "[`contract`], [*83.8%*]",
       "format": "[`{0[0]}`], [*{0[1]:.1%}*]",
-      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), KNN k = 15 with the 5-fold cv: step 4."
+      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), logistic regression (max_iter=1000) with the 5-fold cv: step 6."
     },
     {
-      "id": "forward_5",
-      "shown": "[`visits_per_week`], [83.4%]",
+      "id": "forward_7",
+      "shown": "[`signup_weekday`], [83.8%]",
       "format": "[`{0[0]}`], [{0[1]:.1%}]",
-      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), KNN k = 15 with the 5-fold cv: step 5."
+      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), logistic regression (max_iter=1000) with the 5-fold cv: step 7."
     },
     {
       "id": "forward_9",
-      "shown": "[`monthly_fee`], [82.7%]",
+      "shown": "[`age`], [83.4%]",
       "format": "[`{0[0]}`], [{0[1]:.1%}]",
-      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), KNN k = 15 with the 5-fold cv: step 9."
+      "how": "Forward selection by hand over the 9 original attributes (a categorical one enters with all its one-hot columns), logistic regression (max_iter=1000) with the 5-fold cv: step 9."
     }
   ]
 }

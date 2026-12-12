@@ -252,6 +252,11 @@ propio repositorio.
 
 ### Corregido
 
+- 05.1: la selección hacia delante (transparencia, cuaderno y cifras)
+  se hace con regresión logística en lugar de KNN. Con KNN, los muchos
+  socios a la misma distancia hacían que la tabla cambiara de un sistema a
+  otro. El máximo queda en 6 de 9 atributos (83,8 %); la versión anidada
+  del cuaderno da 82,8 %.
 - Los marcadores del PDF perdían los nombres de los datasets ("A dataset:
   the members of", sin "Overfit Gym"). `#ds` sigue cambiando de color
   según el fondo, pero ahora deja su texto en el marcador.

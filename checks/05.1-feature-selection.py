@@ -4,6 +4,7 @@
 
 import pandas as pd
 from sklearn.feature_selection import SelectKBest, f_classif, mutual_info_classif
+from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV, cross_val_score
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
@@ -57,18 +58,25 @@ def compute() -> dict:
     ).mean()
     fee = members.groupby("contract")["monthly_fee"].mean()
     out["fee_by_contract"] = (fee["monthly"], fee["annual"])
-    # Forward selection by hand, over the 9 original attributes.
+    # Forward selection by hand, over the 9 original attributes, with a
+    # logistic regression: KNN on these attributes has many members at the
+    # same distance, and which ones enter the 15 neighbours depends on the
+    # system, so the steps would change from one computer to another.
     chosen, candidates = [], NUMERIC + CATEGORICAL
     while len(chosen) < len(candidates):
         scores = {}
         for attribute in (a for a in candidates if a not in chosen):
             group = chosen + [attribute]
-            model = knn_pipeline(
-                [c for c in group if c in NUMERIC], [c for c in group if c in CATEGORICAL]
-            )
+            model = Pipeline(
+                [
+                    ("prep", prep([c for c in group if c in NUMERIC],
+                                  [c for c in group if c in CATEGORICAL])),
+                    ("logreg", LogisticRegression(max_iter=1000)),
+                ]
+            )  # fmt: skip
             scores[attribute] = cross_val_score(model, members, y, cv=cv()).mean()
         best = max(scores, key=scores.get)
         chosen.append(best)
-        if len(chosen) in (1, 2, 3, 4, 5, 9):  # the steps the slide shows
+        if len(chosen) in (1, 2, 3, 6, 7, 9):  # the steps the slide shows
             out[f"forward_{len(chosen)}"] = (best, scores[best])
     return out

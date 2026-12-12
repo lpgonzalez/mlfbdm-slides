@@ -615,6 +615,13 @@ print(
 # partner *for that player*, and so on. We work with the 9 original
 # attributes (a categorical one enters with all its one-hot columns), so
 # the pipeline is rebuilt for each group with `prep(...)`.
+#
+# A wrapper works with any model. Here we use a **logistic regression**
+# instead of KNN, for a practical reason: with so few, whole-numbered
+# attributes, many members are at exactly the same distance, and which of
+# them enter the 15 neighbours depends on the computer. The steps would
+# change from one machine to another (try `contract` alone with KNN: 15
+# neighbours, all at distance 0).
 
 # %%
 chosen, steps = [], []
@@ -634,7 +641,7 @@ while len(chosen) < len(candidates):
                         [c for c in group if c in CATEGORICAL],
                     ),
                 ),
-                ("knn", KNeighborsClassifier(15)),
+                ("logreg", LogisticRegression(max_iter=1000)),
             ]
         )
         score = cross_val_score(model, members, y, cv=cv).mean()
@@ -649,8 +656,8 @@ fig, ax = plt.subplots(figsize=(7.5, 3.2))
 ax.plot(range(1, 10), steps, color=BLUE, marker="o")
 best_step = int(np.argmax(steps)) + 1
 ax.scatter([best_step], [max(steps)], s=120, color=RED, zorder=3)
-ax.axhline(baseline, color=GREY, ls="--", lw=1)
-ax.text(9, baseline - 0.004, "all 9 attributes", ha="right", va="top", color=GREY)
+ax.axhline(steps[-1], color=GREY, ls="--", lw=1)
+ax.text(9, steps[-1] - 0.004, "all 9 attributes", ha="right", va="top", color=GREY)
 ax.set_xticks(
     range(1, 10), [f"+{a}" for a in chosen], rotation=35, ha="right", fontsize=8
 )
@@ -660,11 +667,13 @@ percent(ax)
 plt.show()
 
 # %% [markdown]
-# - The rule "stop when it does not improve" would stop at step 3 (a tie)
-#   and miss the 83.5% of step 4: **greedy** search can stall.
-# - `monthly_fee` comes **last**: once `contract` is in, it adds nothing.
-#   The wrapper sees the redundancy that the filter missed.
-# - Careful with the 83.5%: we chose the best of 9 steps with the same
+# - The rule "stop when it does not improve" stops at step 7 (a tie): 6 of
+#   the 9 attributes give 83.8%, more than all 9 (83.4%). And the attribute
+#   that enters at the tie is `signup_weekday`, which should not matter.
+# - `contract` adds only 0.3 points: once `monthly_fee` is in, it is almost
+#   **redundant** (the fee depends on the contract). The wrapper sees the
+#   redundancy that the filter missed.
+# - Careful with the 83.8%: we chose the best of 9 steps with the same
 #   cross-validation, so it is **optimistic** (topic 03.1). An honest
 #   number needs nesting, next.
 #
@@ -685,13 +694,13 @@ wrapper = Pipeline(
         (
             "select",
             SequentialFeatureSelector(
-                KNeighborsClassifier(15),
+                LogisticRegression(max_iter=1000),
                 n_features_to_select=5,
                 direction="forward",
                 cv=KFold(n_splits=3, shuffle=True, random_state=42),
             ),
         ),
-        ("knn", KNeighborsClassifier(15)),
+        ("logreg", LogisticRegression(max_iter=1000)),
     ]
 )
 honest = cross_val_score(wrapper, members, y, cv=cv)  # one full search per fold
@@ -700,11 +709,12 @@ print(f"Nested estimate with 5 columns: {honest.mean():.1%}")
 print(wrapper[:2].get_feature_names_out())
 
 # %% [markdown]
-# The honest estimate is lower than the 83.5% of 4.1: part of that was the
-# luck of choosing on the same data. And it is close to the 82.7% with
-# everything, so on Overfit Gym the gain is a simpler model, not a better
-# one. Notice Saturday among the 5 columns kept: with all the data, the
-# search found that one useful, probably by luck (section 2.3).
+# The honest estimate (82.8%) is lower than the 83.8% of 4.1: part of that
+# was the luck of choosing on the same data. And it is below the 83.4% with
+# all 9 attributes, so on Overfit Gym the gain is a simpler model (5
+# columns of 17), not a better one. Notice Monday among the 5 columns kept:
+# with all the data, the search found that one useful, probably by luck,
+# the same Monday that scored by luck in section 2.3.
 #
 # > **Careful.** Wrappers are slow: every try trains models. Here, about
 # > 70 tries per search times 3 folds, times 5 outer folds. With hundreds
@@ -757,7 +767,9 @@ outer_scores = None  # TODO: cross_val_score(both, noisy, y, cv=cv)
 # %%
 # Exercise 2
 backward = None  # TODO: the pipeline of 4.2 with prep(noisy_numeric),
-#                         n_features_to_select=10 and direction="backward"
+#                         n_features_to_select=10, direction="backward",
+#                         and KNeighborsClassifier(15) in both places, to
+#                         compare with the filter (noise has no ties)
 # TODO: fit it on noisy, y and print backward[:2].get_feature_names_out()
 
 
