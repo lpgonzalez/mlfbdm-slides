@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Lisardo Prieto González
+// SPDX-FileCopyrightText: Ricardo Aler Mur (original course slides this work derives from)
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 //
 // 05.2 Feature importance by permutation and feature generation with PCA.

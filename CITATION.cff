@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Lisardo Prieto González
+# SPDX-License-Identifier: CC-BY-NC-SA-4.0
+#
+# How to cite this material. GitHub reads this file and shows a
+# "Cite this repository" button with the citation ready to copy.
+cff-version: 1.2.0
+message: >-
+  If you use or adapt this material, please cite it as below. It derives
+  from the original slides of the course by Ricardo Aler Mur.
+type: generic
+title: "Machine Learning for Business Decision Making: slides, notebooks and template"
+authors:
+  - family-names: Prieto González
+    given-names: Lisardo
+    email: lpgonzal@inf.uc3m.es
+    affiliation: Universidad Carlos III de Madrid
+  - family-names: Aler Mur
+    given-names: Ricardo
+    email: aler@inf.uc3m.es
+    affiliation: Universidad Carlos III de Madrid
+repository-code: "https://github.com/lpgonzalez/mlfbdm-slides"
+license: CC-BY-NC-SA-4.0
+keywords:
+  - machine learning
+  - teaching material
+  - Typst
+  - UC3M

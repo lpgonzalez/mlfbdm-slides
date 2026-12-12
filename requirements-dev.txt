@@ -9,6 +9,5 @@
 ruff==0.16.9
 black==26.10.1
 codespell==2.4.3
-reuse==6.3.0
+reuse[charset-normalizer]==6.3.0
 pre-commit==4.7.0
-pypdf==6.17.0

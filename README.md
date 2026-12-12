@@ -147,11 +147,10 @@ da la orden para volver a la versión guardada:
 git restore datasets/*/*.csv figures/out notebooks/*.ipynb
 ```
 
-Trampa conocida: las figuras regeneradas en Windows salen con posiciones
-que se mueven alguna décima de punto respecto a las de Linux, porque cada
-sistema mide el texto con su propia versión de FreeType (la librería que
-dibuja las fuentes). A la vista son iguales. Solo hay que hacer commit de
-las figuras cuando ha cambiado su script; si no, mejor restaurarlas.
+Las figuras salen idénticas en Windows, macOS y Linux: los scripts no leen
+la configuración de matplotlib de cada máquina (el `matplotlibrc`) y fijan
+en `figures/uc3m.mplstyle` cómo se mide el texto. Así que, si cambia una
+figura sin que haya cambiado su script, es que algo va mal.
 
 ### Sin uv
 
@@ -173,7 +172,9 @@ python build.py figures                    # regenera las figuras
 python build.py check                      # revisa caracteres no deseados
 python build.py lint                       # revisa código, erratas y licencias
 python build.py notebooks [NOMBRE] [--run] # genera los cuadernos (y los ejecuta)
+python build.py notebooks --check          # los regenera y falla si alguno cambia
 python build.py numbers                    # recalcula las cifras de las transparencias
+python build.py pdfs [NOMBRE ...]          # comprueba los PDF ya compilados
 python build.py clean                      # borra lo generado que git ignora
 python build.py release 0.2.0              # prepara una versión (ver Versiones)
 ```
@@ -224,6 +225,35 @@ descripción y las palabras clave de la asignatura. Conviene añadir en
 `keywords` los temas de cada sesión, porque es lo que usan los buscadores y
 los repositorios institucionales para indexar el documento. El handout
 lleva "(handout)" en el título, para distinguirlo en la barra del lector.
+
+### Qué llevan los PDF
+
+Typst compila cada presentación en PDF/A-2b, la variante de PDF para
+archivo a largo plazo, con todas las fuentes incrustadas. Justo después,
+`build.py` le añade al final del fichero, sin reescribir nada de lo
+anterior (así sigue siendo PDF/A válido):
+
+- Las propiedades `Course.*`: dirección del repositorio, autor, autor del
+  material original, licencia, versión y fecha. Adobe Reader las muestra en
+  la pestaña "Personalizado" de las propiedades del documento.
+- En el handout, que se abra con el panel de marcadores, que hace de
+  índice. La versión de clase no, porque se proyecta.
+
+La fecha de los PDF es la del último commit, no la de la compilación: dos
+compilaciones del mismo commit dan el mismo PDF, byte a byte.
+
+`python build.py pdfs` revisa lo que el compilador no dice:
+
+- que solo aparecen las fuentes previstas (Futura Std, Source Sans 3,
+  JetBrains Mono y New Computer Modern Math), todas incrustadas. Otra
+  fuente significa que alguna se ha sustituido sin avisar;
+- que hay marcadores y ninguno tiene huecos;
+- las propiedades `Course.*`, el panel del handout y la declaración PDF/A;
+- que dos compilaciones del mismo commit dan el mismo PDF.
+
+La release lo ejecuta antes de publicar. La declaración PDF/A dice que el
+PDF lo es, pero no lo demuestra; para validarlo de verdad está
+[veraPDF](https://verapdf.org).
 
 ## Estructura
 
@@ -466,6 +496,29 @@ publica. Los ficheros se llaman siempre igual, sin el número de versión,
 para que el enlace a la última versión no cambie nunca:
 `https://github.com/lpgonzalez/mlfbdm-slides/releases/latest/download/02.1-knn-handout.pdf`.
 
+## Autoría y cómo citar
+
+- **Autor:** Lisardo Prieto González, que ha escrito las presentaciones,
+  los cuadernos, los datos, las figuras y la plantilla.
+- **Autor del material original:** Ricardo Aler Mur, coordinador de la
+  asignatura. Las presentaciones derivan de sus transparencias originales
+  del curso, y así lo dice la cabecera de cada una. La reescritura y los
+  cambios posteriores no son suyos (ver Agradecimientos).
+- **Colaborador:** Ricardo Aler Mur, que revisa el material y aporta sus
+  comentarios.
+
+Si usas o adaptas este material, cita a los dos autores. El fichero
+`CITATION.cff` tiene la cita preparada; en GitHub aparece como el botón
+"Cite this repository". Por ejemplo:
+
+> Prieto González, L. y Aler Mur, R. *Machine Learning for Business
+> Decision Making: slides, notebooks and template*. Universidad Carlos III
+> de Madrid. https://github.com/lpgonzalez/mlfbdm-slides
+
+La plantilla y el código (licencia MIT) se pueden usar con cualquier fin,
+también en otras asignaturas, conservando el aviso de autoría de cada
+fichero.
+
 ## Licencia
 
 Cada fichero indica su licencia en la cabecera mediante un identificador
@@ -476,7 +529,7 @@ textos completos están en `LICENSES/`. En resumen:
 | Qué | Licencia | Qué permite |
 |---|---|---|
 | Código: tema, scripts y estilos (`template/theme/`, `build.py`, `figures/src/`...) | MIT | Usarlo y modificarlo con cualquier fin, conservando el aviso de autoría |
-| Contenido: diapositivas, figuras, bibliografía y este README | CC BY-NC-SA 4.0 | Compartirlo y adaptarlo citando al autor, sin fines comerciales y con la misma licencia |
+| Contenido: diapositivas, cuadernos, datos, figuras, bibliografía y este README | CC BY-NC-SA 4.0 | Compartirlo y adaptarlo citando a los autores, sin fines comerciales y con la misma licencia |
 | Source Sans 3 y JetBrains Mono | SIL OFL 1.1 | Libres, de sus respectivos autores |
 | Futura Std (no incluida) | Comercial, con licencia de la UC3M | Solo dentro de la Universidad |
 | Logotipos de la UC3M | Marca de la UC3M | Uso conforme al Manual de Normas Gráficas |
@@ -486,7 +539,7 @@ textos completos están en `LICENSES/`. En resumen:
 reutilizar la plantilla en su asignatura sin trabas, manteniendo siempre el
 crédito. Para el contenido docente he elegido CC BY-NC-SA, que es la
 licencia que la propia UC3M usa habitualmente para los materiales de OCW,
-MOOC y Aula Global: exige citar al autor, impide el uso comercial y obliga a
+MOOC y Aula Global: exige citar a los autores, impide el uso comercial y obliga a
 compartir las obras derivadas con la misma licencia.
 
 ## Agradecimientos

@@ -60,3 +60,17 @@ SPDX-License-Identifier = "CC-BY-SA-2.0"
 path = "checks/*.json"
 SPDX-FileCopyrightText = "2026 Lisardo Prieto González"
 SPDX-License-Identifier = "MIT"
+
+# Files of uv that cannot carry a comment (the Python version) or are
+# generated (the lock file with the exact versions).
+[[annotations]]
+path = [".python-version", "uv.lock"]
+SPDX-FileCopyrightText = "2026 Lisardo Prieto González"
+SPDX-License-Identifier = "MIT"
+
+# The logo of this project, on top of the README. It has no UC3M
+# trademark, only its blue.
+[[annotations]]
+path = ".github/logo.png"
+SPDX-FileCopyrightText = "2026 Lisardo Prieto González"
+SPDX-License-Identifier = "CC-BY-NC-SA-4.0"

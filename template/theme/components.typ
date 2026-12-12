@@ -325,14 +325,21 @@
 /// literal column names, which go in code (`contract`).
 /// On the blue slides (cover, sections, closing) it gets a thin white
 /// outline, so the green still stands out on the blue.
-#let ds(body) = context {
-  if on-dark.get() {
-    // On dark backgrounds the course green is too dark to read (2.7:1 on
-    // uc3m-blue): a light tint of the same green, with no outline.
-    text(fill: ds-on-dark, style: "italic", weight: "bold", body)
-  } else {
-    text(fill: sem.example.main, style: "italic", body)
+/// The name is wrapped in an `emph`, restyled by a show rule that only
+/// applies inside this function: PDF bookmarks take the plain text of a
+/// title, and `emph` keeps it, while a bare `context` would leave a hole
+/// ("the members of" with no "Overfit Gym").
+#let ds(body) = {
+  show emph: it => context {
+    if on-dark.get() {
+      // On dark backgrounds the course green is too dark to read (2.7:1 on
+      // uc3m-blue): a light tint of the same green, with no outline.
+      text(fill: ds-on-dark, style: "italic", weight: "bold", it.body)
+    } else {
+      text(fill: sem.example.main, style: "italic", it.body)
+    }
   }
+  emph(body)
 }
 
 /// Highlighter pen, for a word or a result inside a formula.

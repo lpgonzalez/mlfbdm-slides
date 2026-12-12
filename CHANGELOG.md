@@ -17,6 +17,19 @@ versión de clase y en handout.
 
 ### Añadido
 
+- Retoque de cada PDF después de compilarlo: propiedades `Course.*` (autor,
+  autor del material original, licencia, versión, fecha y repositorio) y,
+  en el handout, apertura con el panel de marcadores. Se añaden al final
+  del fichero, sin romper el PDF/A-2b.
+- La fecha de los PDF es la del último commit: dos compilaciones del mismo
+  commit dan el mismo PDF, byte a byte.
+- `build.py pdfs` comprueba los PDF compilados (fuentes, marcadores,
+  propiedades, declaración PDF/A y reproducibilidad), y la release lo
+  ejecuta antes de publicar.
+- Autoría aclarada antes de abrir el repositorio: Ricardo Aler Mur figura
+  como autor del material original del que derivan las presentaciones (en
+  la cabecera de cada una) y como colaborador. Nuevo `CITATION.cff` con la
+  cita de los dos autores, y sección "Autoría y cómo citar" en el README.
 - Entorno con uv: `pyproject.toml` declara las dependencias (y un grupo
   `dev` con las herramientas de revisión), `uv.lock` fija sus versiones
   exactas y `.python-version`, la de Python. `uv run build.py ...` lo
@@ -94,7 +107,7 @@ versión de clase y en handout.
 - Presentación 06, clustering, tema nuevo: aprender sin variable
   objetivo, k-means paso a paso, elegir k (codo y silueta), leer e
   interpretar los grupos, sus límites, clustering jerárquico y DBSCAN.
-  Con guion, nueve figuras y seis referencias.
+  Con nueve figuras y seis referencias.
 - Conjunto de datos `habits` (Overfit Gym app): 600 socios con 6 hábitos,
   cuatro segmentos escondidos y diez socios raros, para el clustering.
 - Componente `#ds[...]` para los nombres propios de los conjuntos de datos
@@ -167,8 +180,7 @@ versión de clase y en handout.
   `SMOTENC`, la tabla de resultados (el umbral ajustado gana en los tres
   modelos) y el rango de AUC.
 - 05.1: el experimento de las 50 columnas de ruido da 78,9% y 81,3% (decía
-  78,2% y 82,8%, que no se podían reproducir), en la transparencia y el
-  guion.
+  78,2% y 82,8%, que no se podían reproducir), en la transparencia.
 - 03.2: codificación entera alfabética 178 € (decía 179 €) y distancia con
   one-hot 168 € (decía 162 €), ahora con un único preprocesado. El código
   de las transparencias pasa a los pipelines solo los atributos.
@@ -208,18 +220,18 @@ versión de clase y en handout.
 - Presentación 05.3, aprendizaje con clases desequilibradas, rehecha con
   los datos del curso: Overfit Gym y una versión rara con 40 bajas. Añade
   la curva ROC y el AUC, la elección del umbral, una tabla de estrategias
-  con tres modelos y su lectura, guion, cierre y referencias. Las figuras
+  con tres modelos y su lectura, cierre y referencias. Las figuras
   del umbral y del remuestreo pasan a `imb_figs.py`.
 - Presentación 05.2, importancia por permutación y PCA, rehecha con los
   datos del curso: la importancia queda como repaso aplicado a la
   selección, y la PCA se explica con tamaño y habitaciones de Gradient
   Falls, la varianza del gimnasio, un pipeline ajustado y la prueba con
-  ruido. Tres figuras nuevas, guion, cierre y una referencia nueva.
+  ruido. Tres figuras nuevas, cierre y una referencia nueva.
 - Presentación 05.1, selección de atributos, rehecha con Overfit Gym:
   puntuaciones del filtro, prueba con columnas de ruido, redundancia entre
   contrato y cuota, y selección hacia delante con números reales (el
   ejemplo anterior del tenis tenía porcentajes inventados). Con notación,
-  guion, cierre y dos referencias nuevas.
+  cierre y dos referencias nuevas.
 - Las tablas (`#data-table`) salen centradas, y con `prose: true` alinean
   todas las columnas a la izquierda, para tablas de texto.
 - `build.py` también encuentra Futura en `fonts/futura/` de la carpeta
@@ -229,6 +241,20 @@ versión de clase y en handout.
   `decks/`. Las presentaciones importan ahora
   `/template/theme/uc3m-slides.typ`. El catálogo se sigue compilando como
   `00-template-catalog`.
+
+### Corregido
+
+- Los marcadores del PDF perdían los nombres de los datasets ("A dataset:
+  the members of", sin "Overfit Gym"). `#ds` sigue cambiando de color
+  según el fondo, pero ahora deja su texto en el marcador.
+- Las figuras salían ligeramente distintas en cada sistema operativo,
+  porque matplotlib leía la configuración de cada máquina. Ahora parten de
+  los valores de fábrica y fijan cómo se mide el texto.
+- pypdf pasa a las dependencias normales, porque el retoque de los PDF lo
+  usa en cada compilación. reuse se instala con `charset-normalizer`, que
+  necesita en Windows para leer los ficheros.
+- `build.py notebooks --check` regenera los cuadernos y falla si alguno
+  cambia.
 
 ## [0.1.0] - 2026-11-26
 

@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Lisardo Prieto González
+// SPDX-FileCopyrightText: Ricardo Aler Mur (original course slides this work derives from)
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 //
 // 04.1 Support vector machines. Rebuilt from the 2025 slides "Advanced

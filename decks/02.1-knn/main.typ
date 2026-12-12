@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Lisardo Prieto González
+// SPDX-FileCopyrightText: Ricardo Aler Mur (original course slides this work derives from)
 // SPDX-License-Identifier: CC-BY-NC-SA-4.0
 //
 // 02.1 Basic concepts and k-nearest neighbours. Rebuilt from pages 1-25 of

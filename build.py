@@ -11,6 +11,11 @@ Usage:
     python build.py notebooks [NAME] [--run]
                                    build the notebooks (notebooks/*.py to .ipynb),
                                    and with --run also execute them
+    python build.py notebooks --check
+                                   rebuild them and fail if any changed (git hook)
+    python build.py pdfs [NAME ...]
+                                   check the built PDFs: fonts, bookmarks, properties,
+                                   PDF/A declaration, and that two builds are identical
     python build.py clean          delete what the build leaves behind (build/, caches,
                                    files the notebooks write when they run)
     python build.py check          look for characters we do not want in sources
@@ -39,6 +44,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -75,6 +81,21 @@ FORBIDDEN = {
     "\u21d2": "double arrow",
     "\u2026": "single-character ellipsis",
 }
+
+# Written into every PDF as custom properties (Adobe Reader shows them in
+# the "Custom" tab of the document properties). The authors, as in the
+# README and CITATION.cff.
+REPO_URL = "https://github.com/lpgonzalez/mlfbdm-slides"
+PDF_INFO = {
+    "Course.URL": REPO_URL,
+    "Course.Author": "Lisardo Prieto González",
+    "Course.OriginalMaterial": "Ricardo Aler Mur (original course slides this work derives from)",
+    "Course.License": "CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/",
+}
+# The only font families a deck may use. Anything else means a fallback
+# slipped in (a missing font, a missing glyph) and the PDF would not look
+# as designed. Futura must be there: releases use the corporate typeface.
+PDF_FONTS = ("FuturaStd-", "SourceSans3-", "JetBrainsMono-", "NewCMMath-")
 
 # What `clean` deletes: folders anywhere under ROOT, and files and folders
 # by path. Everything here is ignored by git and comes back with a build.
@@ -157,14 +178,158 @@ def futura_args() -> list[str]:
     return ["--input", "futura=false"]
 
 
-def build_deck(name: str) -> None:
+def commit_time() -> int | None:
+    """Date of the last commit, as a Unix timestamp, or None outside git."""
+    try:
+        return int(git("log", "-1", "--format=%ct"))
+    except (OSError, subprocess.CalledProcessError, ValueError):
+        return None
+
+
+def build_env() -> dict[str, str]:
+    """Environment for Typst: the date of the PDFs is the date of the last
+    commit (SOURCE_DATE_EPOCH), not the moment of the build, so building the
+    same commit twice gives the same PDF, byte for byte."""
+    env = dict(os.environ)
+    if "SOURCE_DATE_EPOCH" not in env and (stamp := commit_time()) is not None:
+        env["SOURCE_DATE_EPOCH"] = str(stamp)
+    return env
+
+
+def polish(pdf: Path, handout: bool, version: str | None) -> None:
+    """Touch up a PDF that Typst has just written, as an incremental update.
+
+    The changes are appended at the end of the file and nothing before is
+    rewritten, so the PDF/A-2b that Typst produced stays valid (custom
+    properties are allowed in PDF/A-2). It adds the Course.* properties
+    and, in the handout, opens the document with the bookmarks panel, which
+    works as a table of contents. The lecture version is for projecting:
+    there the panel would only get in the way.
+    """
+    from pypdf import PdfWriter  # only needed here; see pyproject.toml
+
+    stamp = int(build_env().get("SOURCE_DATE_EPOCH", 0)) or None
+    info = dict(PDF_INFO)
+    info["Course.Version"] = version or "development version"
+    if stamp is not None:
+        info["Course.Date"] = time.strftime("%Y-%m-%d", time.gmtime(stamp))
+    writer = PdfWriter(pdf, incremental=True)
+    if handout:
+        writer.page_mode = "/UseOutlines"
+    writer.add_metadata({f"/{key}": value for key, value in info.items()})
+    tmp = pdf.with_suffix(".tmp")
+    with open(tmp, "wb") as f:
+        writer.write(f)
+    os.replace(tmp, pdf)
+
+
+def build_deck(name: str, version: str | None = None) -> None:
     src, out = deck_paths(name)
     fonts = futura_args()
     print(f"Deck {name}:")
     for suffix, extra in (("", []), ("-handout", ["--input", "handout=true"])):
         pdf = out / f"{name}{suffix}.pdf"
-        subprocess.run(typst("compile", *fonts, *extra, str(src), str(pdf)), check=True)
+        command = typst("compile", *fonts, *extra, str(src), str(pdf))
+        subprocess.run(command, check=True, env=build_env())
+        polish(pdf, handout=bool(suffix), version=version)
         print(f"  {pdf.relative_to(ROOT)}")
+
+
+def pdf_fonts(reader) -> dict[str, bool]:
+    """Every font used in a PDF, without the subset prefix (ABCDEF+), and
+    whether it is embedded. Looks inside forms too: figures are forms."""
+    fonts: dict[str, bool] = {}
+    seen: set[int] = set()
+
+    def walk(resources) -> None:
+        resources = resources.get_object() if resources is not None else {}
+        for ref in (resources.get("/Font") or {}).values():
+            font = ref.get_object()
+            for part in [font, *[d.get_object() for d in font.get("/DescendantFonts", [])]]:
+                desc = part.get("/FontDescriptor")
+                if desc is not None:
+                    desc = desc.get_object()
+                    name = str(desc.get("/FontName", part.get("/BaseFont", "?")))
+                    name = re.sub(r"^/?([A-Z]{6}\+)?", "", name)
+                    fonts[name] = any(k in desc for k in ("/FontFile", "/FontFile2", "/FontFile3"))
+        for ref in (resources.get("/XObject") or {}).values():
+            if hasattr(ref, "idnum"):
+                if ref.idnum in seen:
+                    continue
+                seen.add(ref.idnum)
+            xobject = ref.get_object()
+            if xobject.get("/Subtype") == "/Form":
+                walk(xobject.get("/Resources"))
+
+    for page in reader.pages:
+        walk(page.get("/Resources"))
+    return fonts
+
+
+def check_pdf(pdf: Path, handout: bool, version: str | None) -> list[str]:
+    """What the compiler does not tell: problems found in a built PDF."""
+    from pypdf import PdfReader
+
+    reader = PdfReader(pdf)
+    problems = []
+    fonts = pdf_fonts(reader)
+    if strange := sorted(f for f in fonts if not f.startswith(PDF_FONTS)):
+        problems.append(f"fonts that should not be there: {', '.join(strange)}")
+    if missing := sorted(f for f, embedded in fonts.items() if not embedded):
+        problems.append(f"fonts not embedded: {', '.join(missing)}")
+    if not any(f.startswith("FuturaStd-") for f in fonts):
+        problems.append("no Futura Std: the titles are not in the corporate typeface")
+
+    def titles(outline):
+        for entry in outline:
+            yield from titles(entry) if isinstance(entry, list) else [entry.title]
+
+    bookmarks = list(titles(reader.outline))
+    if not bookmarks:
+        problems.append("no bookmarks")
+    if holes := [t for t in bookmarks if not t.strip() or t != t.strip() or "  " in t]:
+        problems.append(f"bookmarks with a hole (a title part with no text): {holes}")
+    info = reader.metadata or {}
+    expected = dict(PDF_INFO, **{"Course.Version": version or "development version"})
+    for key, value in expected.items():
+        if str(info.get(f"/{key}", "")) != value:
+            problems.append(f"{key} is {info.get(f'/{key}')!r}, not {value!r}")
+    root = reader.trailer["/Root"].get_object()
+    page_mode = str(root.get("/PageMode", "/UseNone"))
+    if handout and page_mode != "/UseOutlines":
+        problems.append(f"the handout does not open with the bookmarks panel ({page_mode})")
+    xmp = root["/Metadata"].get_object().get_data().decode() if "/Metadata" in root else ""
+    if not re.search(r'pdfaid:part(="|>)2', xmp) or not re.search(
+        r'pdfaid:conformance(="|>)B', xmp
+    ):
+        problems.append("does not declare PDF/A-2b")
+    return problems
+
+
+def check_pdfs(names: list[str], version: str | None) -> None:
+    """Check the built PDFs of these decks, and that a build is reproducible.
+
+    The PDF/A check is only that the declaration is there; for real
+    conformance, run veraPDF (https://verapdf.org) on the PDFs.
+    """
+    print("Checking the PDFs:")
+    failed = False
+    for name in names:
+        for suffix in ("", "-handout"):
+            pdf = BUILD / name / f"{name}{suffix}.pdf"
+            for problem in check_pdf(pdf, bool(suffix), version):
+                print(f"  {pdf.name}: {problem}")
+                failed = True
+    # Two builds of the same commit must give the same bytes.
+    first = names[0]
+    before = {p.name: p.read_bytes() for p in (BUILD / first).glob("*.pdf")}
+    build_deck(first, version)
+    if any((BUILD / first / n).read_bytes() != b for n, b in before.items()):
+        print(f"  {first}: two builds of the same commit give different PDFs")
+        failed = True
+    if failed:
+        sys.exit("Some PDFs have problems (above).")
+    print(f"  {len(names)} decks: fonts, bookmarks, properties and PDF/A declaration all fine")
 
 
 def watch_deck(name: str) -> None:
@@ -215,7 +380,8 @@ def lint() -> None:
     failed = []
     for step in steps:
         if shutil.which(step[0]) is None:
-            sys.exit(f"{step[0]} not found: pip install -r requirements-dev.txt")
+            hint = "uv run --group dev build.py lint, or pip install -r requirements-dev.txt"
+            sys.exit(f"{step[0]} not found: {hint}")
         if subprocess.run(step, cwd=ROOT).returncode:
             notebooks_black = step[0] == "black" and "88" in step
             failed.append("black (notebooks)" if notebooks_black else step[0])
@@ -370,7 +536,8 @@ def release(version: str, publish: bool) -> None:
     # The template catalogue is not course material: it is not released.
     decks = [name for name in deck_sources() if not name.startswith("00-")]
     for name in decks:
-        build_deck(name)
+        build_deck(name, version)
+    check_pdfs(decks, version)
     # The notebooks, built and run: every cell must work.
     build_notebooks(None, execute=True)
     if subprocess.run(["git", "diff", "--quiet", "--", "notebooks"], cwd=ROOT).returncode:
@@ -434,9 +601,18 @@ def main(argv: list[str]) -> None:
             for name in deck_sources():
                 build_deck(name)
             build_notebooks(None, execute=False)
+        case ["notebooks", "--check"]:
+            # For the pre-push hook: a .py edited and its notebook not rebuilt.
+            build_notebooks(None, execute=False)
+            stale = ["git", "diff", "--exit-code", "--stat", "--", "notebooks/*.ipynb"]
+            if subprocess.run(stale, cwd=ROOT).returncode:
+                sys.exit("These notebooks did not match their .py: rebuilt now, commit them.")
         case ["notebooks", *rest] if len(rest) <= 2:
             names = [r for r in rest if r != "--run"]
             build_notebooks(names[0] if names else None, "--run" in rest)
+        case ["pdfs", *names]:
+            names = names or list(deck_sources())
+            check_pdfs(names, None)
         case ["clean"]:
             clean()
         case ["check"]:

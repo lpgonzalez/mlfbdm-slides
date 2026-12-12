@@ -22,9 +22,21 @@ OUT.mkdir(exist_ok=True)
 
 # Use the fonts in the repository, not whatever the system has: matplotlib
 # measures the text to lay out the figure, so another font (or none) would
-# give a different file.
-for font in sorted((ROOT.parent / "fonts" / "source-sans-3").glob("*.otf")):
+# give a different file. If the system has its own copy of Source Sans 3
+# (another version, with slightly different widths), drop it from the list
+# matplotlib picks from, so Windows, macOS and Linux all use ours.
+FONTS = ROOT.parent / "fonts" / "source-sans-3"
+for font in sorted(FONTS.glob("*.otf")):
     font_manager.fontManager.addfont(font)
+font_manager.fontManager.ttflist = [
+    f
+    for f in font_manager.fontManager.ttflist
+    if f.name != "Source Sans 3" or Path(f.fname).resolve().parent == FONTS.resolve()
+]
+# Start from matplotlib's own defaults, not from a matplotlibrc of the
+# machine (in the user's folder or set by the system): otherwise each
+# computer lays the figures out slightly differently.
+matplotlib.rcdefaults()
 plt.style.use(ROOT / "uc3m.mplstyle")
 
 # Okabe-Ito palette, same order as `data-colors` in template/theme/tokens.typ.

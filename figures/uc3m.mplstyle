@@ -38,3 +38,10 @@ svg.fonttype: none
 # regenerating an unchanged figure gives an identical file.
 svg.hashsalt: mlfbdm
 lines.linewidth: 2
+
+# Fixed here so that every machine measures text the same way. Hinting
+# nudges each letter to the pixel grid, which rounds its width; without it,
+# widths are exact. These are matplotlib's defaults since 3.11, but an older
+# matplotlibrc can change them.
+text.hinting: no_hinting
+figure.dpi: 200
